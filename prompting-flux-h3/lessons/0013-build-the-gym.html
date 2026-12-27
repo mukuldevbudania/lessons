@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build the Gym</title>
+<title>Build the Scene</title>
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/theme.js"></script>
 </head><body>
@@ -13,46 +13,39 @@
 </nav>
 
 <p class="eyebrow">Lesson 0013 <span class="level advanced">Project: exercise video</span></p>
-<h1>Build the Gym</h1>
-<p class="lede">Step 2 of 5. The equipment, the location, and the first real scene.</p>
+<h1>Build the Scene</h1>
+<p class="lede">Step 2 of 5. The equipment, the hardest pose, and the gym around it.</p>
 
-<div class="pipeline"><span class="stage"><a href="0012-cast-your-trainer.html">1. Trainer</a></span><span class="arrow">→</span><span class="stage"><b>2. Gym</b></span><span class="arrow">→</span><span class="stage"><a href="0014-draw-the-storyboard.html">3. Storyboard</a></span><span class="arrow">→</span><span class="stage"><a href="0015-film-the-shots.html">4. Clips</a></span><span class="arrow">→</span><span class="stage"><a href="0016-voice-and-finish.html">5. Finished video</a></span></div>
-<p>You need two more reference pictures, then you put everything together. FLUX.2 klein accepts <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">up to four</a>, and this step uses three.</p>
+<div class="pipeline"><span class="stage"><a href="0012-cast-your-trainer.html">1. Trainer</a></span><span class="arrow">→</span><span class="stage"><b>2. Scene</b></span><span class="arrow">→</span><span class="stage"><a href="0014-draw-the-storyboard.html">3. Storyboard</a></span><span class="arrow">→</span><span class="stage"><a href="0015-film-the-shots.html">4. Clips</a></span><span class="arrow">→</span><span class="stage"><a href="0016-voice-and-finish.html">5. Finished video</a></span></div>
+<p>This step makes the most important picture of the project: the trainer at the <b>bottom of the squat</b>, in the gym. Everything else is built from it.</p>
 <h2>1. Photograph the equipment</h2>
-<p>Give each piece of equipment its own plain picture, like the trainer. Without one, it can change shape from shot to shot.</p>
-<pre class="prompt flux" data-label="FLUX · Equipment · 1024 × 1024" data-mode="flux"><code>Close-up product photo at eye level of one single hexagonal dumbbell standing upright on one end in the middle of a plain light grey studio surface. It has two plain matte black rubber heads and a straight chrome handle with a fine knurled grip, and one thin teal ring where the handle meets each head. The whole dumbbell is inside the frame with space on every side. Soft, even light comes from the upper left and leaves a faint shadow on the right. Shot on an 85mm lens at f/8 with everything in sharp focus. Style: clean product reference photography. Mood: neutral.</code></pre>
-<p>Say how many there are, use plain surfaces instead of logos and numbers, and add one small marker. Here it is the teal ring. Save it as <code>dumbbell.png</code>. For other equipment, see the <a href="../reference/gym-equipment.html">gym equipment sheet</a>.</p>
-<h2>2. Build an empty location</h2>
-<p>Make the room without people, with clear floor where the exercise will happen. You can use the same room for every video in a series.</p>
-<pre class="prompt flux" data-label="FLUX · Location · 1344 × 768" data-mode="flux"><code>Wide shot at hip height of a small, tidy training gym, empty and ready for a class. A black rubber floor fills the front half of the picture and stays completely clear. Against the back wall stand a dumbbell rack on the left and a flat bench with a squat rack on the right. The wall is warm light grey with one horizontal navy stripe. Soft daylight comes through tall windows on the left and falls evenly across the floor. Shot on a 35mm lens at f/8 with everything in sharp focus. Style: clean fitness instruction photography. Mood: calm and focused.</code></pre>
-<div class="pair"><figure><img src="../assets/examples/p-dumbbell.jpg" alt="Reference picture of the dumbbell" width="1024" height="1024" loading="lazy"><figcaption>dumbbell.png</figcaption></figure><figure><img src="../assets/examples/p-gym.jpg" alt="Empty gym" width="1344" height="768" loading="lazy"><figcaption>gym.png</figcaption></figure></div>
-<p>Use the <b>new picture</b> workflow from step 1 for both, and set the size shown in each label.</p>
-<h2>3. Put the trainer in the scene</h2>
-<p>Now combine all three. This becomes the <b>start position</b>, and the most important picture in the project, because the exercise is built from it. The grip and stance follow <a href="https://www.nasm.org/resource-center/exercise-library/goblet-squat">NASM's goblet squat guide</a>.</p>
-<pre class="prompt flux" data-label="FLUX · Start position · 1344 × 768 · 1 trainer, 2 dumbbell, 3 gym" data-mode="edit"><code>Place the man from image 1 in the gym from image 3, holding the dumbbell from image 2. Keep his face, hair, beard, body and clothes the same as in image 1, the dumbbell the same as in image 2, and the gym the same as in image 3. He now stands in the middle of the clear floor in strict left profile, feet hip-width apart and flat on the floor, knees soft, back straight, eyes looking ahead. He holds the one dumbbell vertically against his chest, with both hands cupped under its top head and his elbows pointing down. His whole body is in frame from head to toe, with floor visible below his shoes and space above his head. The camera is at hip height. Soft daylight comes from the left. Photorealistic, sharp focus.</code></pre>
-<p><b>Workflow:</b> <a href="../assets/workflows/3-combine-three-pictures.json" download>combine three pictures</a>. Drag the file onto the ComfyUI canvas.</p>
-<p>Load <code>side.png</code>, <code>dumbbell.png</code> and <code>gym.png</code> in that order. The order must match “image 1, 2, 3” in the prompt.</p>
-<figure><img src="../assets/examples/p-start.jpg" alt="The trainer holding the dumbbell in the gym" width="1344" height="768" loading="lazy"><figcaption>First render from these three pictures.</figcaption></figure>
-<h2>4. Check it like a coach</h2>
-<p>Make at least four versions. Reject any picture that fails one of these:</p>
-<div class="table-wrap"><table>
-<tr><th>Look at</th><th>It should be</th></tr>
-<tr><td>Hands</td><td>Two hands, both touching the dumbbell, with a sensible number of fingers</td></tr>
-<tr><td>Equipment</td><td>One dumbbell, same shape and rings as your reference, not melted into the shirt</td></tr>
-<tr><td>Feet</td><td>Both visible and flat on the floor</td></tr>
-<tr><td>Body</td><td>Strict side view, back straight, elbows down</td></tr>
-<tr><td>Room</td><td>Rack, bench and stripe in the same places as in <code>gym.png</code></td></tr>
-</table></div>
-<p><b>If the dumbbell looks wrong,</b> say more about contact: which part of the hand touches which part of the weight. <b>If the room changes,</b> make the scene again from <code>gym.png</code> instead of editing the bad version.</p>
+<pre class="prompt flux" data-label="FLUX · Equipment · 1024 × 1024" data-mode="flux"><code>Product photo at eye level of one single cast iron kettlebell standing on a plain light grey studio surface. It has a smooth round matte black body, a flat base and one thick black handle shaped like an upside-down U, with a teal band painted around the body just below the handle. The whole kettlebell is inside the frame with space on every side. Soft, even light comes from the upper left. Shot on an 85mm lens at f/8 with everything in sharp focus. Style: clean product reference photography. Mood: neutral.</code></pre>
+<figure><img src="../assets/examples/p-kettlebell.jpg" alt="Kettlebell reference picture" width="1024" height="1024" loading="lazy"><figcaption>kettlebell.png</figcaption></figure>
+<p>Use the <b>new picture</b> workflow from step 1, and save it as <code>kettlebell.png</code>. Plain surfaces and one color marker make it easy to check later.</p>
+<p><b>Why a kettlebell?</b> FLUX got the usual dumbbell hold for this exercise wrong in nine tries out of nine, and the kettlebell hold right in three out of three. Always test the grip first. See the <a href="../reference/gym-equipment.html">equipment sheet</a>.</p>
+<h2>2. Make the hardest pose first</h2>
+<pre class="prompt flux" data-label="FLUX · Squat pose · 1344 × 768 · 1 front view, 2 kettlebell" data-mode="edit"><code>Full-body three-quarter view of the man from image 1 at the lowest point of a deep goblet squat, holding the kettlebell from image 2 at his chest. Keep his face, hair, beard, body, clothes, shoes and watch the same as in image 1, and the kettlebell the same as in image 2. His body is now turned 45 degrees to the left of the camera. His hips have dropped down to the height of his knees, so the tops of his thighs are level like a chair seat, and his knees are deeply bent and point the same way as his toes. His feet are flat on the floor, a little wider than his shoulders, with the toes turned slightly out. His chest is lifted and his back is long and straight. He grips the two vertical sides of the kettlebell's handle, his left hand around the left side and his right hand around the right side, thumbs on top, and its round body rests against the middle of his chest, with his elbows between his knees. He looks straight ahead with a calm, focused face. The camera is far enough back that he fills the lower two thirds of the picture, with plain wall in the whole upper third above his head, enough room for him to stand up. The setting is a bright, modern gym with a black rubber floor, a beige wall with one navy stripe and tall windows on the left, strongly out of focus. Soft daylight comes from the left and he casts a soft shadow on the floor. Shot on an 85mm lens at f/2 from hip height. Photorealistic fitness instruction photo, sharp focus on the man.</code></pre>
+<p><b>Workflow:</b> <a href="../assets/workflows/3-combine-two-pictures.json" download>combine two pictures</a>. Drag the file onto the ComfyUI canvas.</p>
+<p>Look at how depth is described: hips at the height of the knees, thighs level <b>like a chair seat</b>. It gave a deep squat every time. “Thighs parallel to the floor” gave a half squat.</p>
+<p>Make six, and keep the best as <code>squat-pose.png</code>. Check it against <a href="https://www.nasm.org/resource-center/exercise-library/goblet-squat">NASM's goblet squat guide</a>.</p>
+<h2>3. Move the camera back</h2>
+<p>He needs room above his head to stand up. The prompt above asks for that, but FLUX ignored it, so make it a separate edit.</p>
+<pre class="prompt flux" data-label="FLUX · Camera back · 1344 × 768 · image 1 is squat-pose.png" data-mode="edit"><code>Image 1 is the scene. Keep the same man, face, clothes, shoes, watch, kettlebell, body position, room and light. Change only the camera: it has moved further back, so he is now smaller and stands in the lower half of the picture, with his shoes near the bottom edge. The upper half of the picture is plain beige wall and ceiling. Photorealistic, sharp focus on the man.</code></pre>
+<p>Use the <b>change one picture</b> workflow. Then crop in with any image editor, so that his standing height would just fit, and scale it back to 1344 × 768. Save it as <code>squat-wide.png</code>.</p>
+<div class="pair"><figure><img src="../assets/examples/p-squat-pose.jpg" alt="Deep squat, close framing" width="1344" height="768" loading="lazy"><figcaption>squat-pose.png: right pose, no headroom</figcaption></figure><figure><img src="../assets/examples/p-squat-wide.jpg" alt="The same squat with the camera further back" width="1344" height="768" loading="lazy"><figcaption>The camera moved back, before cropping</figcaption></figure></div>
+<h2>4. Add the gym behind him</h2>
+<pre class="prompt flux" data-label="FLUX · Gym background · 1344 × 768 · image 1 is squat-wide.png" data-mode="edit"><code>Image 1 is the scene. Keep the man, his face, clothes, shoes, watch, kettlebell, body position, size, the light, the floor and the camera exactly the same as in image 1. Change only the background: against the far wall on the right there is now a black squat rack and a long rack of dumbbells, and a stack of black and teal exercise mats stands on the left below the stripe. The equipment is far behind him and softly out of focus, and the floor around his feet stays clear. Photorealistic, sharp focus on the man.</code></pre>
+<figure><img src="../assets/examples/p-squat.jpg" alt="Trainer at the bottom of a squat in a gym" width="1344" height="768" loading="lazy"><figcaption>squat.png, the finished scene.</figcaption></figure>
+<p>Don't use a separate picture of a gym as a reference. FLUX copies its exact camera view, and the trainer ends up small and pasted in.</p>
 <h2>5. Done when</h2>
-<ul class="todo" data-key="project-2"><li><code>dumbbell.png</code></li><li><code>gym.png</code>, with a clear floor</li><li><code>start.png</code>, which passes all five checks</li></ul>
-<div class="quiz" data-why="Stating the exact number is the clearest fix.">
-<p>The scene shows two dumbbells. What do you change?</p>
-<div class="opts"><button data-correct>Write “one single dumbbell”</button><button>Write “not two dumbbells”</button><button>Raise the picture size</button></div></div>
-<div class="quiz" data-why="One empty room can be the background for every shot and every video.">
-<p>Why build the gym without people first?</p>
-<div class="opts"><button data-correct>It can be reused</button><button>It needs no light</button><button>It skips a seed</button></div></div>
-<div class="ask"><b>Ask me.</b> Tell me which equipment you want and I will write its reference prompt.</div>
+<ul class="todo" data-key="project-2b"><li><code>kettlebell.png</code></li><li><code>squat.png</code>: hips level with knees, heels flat, chest up</li><li>Both hands hold the sides of the handle</li><li>There is room above his head to stand up</li></ul>
+<div class="quiz" data-why="Going from standing to squatting turned him around and dropped his head.">
+<p>Why make the bottom position before the standing one?</p>
+<div class="opts"><button data-correct>It keeps his pose</button><button>It renders much faster</button><button>It hides the gym</button></div></div>
+<div class="quiz" data-why="After three different wordings, change the equipment or the hold.">
+<p>FLUX draws the same wrong grip again and again. What do you do?</p>
+<div class="opts"><button data-correct>Change the equipment</button><button>Try more seeds</button><button>Write longer prompts</button></div></div>
+<div class="ask"><b>Ask me.</b> Tell me which equipment you want, and I will suggest a grip to test first.</div>
 <nav class="nav bottom"><a href="0012-cast-your-trainer.html">← 0012 · Cast Your Trainer</a><a class="next" href="0014-draw-the-storyboard.html">0014 · Draw the Storyboard →</a></nav>
 <footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/gym-equipment.html">gym equipment</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
 <script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>

@@ -1,33 +1,30 @@
 {
- "1": {
+ "unet": {
   "class_type": "UNETLoader",
   "inputs": {
    "unet_name": "flux-2-klein-9b.safetensors",
    "weight_dtype": "default"
-  },
-  "_meta": {
-   "title": "FLUX.2 klein 9B"
   }
  },
- "2": {
+ "clip": {
   "class_type": "CLIPLoader",
   "inputs": {
    "clip_name": "qwen_3_8b_fp8mixed.safetensors",
    "type": "flux2"
   }
  },
- "3": {
+ "vae": {
   "class_type": "VAELoader",
   "inputs": {
    "vae_name": "flux2-vae.safetensors"
   }
  },
- "4": {
+ "pos": {
   "class_type": "CLIPTextEncode",
   "inputs": {
    "text": "Image 1 is a character reference sheet. Make one single photo of the same man, with the same face, hair, beard, body and clothes: a fitted navy blue training t-shirt, charcoal joggers, white training shoes and a black watch on his left wrist. He now stands alone in strict left profile, full body from head to toe, arms relaxed at his sides, with floor visible below both shoes and space above his head. Plain light grey studio background. Soft, even light comes from the front. Photorealistic, sharp focus.",
    "clip": [
-    "2",
+    "clip",
     0
    ]
   },
@@ -35,16 +32,16 @@
    "title": "PROMPT: paste here"
   }
  },
- "5": {
+ "neg": {
   "class_type": "ConditioningZeroOut",
   "inputs": {
    "conditioning": [
-    "4",
+    "pos",
     0
    ]
   }
  },
- "6": {
+ "size": {
   "class_type": "EmptyFlux2LatentImage",
   "inputs": {
    "width": 832,
@@ -55,20 +52,20 @@
    "title": "Picture size"
   }
  },
- "20": {
+ "img0": {
   "class_type": "LoadImage",
   "inputs": {
    "image": "sheet.png"
   },
   "_meta": {
-   "title": "IMAGE 1: character sheet"
+   "title": "IMAGE 1: the picture to change"
   }
  },
- "21": {
+ "fit0": {
   "class_type": "ImageScaleToTotalPixels",
   "inputs": {
    "image": [
-    "20",
+    "img0",
     0
    ],
    "upscale_method": "lanczos",
@@ -76,62 +73,62 @@
    "resolution_steps": 16
   }
  },
- "22": {
+ "enc0": {
   "class_type": "VAEEncode",
   "inputs": {
    "pixels": [
-    "21",
+    "fit0",
     0
    ],
    "vae": [
-    "3",
+    "vae",
     0
    ]
   }
  },
- "23": {
+ "p0": {
   "class_type": "ReferenceLatent",
   "inputs": {
    "conditioning": [
-    "4",
+    "pos",
     0
    ],
    "latent": [
-    "22",
+    "enc0",
     0
    ]
   }
  },
- "24": {
+ "n0": {
   "class_type": "ReferenceLatent",
   "inputs": {
    "conditioning": [
-    "5",
+    "neg",
     0
    ],
    "latent": [
-    "22",
+    "enc0",
     0
    ]
   }
  },
- "7": {
+ "ks": {
   "class_type": "KSampler",
   "inputs": {
    "model": [
-    "1",
+    "unet",
     0
    ],
    "positive": [
-    "23",
+    "p0",
     0
    ],
    "negative": [
-    "24",
+    "n0",
     0
    ],
    "latent_image": [
-    "6",
+    "size",
     0
    ],
    "seed": 3002,
@@ -145,27 +142,27 @@
    "title": "Change the seed for a new take"
   }
  },
- "8": {
+ "dec": {
   "class_type": "VAEDecode",
   "inputs": {
    "samples": [
-    "7",
+    "ks",
     0
    ],
    "vae": [
-    "3",
+    "vae",
     0
    ]
   }
  },
- "9": {
+ "save": {
   "class_type": "SaveImage",
   "inputs": {
    "images": [
-    "8",
+    "dec",
     0
    ],
-   "filename_prefix": "exercise-video/side"
+   "filename_prefix": "exercise-video/picture"
   }
  }
 }

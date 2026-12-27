@@ -1,31 +1,31 @@
 {
- "1": {
+ "unet": {
   "class_type": "UNETLoader",
   "inputs": {
    "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
    "weight_dtype": "default"
   }
  },
- "2": {
+ "clip": {
   "class_type": "CLIPLoader",
   "inputs": {
    "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
    "type": "minimax"
   }
  },
- "3": {
+ "vae": {
   "class_type": "VAELoader",
   "inputs": {
    "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
   }
  },
- "4": {
+ "avae": {
   "class_type": "VAELoader",
   "inputs": {
    "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
   }
  },
- "10": {
+ "a": {
   "class_type": "LoadImage",
   "inputs": {
    "image": "welcome.png"
@@ -34,23 +34,23 @@
    "title": "PICTURE 1: first frame"
   }
  },
- "5": {
+ "cond": {
   "class_type": "MiniMaxH3ImageToVideo",
   "inputs": {
    "clip": [
-    "2",
+    "clip",
     0
    ],
    "vae": [
-    "3",
+    "vae",
     0
    ],
-   "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action fitness instruction video, the trainer shown in <Picture 1> stands in the gym with the dumbbell held upright against his chest, his lips closed in a small smile. The camera pushes in with small amplitude at slow speed as he looks into the lens, gives one short nod, and lifts the dumbbell slightly higher against his chest. He settles and holds the pose.\n\noverall_soundscape: Quiet gym room tone with a low ventilation hum and one soft breath.\n\nnon_diegetic_music: N/A",
+   "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action fitness instruction video, the trainer shown in <Picture 1> looks into the lens with a warm smile, both hands gripping the sides of the kettlebell handle at his chest. The camera pushes in with small amplitude at slow speed. The trainer in his thirties with a warm, clear, mid-low voice and a friendly, energetic pace (S1) says to the camera: <d>[English] This is the goblet squat. One kettlebell, one simple move.</d> His mouth moves naturally with the words, his eyebrows lift slightly, and he finishes with a small nod and a smile. His hands and the kettlebell stay still against his chest.\n\noverall_soundscape: Quiet gym room tone.\n\nnon_diegetic_music: N/A",
    "width": 896,
    "height": 512,
    "length": 124,
    "first_frame": [
-    "10",
+    "a",
     0
    ]
   },
@@ -58,24 +58,24 @@
    "title": "PROMPT, size and length"
   }
  },
- "6": {
+ "guide": {
   "class_type": "BasicGuider",
   "inputs": {
    "model": [
-    "1",
+    "unet",
     0
    ],
    "conditioning": [
-    "5",
+    "cond",
     0
    ]
   }
  },
- "7": {
+ "sig": {
   "class_type": "BasicScheduler",
   "inputs": {
    "model": [
-    "1",
+    "unet",
     0
    ],
    "scheduler": "simple",
@@ -86,13 +86,13 @@
    "title": "Steps"
   }
  },
- "8": {
+ "smp": {
   "class_type": "KSamplerSelect",
   "inputs": {
    "sampler_name": "res_multistep"
   }
  },
- "9": {
+ "noise": {
   "class_type": "RandomNoise",
   "inputs": {
    "noise_seed": 1
@@ -101,76 +101,76 @@
    "title": "Change the seed for a new take"
   }
  },
- "12": {
+ "out": {
   "class_type": "SamplerCustomAdvanced",
   "inputs": {
    "noise": [
-    "9",
+    "noise",
     0
    ],
    "guider": [
-    "6",
+    "guide",
     0
    ],
    "sampler": [
-    "8",
+    "smp",
     0
    ],
    "sigmas": [
-    "7",
+    "sig",
     0
    ],
    "latent_image": [
-    "5",
+    "cond",
     1
    ]
   }
  },
- "13": {
+ "dv": {
   "class_type": "VAEDecode",
   "inputs": {
    "samples": [
-    "12",
+    "out",
     0
    ],
    "vae": [
-    "3",
+    "vae",
     0
    ]
   }
  },
- "14": {
+ "da": {
   "class_type": "VAEDecodeAudio",
   "inputs": {
    "samples": [
-    "12",
+    "out",
     0
    ],
    "vae": [
-    "4",
+    "avae",
     0
    ]
   }
  },
- "15": {
+ "vid": {
   "class_type": "CreateVideo",
   "inputs": {
    "images": [
-    "13",
+    "dv",
     0
    ],
    "fps": 24,
    "audio": [
-    "14",
+    "da",
     0
    ]
   }
  },
- "16": {
+ "save": {
   "class_type": "SaveVideo",
   "inputs": {
    "video": [
-    "15",
+    "vid",
     0
    ],
    "filename_prefix": "exercise-video/clip",

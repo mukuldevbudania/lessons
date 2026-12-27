@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn from the Mistakes</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0017 <span class="level advanced">Project: exercise video</span></p>
+<h1>Learn from the Mistakes</h1>
+<p class="lede">The first version of this video was bad. Here is why, and what fixed it.</p>
+
+<p>These come from making the same video three times. The counts are small, so treat them as strong hints. “Tries” are different seeds of one prompt.</p>
+<h2>1. Some things FLUX cannot draw</h2>
+<p>Three different wordings of the dumbbell goblet grip failed in <b>9 of 9</b> tries. The kettlebell worked in <b>3 of 3</b>. If three wordings fail, change the subject, not the prompt.</p>
+<figure><img src="../assets/examples/m-grip.jpg" alt="Three wrong dumbbell grips and a correct kettlebell grip" width="2800" height="400" loading="lazy"><figcaption>Three wordings for the dumbbell, then the kettlebell.</figcaption></figure>
+<h2>2. Shapes beat gym terms</h2>
+<div class="table-wrap"><table>
+<tr><th>Wording</th><th>Result</th></tr>
+<tr><td>“thighs parallel to the floor”</td><td>Half squat</td></tr>
+<tr><td>“hips have dropped down to the height of his knees, so the tops of his thighs are level like a chair seat”</td><td>Deep squat in 6 of 6</td></tr>
+</table></div>
+<div class="pair"><figure><img src="../assets/examples/m-half-squat.jpg" alt="A half squat" width="1344" height="768" loading="lazy"><figcaption>“Parallel to the floor”</figcaption></figure><figure><img src="../assets/examples/p-squat-pose.jpg" alt="A deep squat" width="1344" height="768" loading="lazy"><figcaption>“Level like a chair seat”</figcaption></figure></div>
+<h2>3. FLUX draws every word</h2>
+<p>“Standing tall… <b>ready to squat</b>” made him squat in <b>3 of 4</b> standing pictures. Without the word, he stood in <b>6 of 6</b>. “His head is much <b>lower</b> in the picture” bowed his head in <b>15 of 15</b>. “The camera has moved further back” made the same space with his head up.</p>
+<figure><img src="../assets/examples/m-words.jpg" alt="Four pictures showing how single phrases changed the pose" width="1400" height="800" loading="lazy"><figcaption>The phrase on the left caused the fault. The one on the right fixed it.</figcaption></figure>
+<h2>4. A location picture locks the camera</h2>
+<p>With a gym picture as a reference, all four tries copied its exact wide view. Describe the room in words instead.</p>
+<figure><img src="../assets/examples/m-location.jpg" alt="Trainer small in a wide gym" width="1344" height="768" loading="lazy"><figcaption>The gym picture decided the camera, not the prompt.</figcaption></figure>
+<h2>5. Clips copy faults and invent drama</h2>
+<div class="table-wrap"><table>
+<tr><th>Prompt said</th><th>He did</th><th>Say instead</th></tr>
+<tr><td>“fingers open slightly, then close”</td><td>Let go, and pressed his palms together</td><td>“hands stay closed and still”</td></tr>
+<tr><td>“slightly out of breath”</td><td>Grimaced</td><td>“a warm, proud smile”</td></tr>
+<tr><td>“rolls his shoulders back”</td><td>Hunched up to his ears</td><td>“shoulders low and relaxed”</td></tr>
+<tr><td>One clip down, one clip up</td><td>Froze for up to two seconds each time</td><td>One clip per rep, squat pinned in the middle</td></tr>
+</table></div>
+<h2>6. The biggest mistake</h2>
+<div class="callout bad"><b>Nobody looked.</b> The bad grip and half squat were already in the pictures. Checking takes a minute. Filming them took half an hour. Every prompt had also passed the format checker, because it checks structure, not quality.</div>
+<h2>7. Your turn</h2>
+<p>This standing picture will go wrong in two ways. Fix it until the checker passes.</p>
+<div class="checker" data-mode="flux"><textarea>Full-body wide shot at eye level of a woman in a red t-shirt and black leggings in a bright gym, standing and about to do a deadlift with a barbell on the floor in front of her. She is not looking at the camera. Soft daylight comes from the left. Shot on a 50mm lens at f/4 with sharp focus. Style: clean fitness instruction photography. Mood: focused.</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt flux" data-label="FLUX · standing" data-mode="flux"><code>Full-body wide shot at eye level of a woman in a red t-shirt and black leggings, standing at her full height with straight knees and relaxed arms in a bright gym. A barbell with two black plates lies on the floor just in front of her shoes. Her face is turned to the left and she looks at the far wall. Soft daylight comes from the left. Shot on a 50mm lens at f/4 with sharp focus. Style: clean fitness instruction photography. Mood: focused.</code></pre>
+</details>
+<h2>8. Keep versions</h2>
+<p>For each version, keep the prompts, the results and one line on what changed. Change one thing at a time. Keep the failures too, because they show which words to avoid.</p>
+<div class="quiz" data-why="FLUX draws words about the future as if they were happening now.">
+<p>The standing picture keeps showing a squat. What do you check first?</p>
+<div class="opts"><button data-correct>Words about squatting</button><button>The picture size</button><button>The seed number</button></div></div>
+<div class="quiz" data-why="Someone still has to look at the result.">
+<p>What does a prompt that passes the checker prove?</p>
+<div class="opts"><button data-correct>Its format is right</button><button>Its picture is good</button><button>Its movement is safe</button></div></div>
+<div class="ask"><b>Ask me.</b> Show me a prompt and tell me what went wrong. We will find the word that caused it.</div>
+<nav class="nav bottom"><a href="0016-voice-and-finish.html">← 0016 · Voice It and Finish</a><a class="next" href="../reference/gym-equipment.html">Choose your next exercise →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/gym-equipment.html">gym equipment</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

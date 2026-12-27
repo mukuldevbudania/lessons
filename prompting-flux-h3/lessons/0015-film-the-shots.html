@@ -14,91 +14,84 @@
 
 <p class="eyebrow">Lesson 0015 <span class="level advanced">Project: exercise video</span></p>
 <h1>Film the Shots</h1>
-<p class="lede">Step 4 of 5. Turn the storyboard into five short clips.</p>
+<p class="lede">Step 4 of 5. Four short clips, starting with the hardest.</p>
 
-<div class="pipeline"><span class="stage"><a href="0012-cast-your-trainer.html">1. Trainer</a></span><span class="arrow">→</span><span class="stage"><a href="0013-build-the-gym.html">2. Gym</a></span><span class="arrow">→</span><span class="stage"><a href="0014-draw-the-storyboard.html">3. Storyboard</a></span><span class="arrow">→</span><span class="stage"><b>4. Clips</b></span><span class="arrow">→</span><span class="stage"><a href="0016-voice-and-finish.html">5. Finished video</a></span></div>
-<div class="callout warn"><b>Check the license first.</b> MiniMax's license for running H3 yourself does not cover the US, EU, UK or South Korea, even for personal use. <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/QA-about-License.md">Read their Q&amp;A</a>. The storyboard and voice steps don't need H3.</div>
-<h2>1. Set up the workflow</h2>
-<p><b>Workflow:</b> <a href="../assets/workflows/5-clip-first-frame.json" download>clip from one picture (shots 1, 2 and 6)</a>. Drag the file onto the ComfyUI canvas.</p>
-<p><b>Workflow:</b> <a href="../assets/workflows/6-clip-first-and-last-frame.json" download>clip between two pictures (shots 3 and 4)</a>. Drag the file onto the ComfyUI canvas.</p>
+<div class="pipeline"><span class="stage"><a href="0012-cast-your-trainer.html">1. Trainer</a></span><span class="arrow">→</span><span class="stage"><a href="0013-build-the-gym.html">2. Scene</a></span><span class="arrow">→</span><span class="stage"><a href="0014-draw-the-storyboard.html">3. Storyboard</a></span><span class="arrow">→</span><span class="stage"><b>4. Clips</b></span><span class="arrow">→</span><span class="stage"><a href="0016-voice-and-finish.html">5. Finished video</a></span></div>
+<div class="callout warn"><b>Check the license first.</b> MiniMax's license for running H3 yourself does not cover the US, EU, UK or South Korea, even for personal use. <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/QA-about-License.md">Read their Q&amp;A</a>. The picture steps don't need H3.</div>
+<h2>1. Settings</h2>
 <div class="table-wrap"><table>
 <tr><th>Setting</th><th>Draft</th><th>Final</th></tr>
 <tr><td>Size</td><td>896 × 512</td><td>1344 × 768</td></tr>
 <tr><td>Length</td><td>124 frames, which is 5.17 seconds</td><td>The same</td></tr>
-<tr><td>Steps</td><td>20</td><td>20 or more</td></tr>
+<tr><td>Steps</td><td>20</td><td>20</td></tr>
+<tr><td>Time on a DGX Spark</td><td>About 6 minutes a clip</td><td>17 to 20 minutes a clip</td></tr>
 </table></div>
-<p>Size and step advice is from <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">ComfyUI’s H3 page</a>. Draft all five clips before you make any final. A new size gives a new take, so check the final again.</p>
-<p>The draft size has the same shape as your pictures. With a different shape, the first and last pictures are fitted differently, and the scene can shift between them. On a DGX Spark, one draft clip took about 6 minutes, so five take about half an hour.</p>
-<h2>2. Film the exercise first</h2>
-<p>Shots 3 and 4 are the hardest and matter most. If they fail, the other clips are wasted.</p>
-<pre class="prompt h3" data-label="H3 · Shot 3, down · first and last frame · 5 seconds" data-mode="fl2va" data-seconds="5"><code>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.
+<p>Size and step advice is from <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">ComfyUI’s H3 page</a>. Get the prompt right at draft size. The final is a <b>new take</b>, so check it again.</p>
+<h2>2. Film one full rep in one clip</h2>
+<p>The clip starts and ends on <code>stand.png</code>, and <code>squat.png</code> is <b>pinned to the middle</b>. That gives one smooth movement, and it can loop for as many reps as you like.</p>
+<pre class="prompt h3" data-label="H3 · One full rep · first and last frame · 5 seconds" data-mode="fl2va" data-seconds="5"><code>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.
 
-integrated_multimodal_description: [Shot 1] Live-action fitness demonstration, the trainer begins in the standing position and side-view framing established by Picture 1. The camera holds a static shot as he bends his hips and knees together and lowers at a slow, even pace. The dumbbell stays vertical and close to his chest the whole way, moving down with his body, with both hands cupped under its top head. His heels stay flat, his chest stays upright, and his knees travel in line with his toes. The movement slows as his thighs approach parallel to the floor, and he settles into the exact squat position and composition established by Picture 2 at the end of the shot.
+integrated_multimodal_description: [Shot 1] Live-action fitness demonstration, one complete kettlebell goblet squat. The trainer begins standing tall in the position and framing established by Picture 1, both hands gripping the sides of the kettlebell handle, the round body of the kettlebell against his chest. The camera holds a static shot. During the first half he bends his knees and hips together and sinks straight down in one smooth, unhurried movement, until his hips are level with his knees. His eyes stay forward, his chest stays lifted, and both shoes stay flat on the same spot of the floor. He touches the lowest point for just a moment. During the second half he pushes the floor away and rises in one smooth, continuous movement, his hips and chest coming up together, and he reaches the tall standing position and composition established by Picture 2 exactly at the end of the shot. The kettlebell stays against his chest the whole time and travels down and up with his body.
 
-overall_soundscape: Quiet gym room tone with one slow, steady inhale and a soft creak of shoes on the rubber floor.
-
-non_diegetic_music: N/A</code></pre>
-<pre class="prompt h3" data-label="H3 · Shot 4, up · first and last frame · 5 seconds · swap the two pictures" data-mode="fl2va" data-seconds="5"><code>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.
-
-integrated_multimodal_description: [Shot 1] Live-action fitness demonstration, the trainer begins at the bottom of the goblet squat in the side-view framing established by Picture 1. The camera holds a static shot as he presses through his heels and rises at a steady pace, his hips and chest lifting together. The dumbbell stays vertical and close to his chest, moving up with his body, with both hands cupped under its top head. His knees and hips straighten together as the movement slows, and he settles into the exact standing position and composition established by Picture 2 at the end of the shot.
-
-overall_soundscape: Quiet gym room tone with one long, steady exhale and a soft creak of shoes on the rubber floor.
+overall_soundscape: Quiet gym room tone. One slow inhale through the nose on the way down, then one strong exhale on the way up, with a soft creak of rubber flooring.
 
 non_diegetic_music: N/A</code></pre>
-<p><b>How the equipment is described:</b> it moves <i>with the body</i>, stays <i>close to the chest</i>, and the hands stay <i>where they are</i>. Always say what the weight does, or H3 has to guess.</p>
-<p><b>Shortcut:</b> a slow squat looks right played backwards, so you can reverse shot 3 in your editor and skip shot 4. Don't do this for swings, throws or jumps.</p>
-<h2>3. Then film the rest</h2>
-<pre class="prompt h3" data-label="H3 · Shot 1, welcome · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+<p><b>Workflow:</b> <a href="../assets/workflows/6-clip-one-full-rep.json" download>one full rep</a>. Drag the file onto the ComfyUI canvas.</p>
+<p>The pin is the <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native">Add Guide for MiniMax H3</a> node. Frame 62 is halfway through 124 frames. For a move that goes down slowly and up fast, pin the picture later.</p>
+<p>Don't make one clip down and another up. H3 finished each half early and then stood still, so the reps looked robotic.</p>
+<h2>3. Let him speak</h2>
+<pre class="prompt h3" data-label="H3 · Welcome · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
 
-integrated_multimodal_description: [Shot 1] Live-action fitness instruction video, the trainer shown in &lt;Picture 1&gt; stands in the gym with the dumbbell held upright against his chest, his lips closed in a small smile. The camera pushes in with small amplitude at slow speed as he looks into the lens, gives one short nod, and lifts the dumbbell slightly higher against his chest. He settles and holds the pose.
+integrated_multimodal_description: [Shot 1] Live-action fitness instruction video, the trainer shown in &lt;Picture 1&gt; looks into the lens with a warm smile, both hands gripping the sides of the kettlebell handle at his chest. The camera pushes in with small amplitude at slow speed. The trainer in his thirties with a warm, clear, mid-low voice and a friendly, energetic pace (S1) says to the camera: &lt;d&gt;[English] This is the goblet squat. One kettlebell, one simple move.&lt;/d&gt; His mouth moves naturally with the words, his eyebrows lift slightly, and he finishes with a small nod and a smile. His hands and the kettlebell stay still against his chest.
 
-overall_soundscape: Quiet gym room tone with a low ventilation hum and one soft breath.
-
-non_diegetic_music: N/A</code></pre>
-<pre class="prompt h3" data-label="H3 · Shot 2, the grip · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
-
-integrated_multimodal_description: [Shot 1] Live-action fitness instruction video, a close-up of the trainer's two hands shown in &lt;Picture 1&gt;, cupped under the top head of the dumbbell. The camera holds a static shot as his fingers open slightly, then close firmly around the edges of the head, one hand after the other. The dumbbell stays vertical and still against his chest.
-
-overall_soundscape: Quiet gym room tone and the soft creak of palms gripping rubber.
+overall_soundscape: Quiet gym room tone.
 
 non_diegetic_music: N/A</code></pre>
-<pre class="prompt h3" data-label="H3 · Shot 6, finish · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+<pre class="prompt h3" data-label="H3 · Finish · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
 
-integrated_multimodal_description: [Shot 1] Live-action fitness instruction video, the trainer shown in &lt;Picture 1&gt; stands relaxed in the gym with the dumbbell hanging at his right side. The camera pulls out with small amplitude at slow speed as he lets out one long breath, rolls his shoulders back, and gives the camera a small nod with his lips closed. He ends standing tall and still.
+integrated_multimodal_description: [Shot 1] Live-action fitness instruction video, the trainer shown in &lt;Picture 1&gt; stands relaxed with his hands on his hips and looks into the lens with a warm smile. The camera holds a static shot. The trainer in his thirties with a warm, clear, mid-low voice and a friendly, energetic pace (S1) says to the camera: &lt;d&gt;[English] Rest for one minute, then go again. You've got this.&lt;/d&gt; His mouth moves naturally with the words, and he finishes with a small nod and a wide smile. His shoulders stay low and relaxed.
 
-overall_soundscape: Quiet gym room tone, one long exhale, and a faint rustle of his t-shirt.
+overall_soundscape: Quiet gym room tone.
 
 non_diegetic_music: N/A</code></pre>
-<p>The trainer's lips stay closed because the voice is added in step 5.</p>
-<h2>4. Check each clip slowly</h2>
-<p>Step through frame by frame, especially the <b>middle</b>. The first and last frames come from your pictures. Everything between them is new.</p>
+<p><b>Workflow:</b> <a href="../assets/workflows/5-clip-first-frame.json" download>clip from one picture</a>. Drag the file onto the ComfyUI canvas.</p>
+<p>A trainer who talks to the camera feels alive. Keep to about 10 words in 5 seconds, and turn turbo off for speech.</p>
+<h2>4. Film the hands</h2>
+<pre class="prompt h3" data-label="H3 · Grip · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action fitness instruction video, a close-up of the trainer's hands shown in &lt;Picture 1&gt;, closed firmly around the two sides of the kettlebell handle. The camera pushes in with small amplitude at slow speed. His hands stay closed and still on the handle for the whole shot while his chest rises and falls with one calm breath, and the kettlebell moves gently with it.
+
+overall_soundscape: Quiet gym room tone with one calm breath.
+
+non_diegetic_music: N/A</code></pre>
+<p>Say that the hands <b>stay closed and still</b>. Asked to “open slightly, then close”, he let go of the weight completely.</p>
+<h2>5. Check each clip</h2>
+<p>Step through it frame by frame, especially the middle.</p>
 <div class="table-wrap"><table>
 <tr><th>You see</th><th>Change</th></tr>
-<tr><td>The dumbbell bends, grows or splits</td><td>Say it “stays vertical and close to his chest”, or go back and make the picture clearer</td></tr>
-<tr><td>A hand lets go or passes through the weight</td><td>Name the contact again: “both hands cupped under its top head”</td></tr>
-<tr><td>Feet slide</td><td>The two pictures don't match. Fix <code>bottom.png</code></td></tr>
-<tr><td>Knees cave in or the back rounds</td><td>Describe that joint in the path. If it still happens, add a picture halfway down and film two clips</td></tr>
-<tr><td>Gym changes in the background</td><td>Use a still camera, and check that both pictures show the same room</td></tr>
+<tr><td>He freezes at the bottom or the end</td><td>Cut the still frames in the edit</td></tr>
+<tr><td>A hand lets go or slides</td><td>“Stays closed and still on the handle”</td></tr>
+<tr><td>Feet slide</td><td>Make <code>stand.png</code> again until the shoes match</td></tr>
+<tr><td>The weight bends or grows</td><td>“Stays against his chest the whole time and travels down and up with his body”</td></tr>
+<tr><td>A strange face</td><td>Remove words like “out of breath”. Ask for a relaxed smile</td></tr>
 </table></div>
-<p>Change one thing at a time and keep the seed, as in <a href="0008-diagnose-a-bad-clip.html">lesson 8</a>.</p>
-<h2>5. Check your own clip prompt</h2>
-<div class="checker" data-mode="fl2va" data-seconds="5"><textarea>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.
+<h2>6. Check your own prompt</h2>
+<div class="checker" data-mode="i2va" data-seconds="5"><textarea>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
 
 integrated_multimodal_description: [Shot 1] 
 
 overall_soundscape: 
 
 non_diegetic_music: </textarea></div>
-<h2>6. Done when</h2>
-<ul class="todo" data-key="project-4"><li>Shots 3 and 4: clean from first to last frame</li><li>Shots 1, 2 and 6</li><li>You checked hands, weight, feet, knees and back in the middle of each movement</li><li>Final versions rendered at 1344 × 768</li></ul>
-<div class="callout skill"><b>Claude skill: <a href="../reference/claude-skills.html">exercise-video</a>.</b> It can film and count the reps for you. To keep your own scene, copy <code>start.png</code> into its video folder under the name of the first position. It then builds the other positions from your picture. Its clip prompts are simpler than the ones here. Try: “Make a dumbbell goblet squat from my start picture, and show me the prompts first.”</div>
-<div class="quiz" data-why="If the movement fails, nothing else is worth filming yet.">
-<p>Which clips should you film first?</p>
-<div class="opts"><button data-correct>Down and up</button><button>Welcome and finish</button><button>Only the close-up</button></div></div>
-<div class="quiz" data-why="Both ends are fixed by your pictures. The middle is invented.">
-<p>Where do mistakes hide in a two-picture clip?</p>
-<div class="opts"><button data-correct>In the middle</button><button>At the start</button><button>At the end</button></div></div>
-<div class="ask"><b>Ask me.</b> Paste a clip prompt and tell me what the weight did wrong.</div>
+<h2>7. Done when</h2>
+<ul class="todo" data-key="project-4b"><li>The rep is deep and smooth, with still feet</li><li>Hands stay on the weight in every frame</li><li>Every spoken word is right</li><li>Finals rendered at 1344 × 768 and checked again</li></ul>
+<div class="quiz" data-why="Half of 124 frames is 62, so he is lowest halfway through.">
+<p>Where do you pin the squat picture in a five-second clip?</p>
+<div class="opts"><button data-correct>At frame 62</button><button>At frame 124</button><button>At frame 1</button></div></div>
+<div class="quiz" data-why="The last frame flows into the first, so one clip becomes many reps.">
+<p>Why start and end the rep on the same picture?</p>
+<div class="opts"><button data-correct>It can loop</button><button>It looks sharper</button><button>It renders faster</button></div></div>
+<div class="ask"><b>Ask me.</b> Paste a clip prompt and tell me what went wrong in the clip.</div>
 <nav class="nav bottom"><a href="0014-draw-the-storyboard.html">← 0014 · Draw the Storyboard</a><a class="next" href="0016-voice-and-finish.html">0016 · Voice It and Finish →</a></nav>
 <footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/gym-equipment.html">gym equipment</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
 <script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>

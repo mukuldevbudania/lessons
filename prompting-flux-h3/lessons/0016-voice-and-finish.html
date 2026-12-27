@@ -14,68 +14,39 @@
 
 <p class="eyebrow">Lesson 0016 <span class="level advanced">Project: exercise video</span></p>
 <h1>Voice It and Finish</h1>
-<p class="lede">Step 5 of 5. A coach's voice, a clean edit, and a safety check.</p>
+<p class="lede">Step 5 of 5. One voice, a clear edit, and a safety check.</p>
 
-<div class="pipeline"><span class="stage"><a href="0012-cast-your-trainer.html">1. Trainer</a></span><span class="arrow">→</span><span class="stage"><a href="0013-build-the-gym.html">2. Gym</a></span><span class="arrow">→</span><span class="stage"><a href="0014-draw-the-storyboard.html">3. Storyboard</a></span><span class="arrow">→</span><span class="stage"><a href="0015-film-the-shots.html">4. Clips</a></span><span class="arrow">→</span><span class="stage"><b>5. Finished video</b></span></div>
-<h2>1. Make the voice</h2>
-<p>Each line starts just after its shot begins and ends before the next one. Keep to about three words per second.</p>
-<pre class="prompt voice" data-label="Chatterbox subtitles · the whole video" data-mode="srt"><code>1
-00:00:00,600 --&gt; 00:00:04,800
-This is the goblet squat. All you need is one dumbbell.
-
-2
-00:00:05,600 --&gt; 00:00:09,900
-Hold it upright at your chest, with both hands cupping the top.
-
-3
-00:00:10,600 --&gt; 00:00:15,100
-Breathe in, keep your chest up, and lower until your thighs are level.
-
-4
-00:00:15,800 --&gt; 00:00:20,200
-Push through your heels, breathe out, and stand up tall.
-
-5
-00:00:21,200 --&gt; 00:00:25,600
-Now three in a row, at your own steady pace.
-
-6
-00:00:36,800 --&gt; 00:00:41,000
-Rest for one minute, then go again. See you next time.</code></pre>
-<p><b>Workflow:</b> <a href="../assets/workflows/7-voice-with-times.json" download>voice with times</a>. Drag the file onto the ComfyUI canvas.</p>
-<figure><audio controls preload="none" src="../assets/examples/p-voice.mp3"></audio><figcaption>First take with the built-in voice. The long gap at 24 seconds is the three repetitions.</figcaption></figure>
-<p>Change the exercise words, then check your script here:</p>
-<div class="checker" data-mode="srt"><textarea>1
-00:00:00,600 --&gt; 00:00:04,800
-</textarea></div>
-<h2>2. Put it together</h2>
-<p>Any video editor works. In order:</p>
-<div class="step"><div class="n">1</div><div>Place the clips: 1, 2, 3, 4. Each lasts 5.17 seconds.</div></div>
-<div class="step"><div class="n">2</div><div>Copy clips 3 and 4 three times, at double speed. That makes three smooth repetitions of about 5 seconds each. Mute them.</div></div>
-<div class="step"><div class="n">3</div><div>Add clip 6. The video is now about 41 seconds.</div></div>
-<div class="step"><div class="n">4</div><div>Put the voice on its own track, starting at 0:00. The times already match.</div></div>
-<div class="step"><div class="n">5</div><div>Keep the gym sound from the clips quietly underneath, and add one music track. Lower the music when the coach speaks.</div></div>
-<div class="step"><div class="n">6</div><div>Add text: the exercise name, one short cue per shot, and a counter for the three reps.</div></div>
-<p>Only need a quick preview? ComfyUI's <b>Concatenate Video</b> node joins clips in order.</p>
+<div class="pipeline"><span class="stage"><a href="0012-cast-your-trainer.html">1. Trainer</a></span><span class="arrow">→</span><span class="stage"><a href="0013-build-the-gym.html">2. Scene</a></span><span class="arrow">→</span><span class="stage"><a href="0014-draw-the-storyboard.html">3. Storyboard</a></span><span class="arrow">→</span><span class="stage"><a href="0015-film-the-shots.html">4. Clips</a></span><span class="arrow">→</span><span class="stage"><b>5. Finished video</b></span></div>
+<h2>1. Coach in his own voice</h2>
+<p>He already speaks in the welcome clip. Save that clip's sound as <code>voice-sample.wav</code>, and let Chatterbox copy it for the coaching lines. Then the whole video has one voice.</p>
+<pre class="prompt voice" data-label="Chatterbox · grip" data-mode="tts" data-pack="classic"><code>Grip both sides of the handle, and keep the weight close to your chest.</code></pre>
+<pre class="prompt voice" data-label="Chatterbox · going down" data-mode="tts" data-pack="classic"><code>Breathe in, and sit straight down.</code></pre>
+<pre class="prompt voice" data-label="Chatterbox · the pause" data-mode="tts" data-pack="classic"><code>Hips level with your knees. Heels down, chest up.</code></pre>
+<pre class="prompt voice" data-label="Chatterbox · standing up" data-mode="tts" data-pack="classic"><code>Breathe out, push the floor away, and stand tall.</code></pre>
+<pre class="prompt voice" data-label="Chatterbox · the reps" data-mode="tts" data-pack="classic"><code>Now let's do five together. Nice and steady.</code></pre>
+<p><b>Workflow:</b> <a href="../assets/workflows/7-voice-line.json" download>voice line</a>. Drag the file onto the ComfyUI canvas.</p>
+<p>The settings are 0.6 for <code>exaggeration</code> and 0.4 for <code>cfg_weight</code>, a little livelier than <a href="https://github.com/resemble-ai/chatterbox#original-chatterbox-tips">the defaults</a>. Make three takes of each line and pick the best. If you make a new welcome clip, make the lines again, because his voice changes a little.</p>
+<h2>2. Edit it</h2>
+<div class="step"><div class="n">1</div><div><b>Welcome</b>, with the exercise name on screen.</div></div>
+<div class="step"><div class="n">2</div><div><b>Grip</b>, with one short caption.</div></div>
+<div class="step"><div class="n">3</div><div><b>Teach.</b> Play the way down, then freeze the lowest frame for four seconds. Point labels at the knees, heels and chest while he explains. Then play the way up.</div></div>
+<div class="step"><div class="n">4</div><div><b>Five reps</b> at real speed. Cut the still frames at the bottom and top, loop the clip, and add a counter.</div></div>
+<div class="step"><div class="n">5</div><div><b>Finish</b>, with the rest time and “Stop if anything hurts”.</div></div>
+<div class="step"><div class="n">6</div><div>One music track under everything, much quieter whenever he speaks.</div></div>
+<p>Never speed up the reps to save time. Double speed was one of the things that made the first version look fake.</p>
 <h2>3. Check it before anyone follows it</h2>
-<div class="callout bad"><b>Someone may copy this movement.</b> AI can make a wrong movement look convincing. Compare your video with a <a href="https://www.nasm.org/resource-center/exercise-library/goblet-squat">coaching guide</a> cue by cue, and ask a qualified trainer to look at it if other people will use it. For a public workout channel, <a href="../../youtube-for-developers/lessons/0016-exercise-channel.html">film a real person</a> for the movement and use AI for the welcome, close-ups and mood shots.</div>
-<ul class="todo" data-key="project-5"><li>Voice, picture and text give the same instruction</li><li>The weight and hands stay correct in every repetition</li><li>Knees follow the toes, heels stay down, back stays straight</li><li>Easier option or “stop if it hurts” line added</li><li>Labelled as AI-generated, with <a href="https://support.google.com/youtube/answer/14328491">YouTube's disclosure</a> switched on if you upload it</li></ul>
+<div class="callout bad"><b>Someone may copy this movement.</b> AI can make a wrong movement look convincing. Compare it with a <a href="https://www.nasm.org/resource-center/exercise-library/goblet-squat">coaching guide</a> cue by cue, and ask a qualified trainer to look at it if others will use it. For a public workout channel, <a href="../../youtube-for-developers/lessons/0016-exercise-channel.html">film a real person</a> for the movement.</div>
+<ul class="todo" data-key="project-5b"><li>Voice, picture and captions give the same instruction</li><li>You can hear every word over the music</li><li>Knees follow the toes, heels stay down, back stays straight</li><li>Labelled as AI-generated, with <a href="https://support.google.com/youtube/answer/14328491">YouTube's disclosure</a> switched on if you upload it</li></ul>
 <h2>4. Make the next one faster</h2>
-<p>Keep the trainer, gym and voice. For a new exercise you only need:</p>
-<ol><li>One equipment picture, if it is new</li><li>A start and an end position</li><li>One close-up</li><li>A new voice script</li></ol>
-<p>The <a href="../reference/gym-equipment.html">gym equipment sheet</a> has positions and wording for six more exercises. Start with slow ones where the weight stays near the body.</p>
-<h2>5. Recall</h2>
-<div class="quiz" data-why="Only the positions, close-up and script change.">
-<p>What can you reuse for your next exercise video?</p>
-<div class="opts"><button data-correct>Trainer, gym and voice</button><button>Only the voice script</button><button>Nothing at all here</button></div></div>
-<div class="quiz" data-why="The viewer needs the cue as the movement starts, not after it.">
-<p>When should the coach say “lower”?</p>
-<div class="opts"><button data-correct>As he starts lowering</button><button>After he stands up</button><button>Before the welcome shot</button></div></div>
-<div class="quiz" data-why="The same reference picture keeps it the same.">
-<p>Step 2. What fixes a dumbbell that changes between shots?</p>
-<div class="opts"><button data-correct>One equipment reference picture</button><button>A longer voice script</button><button>More gym in frame</button></div></div>
-<div class="ask"><b>Ask me.</b> Tell me your next exercise and I will list exactly which pictures you need.</div>
-<nav class="nav bottom"><a href="0015-film-the-shots.html">← 0015 · Film the Shots</a><a class="next" href="../reference/gym-equipment.html">Choose your next exercise →</a></nav>
+<p>Keep the trainer, gym and voice. A new exercise needs one equipment picture, its hardest pose, its start position, one close-up and new lines.</p>
+<div class="quiz" data-why="The coaching then matches the man we see speaking.">
+<p>Why take the voice from the welcome clip?</p>
+<div class="opts"><button data-correct>One voice throughout</button><button>It has music</button><button>It is louder</button></div></div>
+<div class="quiz" data-why="The pause gives people time to see each form cue.">
+<p>What goes on screen while the picture is frozen?</p>
+<div class="opts"><button data-correct>Labels for form cues</button><button>A new camera angle</button><button>The next exercise name</button></div></div>
+<div class="ask"><b>Ask me.</b> Tell me your next exercise and I will list the pictures and lines you need.</div>
+<nav class="nav bottom"><a href="0015-film-the-shots.html">← 0015 · Film the Shots</a><a class="next" href="0017-learn-from-the-mistakes.html">0017 · Learn from the Mistakes →</a></nav>
 <footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/gym-equipment.html">gym equipment</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
 <script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
 </body></html>

@@ -20,7 +20,7 @@
  "12": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "start.png"
+   "image": "stand.png"
   },
   "_meta": {
    "title": "SHOT PICTURE 3"
@@ -29,7 +29,7 @@
  "13": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "bottom.png"
+   "image": "squat.png"
   },
   "_meta": {
    "title": "SHOT PICTURE 4"

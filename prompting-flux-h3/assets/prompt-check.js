@@ -30,7 +30,7 @@
     if (mode === "edit") {
       if (!/\bimage 1\b/i.test(text)) add("error", "Name the reference: say what image 1 supplies.");
       if (!/\b(keep|same)\b/i.test(text)) add("error", "Say what stays the same.");
-      if (!/\b(change only|only change|now|place|put|wears?|holds?|stands?|sits?|walks?)\b/i.test(text)) add("error", "Say what is different in the new picture.");
+      if (!/\b(change only|only change|now|place|put|wears?|holds?|holding|grips?|stands?|sits?|walks?)\b/i.test(text)) add("error", "Say what is different in the new picture.");
     } else {
       var sentences = (text.match(/[.!?](\s|$)/g) || []).length, commas = (text.match(/,/g) || []).length;
       if (sentences < 2 && commas > 3) add("error", "This is a keyword list. Rewrite it as sentences.");
@@ -43,6 +43,8 @@
       }
       if (!/\b(\d+mm|f\/\d|depth of field|focus|macro|anamorphic)\b/i.test(text)) add("warn", "Add a lens or focus choice, such as 35mm or shallow depth of field.");
       if (!/Style:\s*\S/.test(text) || !/Mood:\s*\S/.test(text)) add("warn", "End with Style: ... Mood: ... to keep a set of shots consistent.");
+      var soon = plain.match(/\b(ready to|about to|preparing to|getting ready to)\s+\w+/i);
+      if (soon) add("warn", "\"" + soon[0] + "\" may be drawn as if it is happening now. Describe only this moment.");
       var filler = text.match(/\b(masterpiece|best quality|ultra[- ]?detailed|trending on \w+|award[- ]winning|[48]k)\b/i);
       if (filler) add("warn", "\"" + filler[0] + "\" describes nothing visible. Replace it with a real detail.");
     }

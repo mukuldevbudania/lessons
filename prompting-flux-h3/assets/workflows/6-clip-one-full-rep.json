@@ -1,0 +1,228 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+  }
+ },
+ "avae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "a": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "stand.png"
+  },
+  "_meta": {
+   "title": "PICTURE 1: first frame"
+  }
+ },
+ "b": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "stand.png"
+  },
+  "_meta": {
+   "title": "PICTURE 2: last frame"
+  }
+ },
+ "cond": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "prompt": "How the reference pictures align with the target video \u2014 Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] Live-action fitness demonstration, one complete kettlebell goblet squat. The trainer begins standing tall in the position and framing established by Picture 1, both hands gripping the sides of the kettlebell handle, the round body of the kettlebell against his chest. The camera holds a static shot. During the first half he bends his knees and hips together and sinks straight down in one smooth, unhurried movement, until his hips are level with his knees. His eyes stay forward, his chest stays lifted, and both shoes stay flat on the same spot of the floor. He touches the lowest point for just a moment. During the second half he pushes the floor away and rises in one smooth, continuous movement, his hips and chest coming up together, and he reaches the tall standing position and composition established by Picture 2 exactly at the end of the shot. The kettlebell stays against his chest the whole time and travels down and up with his body.\n\noverall_soundscape: Quiet gym room tone. One slow inhale through the nose on the way down, then one strong exhale on the way up, with a soft creak of rubber flooring.\n\nnon_diegetic_music: N/A",
+   "width": 896,
+   "height": 512,
+   "length": 124,
+   "first_frame": [
+    "a",
+    0
+   ],
+   "last_frame": [
+    "b",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "PROMPT, size and length"
+  }
+ },
+ "m0": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "squat.png"
+  },
+  "_meta": {
+   "title": "MIDDLE PICTURE"
+  }
+ },
+ "g0": {
+  "class_type": "MiniMaxH3AddGuide",
+  "inputs": {
+   "positive": [
+    "cond",
+    0
+   ],
+   "latent": [
+    "cond",
+    1
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "image": [
+    "m0",
+    0
+   ],
+   "frame_idx": 62
+  },
+  "_meta": {
+   "title": "Pin it: frame 62 is the middle"
+  }
+ },
+ "guide": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "conditioning": [
+    "g0",
+    0
+   ]
+  }
+ },
+ "sig": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 20,
+   "denoise": 1.0
+  },
+  "_meta": {
+   "title": "Steps"
+  }
+ },
+ "smp": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "res_multistep"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1
+  },
+  "_meta": {
+   "title": "Change the seed for a new take"
+  }
+ },
+ "out": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guide",
+    0
+   ],
+   "sampler": [
+    "smp",
+    0
+   ],
+   "sigmas": [
+    "sig",
+    0
+   ],
+   "latent_image": [
+    "cond",
+    1
+   ]
+  }
+ },
+ "dv": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "out",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "da": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "out",
+    0
+   ],
+   "vae": [
+    "avae",
+    0
+   ]
+  }
+ },
+ "vid": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "dv",
+    0
+   ],
+   "fps": 24,
+   "audio": [
+    "da",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "vid",
+    0
+   ],
+   "filename_prefix": "exercise-video/clip",
+   "format": "auto",
+   "codec": "auto"
+  }
+ }
+}

@@ -1,33 +1,30 @@
 {
- "1": {
+ "unet": {
   "class_type": "UNETLoader",
   "inputs": {
    "unet_name": "flux-2-klein-9b.safetensors",
    "weight_dtype": "default"
-  },
-  "_meta": {
-   "title": "FLUX.2 klein 9B"
   }
  },
- "2": {
+ "clip": {
   "class_type": "CLIPLoader",
   "inputs": {
    "clip_name": "qwen_3_8b_fp8mixed.safetensors",
    "type": "flux2"
   }
  },
- "3": {
+ "vae": {
   "class_type": "VAELoader",
   "inputs": {
    "vae_name": "flux2-vae.safetensors"
   }
  },
- "4": {
+ "pos": {
   "class_type": "CLIPTextEncode",
   "inputs": {
-   "text": "Place the man from image 1 in the gym from image 3, holding the dumbbell from image 2. Keep his face, hair, beard, body and clothes the same as in image 1, the dumbbell the same as in image 2, and the gym the same as in image 3. He now stands in the middle of the clear floor in strict left profile, feet hip-width apart and flat on the floor, knees soft, back straight, eyes looking ahead. He holds the one dumbbell vertically against his chest, with both hands cupped under its top head and his elbows pointing down. His whole body is in frame from head to toe, with floor visible below his shoes and space above his head. The camera is at hip height. Soft daylight comes from the left. Photorealistic, sharp focus.",
+   "text": "Image 1 is the scene and image 2 shows the same man's face from the front. Keep the same man, face, hair, beard, navy t-shirt, charcoal joggers, watch, room and light. A medium-wide shot from the knees up at eye level. He now faces the camera with a warm, proud smile, mouth closed, shoulders low and relaxed, his hands resting on his hips. The kettlebell from image 3 stands on a black wooden box beside him on the right. The racks and mats behind him are strongly out of focus. Photorealistic, sharp focus on his face.",
    "clip": [
-    "2",
+    "clip",
     0
    ]
   },
@@ -35,16 +32,16 @@
    "title": "PROMPT: paste here"
   }
  },
- "5": {
+ "neg": {
   "class_type": "ConditioningZeroOut",
   "inputs": {
    "conditioning": [
-    "4",
+    "pos",
     0
    ]
   }
  },
- "6": {
+ "size": {
   "class_type": "EmptyFlux2LatentImage",
   "inputs": {
    "width": 1344,
@@ -55,20 +52,20 @@
    "title": "Picture size"
   }
  },
- "20": {
+ "img0": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "side.png"
+   "image": "stand.png"
   },
   "_meta": {
-   "title": "IMAGE 1: trainer, side view"
+   "title": "IMAGE 1: scene"
   }
  },
- "21": {
+ "fit0": {
   "class_type": "ImageScaleToTotalPixels",
   "inputs": {
    "image": [
-    "20",
+    "img0",
     0
    ],
    "upscale_method": "lanczos",
@@ -76,59 +73,59 @@
    "resolution_steps": 16
   }
  },
- "22": {
+ "enc0": {
   "class_type": "VAEEncode",
   "inputs": {
    "pixels": [
-    "21",
+    "fit0",
     0
    ],
    "vae": [
-    "3",
+    "vae",
     0
    ]
   }
  },
- "23": {
+ "p0": {
   "class_type": "ReferenceLatent",
   "inputs": {
    "conditioning": [
-    "4",
+    "pos",
     0
    ],
    "latent": [
-    "22",
+    "enc0",
     0
    ]
   }
  },
- "24": {
+ "n0": {
   "class_type": "ReferenceLatent",
   "inputs": {
    "conditioning": [
-    "5",
+    "neg",
     0
    ],
    "latent": [
-    "22",
+    "enc0",
     0
    ]
   }
  },
- "25": {
+ "img1": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "dumbbell.png"
+   "image": "sheet.png"
   },
   "_meta": {
-   "title": "IMAGE 2: equipment"
+   "title": "IMAGE 2: character sheet"
   }
  },
- "26": {
+ "fit1": {
   "class_type": "ImageScaleToTotalPixels",
   "inputs": {
    "image": [
-    "25",
+    "img1",
     0
    ],
    "upscale_method": "lanczos",
@@ -136,59 +133,59 @@
    "resolution_steps": 16
   }
  },
- "27": {
+ "enc1": {
   "class_type": "VAEEncode",
   "inputs": {
    "pixels": [
-    "26",
+    "fit1",
     0
    ],
    "vae": [
-    "3",
+    "vae",
     0
    ]
   }
  },
- "28": {
+ "p1": {
   "class_type": "ReferenceLatent",
   "inputs": {
    "conditioning": [
-    "23",
+    "p0",
     0
    ],
    "latent": [
-    "27",
+    "enc1",
     0
    ]
   }
  },
- "29": {
+ "n1": {
   "class_type": "ReferenceLatent",
   "inputs": {
    "conditioning": [
-    "24",
+    "n0",
     0
    ],
    "latent": [
-    "27",
+    "enc1",
     0
    ]
   }
  },
- "30": {
+ "img2": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "gym.png"
+   "image": "kettlebell.png"
   },
   "_meta": {
-   "title": "IMAGE 3: location"
+   "title": "IMAGE 3: equipment"
   }
  },
- "31": {
+ "fit2": {
   "class_type": "ImageScaleToTotalPixels",
   "inputs": {
    "image": [
-    "30",
+    "img2",
     0
    ],
    "upscale_method": "lanczos",
@@ -196,65 +193,65 @@
    "resolution_steps": 16
   }
  },
- "32": {
+ "enc2": {
   "class_type": "VAEEncode",
   "inputs": {
    "pixels": [
-    "31",
+    "fit2",
     0
    ],
    "vae": [
-    "3",
+    "vae",
     0
    ]
   }
  },
- "33": {
+ "p2": {
   "class_type": "ReferenceLatent",
   "inputs": {
    "conditioning": [
-    "28",
+    "p1",
     0
    ],
    "latent": [
-    "32",
+    "enc2",
     0
    ]
   }
  },
- "34": {
+ "n2": {
   "class_type": "ReferenceLatent",
   "inputs": {
    "conditioning": [
-    "29",
+    "n1",
     0
    ],
    "latent": [
-    "32",
+    "enc2",
     0
    ]
   }
  },
- "7": {
+ "ks": {
   "class_type": "KSampler",
   "inputs": {
    "model": [
-    "1",
+    "unet",
     0
    ],
    "positive": [
-    "33",
+    "p2",
     0
    ],
    "negative": [
-    "34",
+    "n2",
     0
    ],
    "latent_image": [
-    "6",
+    "size",
     0
    ],
-   "seed": 3006,
+   "seed": 5401,
    "steps": 4,
    "cfg": 1.0,
    "sampler_name": "euler",
@@ -265,27 +262,27 @@
    "title": "Change the seed for a new take"
   }
  },
- "8": {
+ "dec": {
   "class_type": "VAEDecode",
   "inputs": {
    "samples": [
-    "7",
+    "ks",
     0
    ],
    "vae": [
-    "3",
+    "vae",
     0
    ]
   }
  },
- "9": {
+ "save": {
   "class_type": "SaveImage",
   "inputs": {
    "images": [
-    "8",
+    "dec",
     0
    ],
-   "filename_prefix": "exercise-video/start"
+   "filename_prefix": "exercise-video/picture"
   }
  }
 }

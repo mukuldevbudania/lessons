@@ -16,13 +16,15 @@
 <h1>Gym Equipment</h1>
 <p class="lede">How to describe the weight, the hands and the movement for seven exercises.</p>
 
-<p>Use this with the <a href="../lessons/0012-cast-your-trainer.html">step-by-step exercise project</a>. The form cues come from the linked coaching pages. The difficulty ratings are this course's judgement and have not been tested in H3.</p>
+<p>Use this with the <a href="../lessons/0012-cast-your-trainer.html">step-by-step exercise project</a>. The form cues come from the linked coaching pages. Only the goblet squat has been tested through to video. The other difficulty ratings are this course's judgement.</p>
+<h2>Test the grip first</h2>
+<p>Before anything else, make three close-ups of the hands holding the equipment. If none is right after three different wordings, choose another hold or another piece of equipment.</p>
 <h2>Four rules for equipment</h2>
 <ol><li><b>Count it.</b> “One dumbbell in each hand, two in total.”</li><li><b>Name the contact.</b> Which part of the hand touches which part of the weight.</li><li><b>Say how it travels.</b> “The bar stays close to his legs as it rises.”</li><li><b>Say what stays still.</b> The bench, the rack, the feet.</li></ol>
 <h2>Exercise by exercise</h2>
 <div class="table-wrap"><table>
 <tr><th>Exercise</th><th>Start → end pictures</th><th>Words for the hands and weight</th><th>Watch for</th><th>AI difficulty</th></tr>
-<tr><td><b><a href="https://www.nasm.org/resource-center/exercise-library/goblet-squat">Goblet squat</a></b><br>one dumbbell or kettlebell</td><td>Standing → thighs level with the floor</td><td>Held vertically at the chest, both hands cupping the top; it moves with the body</td><td>Weight drifting away from the chest</td><td>Easy</td></tr>
+<tr><td><b><a href="https://www.nasm.org/resource-center/exercise-library/goblet-squat">Goblet squat</a></b><br>one kettlebell</td><td>Hips at knee height, thighs level like a chair seat → standing</td><td>Hands around the two sides of the handle, thumbs on top; the round body rests against the chest</td><td>With a dumbbell, the grip failed in 9 of 9 tries. Use a kettlebell</td><td><b>Tested:</b> works</td></tr>
 <tr><td><b><a href="https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/">Hammer curl</a></b><br>two dumbbells</td><td>Arms straight at the thighs → dumbbells near the front of the shoulders</td><td>One dumbbell in each hand, palms facing his body, thumbs around the handles; elbows stay by his sides</td><td>Elbows moving forward, a third dumbbell</td><td>Easy</td></tr>
 <tr><td><b><a href="https://www.acefitness.org/resources/everyone/exercise-library/169/seated-high-back-rows/">Seated machine row</a></b><br>machine</td><td>Arms straight, chest on the pad → handles pulled back</td><td>Both hands on the handles at shoulder height; the seat and frame stay still while the handles move</td><td>Handles separating from the machine</td><td>Medium</td></tr>
 <tr><td><b><a href="https://www.acefitness.org/resources/everyone/exercise-library/19/chest-press/">Dumbbell chest press</a></b><br>two dumbbells, bench</td><td>Arms straight above → dumbbells at mid-chest</td><td>Palms facing forward; head, shoulders and hips stay on the bench, feet on the floor</td><td>Bench changing shape, arched lower back</td><td>Medium</td></tr>
@@ -34,7 +36,7 @@
 <h2>Which camera?</h2>
 <div class="table-wrap"><table>
 <tr><th>Movement</th><th>Camera</th></tr>
-<tr><td>Squats, deadlifts, rows, swings</td><td>Side view, at hip height</td></tr>
+<tr><td>Squats, deadlifts, rows, swings</td><td>Turned 45 degrees or side view, at hip height</td></tr>
 <tr><td>Curls, shoulder raises</td><td>Front view, at chest height</td></tr>
 <tr><td>Bench exercises</td><td>Side view, at bench height</td></tr>
 <tr><td>Machines</td><td>Side view that shows the moving part</td></tr>
@@ -43,9 +45,9 @@
 <pre class="prompt flux" data-label="FLUX · kettlebell · 1024 × 1024" data-mode="flux"><code>Close-up product photo at eye level of one single kettlebell standing on a plain light grey studio surface. It has a smooth matte black body, a flat base and one thick curved handle with a thin teal ring at each end. The whole kettlebell is inside the frame with space on every side. Soft, even light comes from the upper left. Shot on an 85mm lens at f/8 with everything in sharp focus. Style: clean product reference photography. Mood: neutral.</code></pre>
 <pre class="prompt flux" data-label="FLUX · barbell · 1344 × 768" data-mode="flux"><code>Wide product photo at eye level of one straight steel barbell lying on a plain light grey studio floor, seen from the front with its full length inside the frame. One plain matte black plate of the same size sits on each end, held by a silver collar. The bar between the plates is bare chrome with fine knurling. Soft, even light comes from the upper left. Shot on a 50mm lens at f/8 with everything in sharp focus. Style: clean product reference photography. Mood: neutral.</code></pre>
 <pre class="prompt flux" data-label="FLUX · flat bench · 1344 × 768" data-mode="flux"><code>Three-quarter view product photo at eye level of one flat weight bench on a plain light grey studio floor. It has one long matte black pad, a dark grey steel frame and two wide feet. The whole bench is inside the frame with space on every side. Soft, even light comes from the upper left. Shot on a 50mm lens at f/8 with everything in sharp focus. Style: clean product reference photography. Mood: neutral.</code></pre>
-<p>For big machines, put the machine in the location picture instead of making it a separate reference. That leaves fewer things for FLUX to combine.</p>
+<p>For big machines, describe the machine in the pose prompt, and add the rest of the gym in a separate edit.</p>
 <h2>When there are too many pictures</h2>
-<p>Klein accepts <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">up to four references</a>. If you have a trainer, two pieces of equipment and a gym, first add the bench or rack to the empty gym picture. Then use that as your gym.</p>
+<p>Klein accepts <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">up to four references</a>. Add one thing at a time: the pose with its equipment first, then the bench or rack in a separate edit.</p>
 <div class="callout warn"><b>Heavier lifts need more care.</b> A generated deadlift or swing can look smooth with unsafe form. Check it against the linked page, and ask a qualified trainer before others copy it.</div>
 <div class="ask"><b>Ask me.</b> Name an exercise and its equipment. I will write the start and end positions.</div>
 
