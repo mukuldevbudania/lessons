@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · YouTube for Developers</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav top">
+    <a href="../../index.html">↑ Courses</a>
+    <span class="muted">· YouTube for Developers</span>
+    <span class="spacer"></span>
+    <a href="../index.html">Course Home ▸</a>
+  </nav>
+
+  <p class="eyebrow">Reference</p>
+  <h1>Glossary</h1>
+  <p class="lede">Every term in the course, in plain language, with the developer analogy that makes it stick. One definition, used the same way in every lesson.</p>
+
+  <h2>The signals YouTube rewards</h2>
+  <table>
+    <tr><th>Term</th><th>Plain meaning</th><th>In your world</th></tr>
+    <tr><td><strong>Impressions</strong></td><td>How many times YouTube showed your thumbnail to someone. Top-of-funnel demand.</td><td>Request volume the system routes to you.</td></tr>
+    <tr><td><strong>Click-through rate</strong> (CTR)</td><td>Of the people shown your thumbnail and title, the share who click.</td><td>Conversion rate of a landing page above the fold.</td></tr>
+    <tr><td><strong>Watch time / retention</strong></td><td>Once they click, how long they stay. The signal that earns you more impressions.</td><td>Session length before users bail.</td></tr>
+    <tr><td><strong>Average view duration</strong></td><td>How long a typical viewer watches one video. Retention pulls it up or down.</td><td>Mean session duration.</td></tr>
+    <tr><td><strong>Retention curve</strong></td><td>The graph of how many viewers are still watching at each second of the video.</td><td>A funnel drop-off chart.</td></tr>
+    <tr><td><strong>Cliff / dip</strong></td><td>A cliff is a sudden vertical drop (often a slow intro); a dip is a smaller mid-video sag (tangents, dead air).</td><td>An error spike vs. a slow latency creep.</td></tr>
+    <tr><td><strong>Vanity metrics</strong></td><td>Likes and subscriber count: nice to see, but not what drives reach.</td><td>A CPU-temperature readout you don't page on.</td></tr>
+  </table>
+
+  <h2>Planning &amp; scripting</h2>
+  <table>
+    <tr><th>Term</th><th>Plain meaning</th><th>In your world</th></tr>
+    <tr><td><strong>Channel promise</strong></td><td>One sentence: who it's for, their specific pain, and the transformation you deliver. Kept in every video.</td><td>A typed contract / API.</td></tr>
+    <tr><td><strong>Target viewer</strong></td><td>The specific person you make videos for ("a 2-to-5-year backend dev"), not a crowd.</td><td>Ideal Customer Profile (ICP).</td></tr>
+    <tr><td><strong>Idea backlog</strong></td><td>A running list of video ideas you pull from instead of inventing on the spot.</td><td>Product backlog / issue tracker.</td></tr>
+    <tr><td><strong>Hook</strong></td><td>The first ~15 seconds. Where most viewers decide to stay or leave.</td><td>The happy path at the top of a function; an early return of value.</td></tr>
+    <tr><td><strong>Promise / payoff</strong></td><td>The intro states what the viewer will get; the payoff beats deliver it, one idea each.</td><td>Interface vs. implementation.</td></tr>
+    <tr><td><strong>Beat outline</strong></td><td>A script of one line per segment, not word-for-word. Keeps you on structure while the voiceover stays natural.</td><td>Pseudocode.</td></tr>
+    <tr><td><strong>Faceless</strong></td><td>Screen recording plus voiceover, no camera. Everything in this course works this way.</td><td>—</td></tr>
+  </table>
+
+  <h2>Recording &amp; editing</h2>
+  <table>
+    <tr><th>Term</th><th>Plain meaning</th></tr>
+    <tr><td><strong>OBS Studio</strong></td><td>Free app that records your screen and mic.</td></tr>
+    <tr><td><strong>Source</strong> (OBS)</td><td>One input in a recording: <em>Display Capture</em> (whole monitor), <em>Window Capture</em> (one app; safer), or <em>Audio Input Capture</em> (your mic).</td></tr>
+    <tr><td><strong>MKV / remux</strong></td><td>MKV is a recording format that survives a crash without corrupting the file; remux converts it to MP4 afterwards without re-encoding.</td></tr>
+    <tr><td><strong>dB / clipping</strong></td><td>Audio level on the meter. Aim for peaks around −12 to −6 dB; hitting 0 dB clips, which distorts the audio for good.</td></tr>
+    <tr><td><strong>Live vs. separate voiceover</strong></td><td>Talking while recording (faster) vs. recording the voice on its own track later (easier to fix mistakes).</td></tr>
+    <tr><td><strong>Jump cut</strong></td><td>A cut that removes a pause or mistake mid-shot. The main fix for dead air.</td></tr>
+    <tr><td><strong>DaVinci Resolve / CapCut</strong></td><td>Free editors: Resolve is full-featured, CapCut is quicker to learn.</td></tr>
+    <tr><td><strong>Captions</strong></td><td>On-screen text of what you say. YouTube auto-generates a draft; always review it, since it mangles technical terms.</td></tr>
+  </table>
+
+  <h2>Publishing &amp; growth</h2>
+  <table>
+    <tr><th>Term</th><th>Plain meaning</th></tr>
+    <tr><td><strong>YouTube Studio</strong></td><td>The creator dashboard where you upload, publish, and read analytics.</td></tr>
+    <tr><td><strong>Thumbnail</strong></td><td>The custom image shown next to your title. Your landing page; never ship the auto-grabbed frame.</td></tr>
+    <tr><td><strong>Test &amp; Compare</strong></td><td>YouTube's built-in A/B test for thumbnails.</td></tr>
+    <tr><td><strong>Chapters</strong></td><td>Timestamps in the description, starting at 0:00, that become a clickable table of contents.</td></tr>
+    <tr><td><strong>End screen / cards</strong></td><td>Clickable elements pointing viewers to your next video. The end screen covers the last 5–20 seconds.</td></tr>
+    <tr><td><strong>Schedule</strong></td><td>Setting a video to publish at a future time instead of now.</td></tr>
+    <tr><td><strong>Cadence</strong></td><td>How often you publish. The right one is the one you can keep.</td></tr>
+    <tr><td><strong>Shorts</strong></td><td>Short vertical videos. A cheap discovery funnel that points viewers to your long tutorials.</td></tr>
+    <tr><td><strong>YouTube Partner Program</strong> (YPP)</td><td>Ad-revenue monetization. Requires 1,000 subscribers plus 4,000 valid public watch hours in the last 12 months, or 10 million valid public Shorts views in the last 90 days. The 500-subscriber tier is a separate, lower tier for fan funding.</td></tr>
+  </table>
+
+  <h2>Channel playbooks (0013–0017)</h2>
+  <table>
+    <tr><th>Term</th><th>Plain meaning</th><th>In your world</th></tr>
+    <tr><td><strong>Brand Account</strong></td><td>A channel with its own name under your Google account. One Brand Account per channel.</td><td>A separate service in the same cloud org.</td></tr>
+    <tr><td><strong>Inauthentic content</strong></td><td>YouTube's monetization rule against mass-produced, templated or repetitive videos (formerly "repetitious content").</td><td>Copy-pasted services with no business logic.</td></tr>
+    <tr><td><strong>Reused content</strong></td><td>Monetization rule against others' material without substantial changes, including straight readings and compilations of other artists' songs.</td><td>Forking a repo and shipping it unchanged.</td></tr>
+    <tr><td><strong>AI use (disclosure)</strong></td><td>The Studio upload setting for realistic AI content, AI-generated music, or scenes that didn't happen.</td><td>A dependency declared in the manifest.</td></tr>
+    <tr><td><strong>Weights license</strong></td><td>The license on a model's trained files, which governs what you may do with its outputs. It can differ from the code license (MusicGen: MIT code, non-commercial weights).</td><td>A dependency license audit.</td></tr>
+    <tr><td><strong>ACE-Step 1.5</strong></td><td>Open-source music model (MIT), outputs OK for commercial use. The course's default for the music channel.</td><td>—</td></tr>
+    <tr><td><strong>TTS</strong></td><td>Text-to-speech: a model that narrates a script. Kokoro-82M (Apache-2.0) is monetizable; XTTS-v2 and F5-TTS are not.</td><td>—</td></tr>
+    <tr><td><strong>Public domain</strong></td><td>Works free of copyright, usable by anyone. Judged per country; modern translations of old texts usually aren't.</td><td>Code with no license restrictions.</td></tr>
+    <tr><td><strong>Follow-along</strong></td><td>An exercise video the viewer performs in real time, with timer, move name and "next up" on screen.</td><td>A runbook executed live.</td></tr>
+    <tr><td><strong>UGC</strong></td><td>User-generated-style content: authentic-feeling videos made for a brand's product, posted organically or run as ads.</td><td>Contract work for a client.</td></tr>
+    <tr><td><strong>Paid promotion</strong></td><td>The upload setting that labels branded content. Required alongside a clear in-video disclosure.</td><td>—</td></tr>
+    <tr><td><strong>Usage rights</strong></td><td>What a brand may do with your UGC video: platforms, organic vs paid ads, duration.</td><td>A software license grant.</td></tr>
+  </table>
+
+  <nav class="nav bottom">
+    <a href="../index.html">← Course Home</a>
+    <span class="spacer"></span>
+    <a href="../mission.html">mission</a>
+    <span class="muted">·</span>
+    <a href="../resources.html">resources</a>
+  </nav>
+
+</div>
+</body>
+</html>

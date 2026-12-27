@@ -28,7 +28,8 @@
   // Folder name -> stable course key. Add new courses here.
   var COURSE_KEYS = {
     "github-for-creatives": "github",
-    "ai-video-creation": "aivideo"
+    "ai-video-creation": "aivideo",
+    "youtube-for-developers": "youtube"
   };
 
   function storageKey(courseKey) { return "lessons.theme." + courseKey; }

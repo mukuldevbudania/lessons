@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0013 · Run Several Channels — One Account, One Weekly Batch</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav top">
+    <a href="../../index.html">↑ Courses</a>
+    <span class="muted">· YouTube for Developers</span>
+    <span class="spacer"></span>
+    <a href="../index.html">Course Home ▸</a>
+  </nav>
+
+  <p class="eyebrow">Lesson 0013 · Portfolio <span class="level advanced">Channel playbooks</span></p>
+  <h1>Run Several Channels — One Account, One Weekly Batch</h1>
+  <p class="lede">Music, teaching, mythology, exercise, UGC: five channels is five products. Set them up so they share a pipeline but never share a promise.</p>
+
+  <p>Lessons 0001–0012 taught the whole loop on one channel. Your mission is several small faceless channels, so this lesson is the architecture for running them side by side. About <strong>8 minutes</strong>. Your win: a <strong>channel portfolio sheet</strong> (one row per channel) and your <strong>second channel created</strong> under the same Google account.</p>
+
+  <h2>1. One Google account, one Brand Account per channel</h2>
+  <p>You don't need a new Google account per channel. A <strong>Brand Account</strong> lets a channel "use a different name on YouTube than your Google Account". You make one from your channel list with <strong>Create a new channel</strong>. Each Brand Account holds exactly one channel: "If the Brand Account already has a channel, you can't create a new one." So it's one Brand Account per channel. (<a href="https://support.google.com/youtube/answer/1646861">YouTube Help: Create a channel</a>)</p>
+  <div class="clickpath">
+    Your channel list → <b>Create a new channel</b> → name it after the channel's promise. (Exact menus move; the <a href="https://support.google.com/youtube/answer/1646861">help page</a> has the current steps.)
+  </div>
+  <p>Need help later, like an editor for the music channel? Studio → <b>Settings → Permissions</b> invites people as Manager, Editor, Viewer and so on, per channel, without sharing your password. Invitations expire after 30 days. (<a href="https://support.google.com/youtube/answer/9481328">YouTube Help: Channel permissions</a>)</p>
+
+  <div class="analogy">
+    <span class="tag">In your world</span>
+    The Google account is your <strong>cloud org</strong>; each channel is a separate <strong>service with its own deploy target</strong>. They share your build tooling (OBS, Resolve, ComfyUI, templates), but each has its own users, its own SLOs and its own metrics. Never mix two services' traffic into one dashboard.
+  </div>
+
+  <h2>2. Every channel gets its own viewer and promise</h2>
+  <p>The rule from <a href="0002-define-your-channel.html">Lesson 0002</a> applies <em>per channel</em>. A music video on your mythology channel confuses the viewer and the recommender at once. Write one promise per channel before you upload anything to it:</p>
+  <table>
+    <tr><th>Channel</th><th>One viewer</th><th>Faceless format</th><th>Playbook</th></tr>
+    <tr><td><strong>Teaching</strong></td><td>e.g. "junior devs stuck on X"</td><td>Screen recording + voiceover</td><td>Lessons 0001–0012</td></tr>
+    <tr><td><strong>Music</strong></td><td>e.g. "people who study or code to lo-fi"</td><td>Original AI-generated music + visuals</td><td><a href="0014-make-music-open-source.html">0014</a></td></tr>
+    <tr><td><strong>Mythology</strong></td><td>e.g. "adults who love myths retold"</td><td>Narration + public-domain art</td><td><a href="0015-mythology-channel.html">0015</a></td></tr>
+    <tr><td><strong>Exercise</strong></td><td>e.g. "desk workers, 10-minute routines"</td><td>Body-only follow-along + timers</td><td><a href="0016-exercise-channel.html">0016</a></td></tr>
+    <tr><td><strong>UGC</strong></td><td>A brand's customer, not yours</td><td>Product-in-hand, voiceover</td><td><a href="0017-ugc-content.html">0017</a></td></tr>
+  </table>
+
+  <h2>3. Share the pipeline, not the content</h2>
+  <p>Running five channels alone only works if you batch. Use one weekly production day across channels, with shared templates for thumbnails, intro and outro (<a href="0011-consistency-without-burnout.html">Lesson 0011</a>). But templates have a hard limit, and it's a monetization rule:</p>
+  <div class="callout bad">
+    <span class="tag">The mass-production trap</span>
+    YouTube won't monetize "AI-generated content made with generic or unoriginal templates giving the impression of mass production", or "Image slideshows, templated storylines, or scrolling text with minimal or no narrative, commentary, or educational value". The "Same intro and outro for your videos, but the bulk of your content is different" is fine. Template the <em>wrapper</em>, never the <em>substance</em>. (<a href="https://support.google.com/youtube/answer/1311392">YouTube channel monetization policies</a>)
+  </div>
+  <p>YouTube says its reused-content policy "applies to your channel as a whole", so a pile of lazy uploads can put the whole channel's Partner Program eligibility at risk, not just those videos.</p>
+
+  <div class="analogy">
+    <span class="tag">In your world</span>
+    Shared CI/CD is good; <strong>copy-pasted services</strong> are not. Five repos generated from one template with the business logic left as <code>TODO</code> isn't five products, it's one product spammed five times. The recommender (and the monetization reviewer) can tell.
+  </div>
+
+  <h2>4. Launch in sequence, not all at once</h2>
+  <p>Five half-fed channels lose to two well-fed ones. Start the second channel only once the first has a cadence you've kept for a month (<a href="0011-consistency-without-burnout.html">0011</a>). Each new channel then costs you a slot in an existing weekly batch, not a new process.</p>
+
+  <h2>5. Exercise: your portfolio sheet + channel #2</h2>
+  <ol class="steps">
+    <li>Make a sheet with one row per channel: <strong>name · one viewer · one-sentence promise · faceless format · cadence · launch order</strong>.</li>
+    <li>Gut-check each promise with the 0002 test: could you list 10 videos that obviously fit? If not, sharpen it.</li>
+    <li>Pick launch order: your strongest promise first, then the one that reuses most of your existing tools.</li>
+    <li>Create channel #2 as a Brand Account (click path above). Don't upload yet; first finish its playbook lesson.</li>
+  </ol>
+
+  <div class="callout">
+    <span class="tag">Primary source</span>
+    YouTube's own <a href="https://support.google.com/youtube/answer/1311392">channel monetization policies</a>. Read the inauthentic-content and reused-content sections once, slowly. They decide which of your channels can ever earn, and growth blogs regularly get them wrong.
+  </div>
+
+  <h2>6. Retrieval check (answer out loud first)</h2>
+  <div class="quiz">
+    <details>
+      <summary>Do you need a separate Google account for each channel?</summary>
+      <p>No. One Google account can own several Brand Accounts, one channel each, each with its own name. Permissions let others help per channel without your password.</p>
+    </details>
+    <details>
+      <summary>You use the same thumbnail template and intro on all your channels. Is that a monetization problem?</summary>
+      <p>Not by itself. The same intro and outro are allowed when the bulk of each video is different. The problem is templated <em>substance</em>: mass-produced AI videos or slideshows with little narrative, commentary or educational value.</p>
+    </details>
+    <details>
+      <summary>Why launch channels one at a time?</summary>
+      <p>Each channel needs a kept cadence to compound. Adding one only after the last is stable turns it into a slot in an existing batch, instead of five half-fed channels that all stall.</p>
+    </details>
+  </div>
+
+  <div class="teacher">
+    👩‍🏫 <strong>Five channels, one pipeline, five promises.</strong> You've got the architecture. Next is the channel with the most new tooling: <em>0014 · Music</em>, where you generate your own commercially usable music with open-source models. Not sure which channel to launch first, or if two of your promises overlap? Paste your portfolio sheet and we'll sort it.
+  </div>
+
+  <nav class="nav bottom">
+    <a href="0012-road-to-monetization.html">← 0012 · Monetization</a>
+    <span class="spacer"></span>
+    <a href="0014-make-music-open-source.html">0014 · Music channel →</a>
+    <span class="muted">·</span>
+    <a href="../mission.html">mission</a>
+    <span class="muted">·</span>
+    <a href="../reference/glossary.html">glossary</a>
+  </nav>
+
+</div>
+</body>
+</html>

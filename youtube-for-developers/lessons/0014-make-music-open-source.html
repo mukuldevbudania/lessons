@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0014 · Music Channel — Make Your Own Music with Open-Source Models</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav top">
+    <a href="../../index.html">↑ Courses</a>
+    <span class="muted">· YouTube for Developers</span>
+    <span class="spacer"></span>
+    <a href="../index.html">Course Home ▸</a>
+  </nav>
+
+  <p class="eyebrow">Lesson 0014 · Music <span class="level advanced">Channel playbooks</span></p>
+  <h1>Music Channel — Make Your Own Music with Open-Source Models</h1>
+  <p class="lede">Generate original tracks on your own machine with a model whose license lets you monetize the output, then publish them the way YouTube's rules require.</p>
+
+  <p>A faceless music channel lives or dies on two things you can't fake: the music has to be <em>yours to use commercially</em>, and each upload has to be more than a template. About <strong>12 minutes</strong>, plus generation time. Your win: <strong>one original track</strong> generated locally with ACE-Step 1.5, plus a publish checklist that keeps the channel monetizable.</p>
+
+  <h2>1. The license is the first gate</h2>
+  <p>"Open source" isn't the question. <em>Can you monetize what it makes?</em> is. Check both the code license and the <strong>weights</strong> license; they often differ.</p>
+  <table>
+    <tr><th>Model</th><th>License (from its own page)</th><th>Monetized channel?</th><th>Use it for</th></tr>
+    <tr><td><strong>ACE-Step 1.5</strong></td><td>MIT; "You can strictly use the generated music for commercial purposes." <a href="https://huggingface.co/ACE-Step/Ace-Step1.5">card</a></td><td>✅ <strong>Default</strong></td><td>Full songs from style tags + optional lyrics, 10 seconds to 10 minutes</td></tr>
+    <tr><td><strong>HeartMuLa</strong></td><td>"all related model weights to Apache 2.0" <a href="https://github.com/HeartMuLa/heartlib">repo</a></td><td>✅ Backup</td><td>Lyrics-to-song with [Verse]/[Chorus] tags, ~4 min default</td></tr>
+    <tr><td><strong>DiffRhythm</strong></td><td>"code and DiT weights … Apache License 2.0" <a href="https://github.com/ASLP-lab/DiffRhythm">repo</a></td><td>✅ Backup</td><td>Songs from timed (LRC) lyrics, up to 4m45s; instrumental mode</td></tr>
+    <tr><td><strong>YuE</strong></td><td>CC BY-NC 4.0 "with additional creator permission" <a href="https://github.com/multimodal-art-projection/YuE">repo</a></td><td>⚠️ Individuals only; companies must license</td><td>Full songs with vocals; needs ~24 GB VRAM</td></tr>
+    <tr><td><strong>Stable Audio Open</strong></td><td>Stability AI Community License, free under $1M annual revenue <a href="https://huggingface.co/stabilityai/stable-audio-open-1.0">card</a></td><td>⚠️ Under the revenue cap</td><td>Intros, stingers, SFX: "up to 47s", no realistic vocals</td></tr>
+    <tr><td><strong>MusicGen</strong></td><td>"model weights are released under CC-BY-NC 4.0" <a href="https://huggingface.co/facebook/musicgen-large">card</a></td><td>❌ Non-commercial</td><td>Nothing you'll monetize</td></tr>
+  </table>
+
+  <div class="analogy">
+    <span class="tag">In your world</span>
+    This is a <strong>dependency license audit</strong>. MIT and Apache-2.0 are the permissive deps you ship without a second thought. <code>CC-BY-NC</code> is the GPL-for-your-SaaS moment: fine in a side project, a blocker the moment money's involved. And like any dep, re-check the license when you bump the version, because these pages change.
+  </div>
+
+  <h2>2. Generate a track with ACE-Step 1.5 in ComfyUI</h2>
+  <ol class="steps">
+    <li>Update ComfyUI (the template needs a recent version), then search the Template Library for <strong>"ACE-Step 1.5 Music Generation AIO"</strong>.</li>
+    <li>Download <code>ace_step_1.5_turbo_aio.safetensors</code> into <code>ComfyUI/models/checkpoints/</code>.</li>
+    <li>Write <strong>style tags</strong> that describe the channel's sound (genre, mood, instruments, tempo), e.g. <em>"lo-fi hip hop, mellow, warm Rhodes piano, vinyl crackle, 80 bpm"</em>. Add <strong>lyrics</strong> only if you want vocals; leave them empty for instrumentals.</li>
+    <li>Set the duration in the workflow (the model supports 10 seconds to 10 minutes), generate a few variations, and keep the best one.</li>
+  </ol>
+  <p>Hardware: the card says it "Runs locally with less than 4GB of VRAM", so most NVIDIA GPUs will do. On a DGX Spark (ARM64), the project doesn't document support yet; test it before planning a batch around it. (<a href="https://docs.comfy.org/tutorials/audio/ace-step/ace-step-v1-5">ComfyUI: ACE-Step 1.5</a>)</p>
+  <div class="callout warn">
+    <span class="tag">Stay original</span>
+    Describe a <em>sound</em>, not a person. Don't prompt for a named artist's voice or style. That's the line where "original track" turns into a rights problem, whatever the model license says.
+  </div>
+
+  <h2>3. Two YouTube rules every music upload must pass</h2>
+  <div class="callout bad">
+    <span class="tag">Rule 1: disclose it</span>
+    YouTube requires disclosure when AI "Creates music that's the main focus of the video". On a music channel, that's every upload. In Studio, under the upload's <strong>Attributes</strong>, set <strong>AI use → Yes</strong>. A label may appear in the player. (<a href="https://support.google.com/youtube/answer/14328491">YouTube Help: Disclosing use of GenAI content</a>)
+  </div>
+  <div class="callout bad">
+    <span class="tag">Rule 2: don't be a template</span>
+    Not monetizable: "AI-generated content made with generic or unoriginal templates giving the impression of mass production", "Collections of songs from different artists (even if you have their permission)", and songs only pitched or sped up. (<a href="https://support.google.com/youtube/answer/1311392">Monetization policies</a>)
+  </div>
+  <p>So each video needs a reason to exist beyond "here's another AI track": a curated theme ("music for a rainy late-night debug session"), your own arrangement and edit choices, visuals made for <em>that</em> mix, a tracklist with chapters (<a href="0009-publish-and-analytics.html">0009</a>). You're the producer and curator; the model is an instrument.</p>
+
+  <div class="analogy">
+    <span class="tag">In your world</span>
+    The model is a <strong>code generator</strong>. Shipping its raw output 50 times a day is a spam bot. Shipping something you specced, reviewed, assembled and tested is a product. YouTube monetizes products.
+  </div>
+
+  <h2>4. Content ID: don't count on claiming</h2>
+  <p>Content ID is for owners with "exclusive rights to a substantial body of original material", and examples that may not qualify include "Music or video that was licensed without exclusivity" (<a href="https://support.google.com/youtube/answer/2797370">How Content ID works</a>, <a href="https://support.google.com/youtube/answer/1311402">Qualify for Content ID</a>). YouTube hasn't published anything on registering AI-generated music, so plan your channel without it. If another channel's claim ever hits you, your options are to edit out or replace the audio, or dispute if you're sure you hold the rights (<a href="https://support.google.com/youtube/answer/6013276">copyright claims</a>).</p>
+  <p>Need a quick bed you'd rather not generate? Tracks from the <a href="https://support.google.com/youtube/answer/3376882">YouTube Audio Library</a> are royalty-free, monetizable for Partner Program members, and "won't be claimed by a rights holder through the Content ID system." Credit the artist in the description where the track requires it.</p>
+
+  <h2>5. Exercise: your first original track</h2>
+  <ol class="steps">
+    <li>Write the music channel's promise (one viewer, one sound) in your <a href="0013-run-several-channels.html">portfolio sheet</a>.</li>
+    <li>Turn it into style tags. Generate 4 variations with ACE-Step 1.5 and keep one.</li>
+    <li>Listen through on headphones: any glitches, abrupt endings or a vocal that sounds like a specific singer? Regenerate.</li>
+    <li>Save the model name, version, license link and prompt next to the file: your proof of origin if anyone asks.</li>
+    <li>Write the publish checklist for this channel: <strong>AI use → Yes</strong>, theme and visuals made for this video, chapters, no third-party tracks.</li>
+  </ol>
+
+  <div class="callout">
+    <span class="tag">Primary source</span>
+    The <a href="https://huggingface.co/ACE-Step/Ace-Step1.5">ACE-Step 1.5 model card</a>: its license, the commercial-use line, durations and hardware. Then the official <a href="https://docs.comfy.org/tutorials/audio/ace-step/ace-step-v1-5">ComfyUI ACE-Step 1.5 workflow</a> for setup. Re-check the license card before every new model version.
+  </div>
+
+  <h2>6. Retrieval check (answer out loud first)</h2>
+  <div class="quiz">
+    <details>
+      <summary>MusicGen's code is MIT. Can you monetize music it generates?</summary>
+      <p>No. The code is MIT but the model weights are CC-BY-NC 4.0, non-commercial. The weights license is the one that governs what you make with them. Use ACE-Step 1.5 (MIT, outputs explicitly OK for commercial use).</p>
+    </details>
+    <details>
+      <summary>Do you need to tick AI use on a video whose main content is an ACE-Step track?</summary>
+      <p>Yes. YouTube requires disclosure when AI creates music that's the main focus of the video. Studio → Attributes → AI use → Yes.</p>
+    </details>
+    <details>
+      <summary>What keeps a channel of AI-generated tracks monetizable?</summary>
+      <p>Each upload has real substance and variation: a curated theme, your arrangement and edit, visuals made for that mix, and no mass-produced templates, compilations of other artists or merely pitched or sped-up songs.</p>
+    </details>
+  </div>
+
+  <div class="teacher">
+    👩‍🏫 <strong>You can now make music you're allowed to earn from, and publish it without tripping YouTube's two big rules.</strong> Next: <em>0015 · Mythology</em>, the narration channel. Track sounds generic, or not sure whether a model's license covers your use? Paste the card link and your prompt and we'll check it together.
+  </div>
+
+  <nav class="nav bottom">
+    <a href="0013-run-several-channels.html">← 0013 · Run several channels</a>
+    <span class="spacer"></span>
+    <a href="0015-mythology-channel.html">0015 · Mythology channel →</a>
+    <span class="muted">·</span>
+    <a href="../mission.html">mission</a>
+    <span class="muted">·</span>
+    <a href="../reference/glossary.html">glossary</a>
+  </nav>
+
+</div>
+</body>
+</html>

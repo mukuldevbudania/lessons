@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0015 · Mythology Channel — Public-Domain Stories, Narrated</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav top">
+    <a href="../../index.html">↑ Courses</a>
+    <span class="muted">· YouTube for Developers</span>
+    <span class="spacer"></span>
+    <a href="../index.html">Course Home ▸</a>
+  </nav>
+
+  <p class="eyebrow">Lesson 0015 · Mythology <span class="level advanced">Channel playbooks</span></p>
+  <h1>Mythology Channel — Public-Domain Stories, Narrated</h1>
+  <p class="lede">Ancient stories are free to retell, and centuries of public-domain art can illustrate them. The craft is in the retelling, and that's also what keeps the channel monetizable.</p>
+
+  <p>A faceless mythology channel is narration over images: the most "faceless" format there is. About <strong>12 minutes</strong>. Your win: <strong>one 5–8 minute myth retold in your own words</strong>, with a source list, a set of commercially usable images, and a narration plan.</p>
+
+  <h2>1. Retell, don't read: the rule that decides monetization</h2>
+  <p>The tempting shortcut is to read a public-domain translation aloud over slides. YouTube won't monetize "Content that exclusively features readings of other materials you did not originally create", nor "Image slideshows … with minimal or no narrative, commentary, or educational value" (<a href="https://support.google.com/youtube/answer/1311392">monetization policies</a>). So the value you add is the point:</p>
+  <ul class="plain">
+    <li><strong>Your own script:</strong> the story retold in your words, structured with the hook / promise / payoff from <a href="0005-script-and-structure.html">0005</a>.</li>
+    <li><strong>Commentary and context:</strong> where the myth comes from, how versions differ, what it meant to the people who told it.</li>
+    <li><strong>Citations:</strong> quote a line from an ancient source when it lands, and say where it's from.</li>
+  </ul>
+
+  <div class="analogy">
+    <span class="tag">In your world</span>
+    Reading a translation aloud is <strong>copy-pasting someone's repo</strong> and calling it yours. Retelling is a <strong>clean-room reimplementation from the spec</strong>: the myth is the spec (free to anyone), your script is the implementation (yours), and the citations are the reference docs you link in the README.
+  </div>
+
+  <h2>2. Research from sources you can actually use</h2>
+  <table>
+    <tr><th>Source</th><th>What it gives you</th><th>Rule</th></tr>
+    <tr><td><a href="https://www.gutenberg.org/policy/permission.html">Project Gutenberg</a></td><td>Public-domain translations of ancient texts</td><td>"The vast majority of Project Gutenberg eBooks are in the public domain in the US." Strip the "Project Gutenberg" branding for commercial use; it has its own license terms.</td></tr>
+    <tr><td><a href="https://www.theoi.com/">Theoi Project</a></td><td>A guide to Greek gods and myths that points to the ancient sources</td><td>Research only. The site's own text is copyrighted; don't copy it.</td></tr>
+  </table>
+  <p>Public domain is judged per country, and a <em>modern</em> translation of an ancient text is usually still under copyright. Retell from the old translations and your own reading, and keep a source list per video.</p>
+  <div class="callout warn">
+    <span class="tag">Living traditions</span>
+    Some "mythology" is living religion: many Hindu, Norse-pagan and Indigenous stories are sacred to people today. Retell those with the same care you'd want for your own beliefs: name the tradition, avoid mockery, and check versions with sources from within it.
+  </div>
+
+  <h2>3. Visuals: public-domain art first</h2>
+  <table>
+    <tr><th>Source</th><th>License</th><th>Use</th></tr>
+    <tr><td><a href="https://github.com/metmuseum/openaccess">The Met Open Access</a></td><td>"unrestricted commercial and noncommercial use"</td><td>Greek vases, paintings, sculpture</td></tr>
+    <tr><td><a href="https://github.com/Smithsonian/OpenAccess">Smithsonian Open Access</a></td><td>CC0</td><td>Art and artifacts worldwide</td></tr>
+    <tr><td><a href="https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia">Wikimedia Commons</a></td><td>Per file: public domain or CC</td><td>Check each file. CC files may require attributing the creator and naming the license; for public domain, "attribution is recommended".</td></tr>
+  </table>
+  <p>Move the camera across the art (slow pans and zooms in Resolve, <a href="0007-edit-first-cut.html">0007</a>) so it reads as a film, not a slideshow. Generating your own scenes with open image models works too, using the commercially licensed models from the <a href="../../ai-video-creation/index.html">AI Brand-Ad course</a>. Clearly fantastical scenes (gods, monsters) don't need disclosure; YouTube's example is "Someone riding a unicorn through a fantastical world". A <em>realistic</em> scene that "didn't actually occur" does (<a href="https://support.google.com/youtube/answer/14328491">GenAI disclosure</a>).</p>
+
+  <h2>4. Narration: your voice, or a TTS model you can monetize</h2>
+  <table>
+    <tr><th>Option</th><th>License</th><th>Monetized channel?</th></tr>
+    <tr><td><strong>Your own voice</strong></td><td>Yours (even cloning it "to create voice overs" needs no disclosure)</td><td>✅ Best: it's the channel's identity</td></tr>
+    <tr><td><a href="https://huggingface.co/hexgrad/Kokoro-82M"><strong>Kokoro-82M</strong></a></td><td>Apache-2.0: "can be deployed anywhere from production environments to personal projects"</td><td>✅ Default TTS</td></tr>
+    <tr><td><a href="https://huggingface.co/rhasspy/piper-voices"><strong>Piper voices</strong></a></td><td>Repo MIT, but <em>each voice</em> has its own dataset license</td><td>⚠️ Check that voice's MODEL_CARD</td></tr>
+    <tr><td><a href="https://github.com/resemble-ai/chatterbox"><strong>Chatterbox</strong></a></td><td>MIT, but retired ("no support, updates"); outputs are watermarked</td><td>⚠️ Works, unmaintained</td></tr>
+    <tr><td><a href="https://huggingface.co/coqui/XTTS-v2">XTTS-v2</a> · <a href="https://huggingface.co/SWivid/F5-TTS">F5-TTS</a></td><td>"only non-commercial use" · cc-by-nc-4.0</td><td>❌ Not on a monetized channel</td></tr>
+  </table>
+  <p>YouTube's disclosure page doesn't say whether a stock synthetic voice needs disclosing. When you're unsure, set <strong>AI use → Yes</strong>; it costs you nothing.</p>
+  <p>Music beds: your own tracks from <a href="0014-make-music-open-source.html">0014</a>, kept quiet under the voice.</p>
+
+  <h2>5. Exercise: one myth, ready to record</h2>
+  <ol class="steps">
+    <li>Pick one myth for the channel's viewer (from your <a href="0013-run-several-channels.html">portfolio sheet</a>). Read it in a public-domain translation and note 2 versions that differ.</li>
+    <li>Write a 5–8 minute script <em>in your own words</em>: a 15-second hook, the story, one segment of context or commentary, a payoff.</li>
+    <li>Collect 8–12 images from The Met, Smithsonian or Commons; log each file's source and license.</li>
+    <li>Choose the voice (yours or Kokoro) and record or generate a 30-second test. Does it sound like a storyteller? Adjust pacing before the full take.</li>
+  </ol>
+
+  <div class="callout">
+    <span class="tag">Primary source</span>
+    YouTube's <a href="https://support.google.com/youtube/answer/1311392">monetization policies</a>, the reused-content section. It's the one rule that separates a mythology <em>channel</em> from a narrated slideshow farm. Then <a href="https://www.gutenberg.org/policy/permission.html">Project Gutenberg's licensing page</a> before you quote any text.
+  </div>
+
+  <h2>6. Retrieval check (answer out loud first)</h2>
+  <div class="quiz">
+    <details>
+      <summary>Why not narrate a Project Gutenberg translation word for word over paintings?</summary>
+      <p>YouTube won't monetize content that exclusively features readings of material you didn't create, or slideshows with little narrative or commentary. Retell it in your words with context; quote the old text only where it adds something.</p>
+    </details>
+    <details>
+      <summary>You want a free neural voice for narration. XTTS-v2 or Kokoro-82M?</summary>
+      <p>Kokoro-82M. It's Apache-2.0 and fine for production. XTTS-v2's license only allows non-commercial use, so it can't voice a monetized channel.</p>
+    </details>
+    <details>
+      <summary>You generate an image of Zeus hurling a thunderbolt from a cloud. Must you disclose it?</summary>
+      <p>Generally no: clearly fantastical content doesn't need disclosure. A realistic scene that didn't actually happen, or AI-generated music as the main focus, would.</p>
+    </details>
+  </div>
+
+  <div class="teacher">
+    👩‍🏫 <strong>Stories are free; your retelling is the product.</strong> You can now script a myth that's monetizable, illustrate it with art you're allowed to use, and voice it legally. Next: <em>0016 · Exercise</em>, the follow-along channel. Unsure whether a translation or image is really public domain? Paste the link and we'll check it.
+  </div>
+
+  <nav class="nav bottom">
+    <a href="0014-make-music-open-source.html">← 0014 · Music channel</a>
+    <span class="spacer"></span>
+    <a href="0016-exercise-channel.html">0016 · Exercise channel →</a>
+    <span class="muted">·</span>
+    <a href="../mission.html">mission</a>
+    <span class="muted">·</span>
+    <a href="../reference/glossary.html">glossary</a>
+  </nav>
+
+</div>
+</body>
+</html>
