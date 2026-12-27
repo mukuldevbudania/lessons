@@ -10,6 +10,7 @@ Make short videos locally, for personal use, by designing a still in FLUX, anima
 - Write a two-character dialogue shot where the right person says the right line.
 - Write an exercise shot that moves cleanly between two correct body positions.
 - Write a voice script that sounds natural, and fit it to the picture.
+- Make a complete exercise video with gym equipment, step by step: character sheet, location, storyboard, clips, voice.
 - Look at a bad result and know which part of the prompt to change.
 
 ## Constraints

@@ -30,6 +30,8 @@
   The installed nodes. Use for: the 19 Turbo tags, and what each node does. Its pause tag did not work with the classic pack in tests.
 - [MiniMax: H3 skills](https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills)
   Use for: the h3-prompt-writing skill. The ad skills need MiniMax's own agent.
+- [NASM: goblet squat](https://www.nasm.org/resource-center/exercise-library/goblet-squat) and [ACE exercise library](https://www.acefitness.org/resources/everyone/exercise-library/)
+  Coaching steps for equipment exercises. Use for: start and end positions, grip and common mistakes.
 
 ## Wisdom (Communities)
 

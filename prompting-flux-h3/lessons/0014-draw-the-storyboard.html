@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw the Storyboard</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0014 <span class="level advanced">Project: exercise video</span></p>
+<h1>Draw the Storyboard</h1>
+<p class="lede">Step 3 of 5. See the whole video as pictures before you film any of it.</p>
+
+<div class="pipeline"><span class="stage"><a href="0012-cast-your-trainer.html">1. Trainer</a></span><span class="arrow">→</span><span class="stage"><a href="0013-build-the-gym.html">2. Gym</a></span><span class="arrow">→</span><span class="stage"><b>3. Storyboard</b></span><span class="arrow">→</span><span class="stage"><a href="0015-film-the-shots.html">4. Clips</a></span><span class="arrow">→</span><span class="stage"><a href="0016-voice-and-finish.html">5. Finished video</a></span></div>
+<p>A storyboard is one picture for each shot, in order. Pictures take seconds to fix, and clips take much longer, so this is where you find mistakes.</p>
+<h2>1. Plan the shots</h2>
+<div class="table-wrap"><table>
+<tr><th>Shot</th><th>What we see</th><th>Why</th><th>Pictures</th><th>On screen</th></tr>
+<tr><td>1. Welcome</td><td>Hips up, facing us, camera moves in</td><td>Who and what</td><td><code>welcome</code></td><td>0–5 s</td></tr>
+<tr><td>2. The grip</td><td>Close-up of the hands, still camera</td><td>The part people get wrong</td><td><code>grip</code></td><td>5–10 s</td></tr>
+<tr><td>3. Down</td><td>Side view, still camera</td><td>Teach the way down</td><td><code>start</code> → <code>bottom</code></td><td>10–15 s</td></tr>
+<tr><td>4. Up</td><td>Same side view</td><td>Teach the way up</td><td><code>bottom</code> → <code>start</code></td><td>15–21 s</td></tr>
+<tr><td>5. Three reps</td><td>Shots 3 and 4 again, at double speed</td><td>Show the rhythm</td><td>None. You reuse clips</td><td>21–36 s</td></tr>
+<tr><td>6. Finish</td><td>Front view, dumbbell lowered, camera moves out</td><td>Rest and goodbye</td><td><code>finish</code></td><td>36–41 s</td></tr>
+</table></div>
+<p>This plan works for most exercises. Swap the close-up for whatever matters most: foot position, elbow, or machine setting.</p>
+<h2>2. Make the bottom position</h2>
+<p>Build it from <code>start.png</code>, so only the body changes. The position follows <a href="https://www.nasm.org/resource-center/exercise-library/goblet-squat">NASM</a>: thighs about level with the floor, chest up, weight close to the chest.</p>
+<pre class="prompt flux" data-label="FLUX · Bottom position · 1344 × 768 · image 1 is the start position" data-mode="edit"><code>Image 1 is the scene. Keep the same man, face, hair, clothes, dumbbell, gym, lighting, camera position and framing. Change only his body position. He is now at the bottom of a goblet squat in strict left profile: feet flat in the same place, thighs parallel to the floor, knees in line with his toes, chest upright, back straight. The one dumbbell stays vertical against his chest, with both hands still cupped under its top head. His whole body stays in frame from head to toe.</code></pre>
+<p>Use the <b>change one picture</b> workflow from step 1, at 1344 × 768.</p>
+<div class="pair"><figure><img src="../assets/examples/p-start.jpg" alt="Start position" width="1344" height="768" loading="lazy"><figcaption>start.png</figcaption></figure><figure><img src="../assets/examples/p-bottom.jpg" alt="Bottom of the goblet squat" width="1344" height="768" loading="lazy"><figcaption>bottom.png, first render. Check the form before you use it.</figcaption></figure></div>
+<p><b>Flip between the two pictures.</b> The feet, the camera and the room must not move. If they do, make the bottom position again.</p>
+<h2>3. Make the other three</h2>
+<pre class="prompt flux" data-label="FLUX · Shot 1, welcome · 1344 × 768 · 1 trainer front, 2 dumbbell, 3 gym" data-mode="edit"><code>Place the man from image 1 in the gym from image 3, holding the dumbbell from image 2. Keep his face, hair, beard and clothes the same as in image 1, the dumbbell the same as in image 2, and the gym the same as in image 3. Medium shot from the hips up at eye level, his body turned slightly to the side and his face toward the camera with a small, friendly smile. He holds the one dumbbell vertically against his chest with both hands cupped under its top head. Soft daylight comes from the left. Photorealistic, sharp focus.</code></pre>
+<pre class="prompt flux" data-label="FLUX · Shot 2, the grip · 1344 × 768 · 1 the welcome picture, 2 dumbbell" data-mode="edit"><code>Image 1 is the scene and image 2 is the dumbbell. Keep the same man, t-shirt, watch, dumbbell, gym and light. Change only the camera: it is now a close-up of his chest and both hands from the front. The palms cup the underside of the dumbbell's top head, fingers wrapped around its edges, with the chrome handle hanging straight down between his forearms. Two hands and one dumbbell fill the frame. Photorealistic, sharp focus on the hands.</code></pre>
+<pre class="prompt flux" data-label="FLUX · Shot 6, finish · 1344 × 768 · 1 trainer front, 2 dumbbell, 3 gym" data-mode="edit"><code>Place the man from image 1 in the gym from image 3 with the dumbbell from image 2. Keep his face, hair, beard and clothes the same as in image 1, the dumbbell the same as in image 2, and the gym the same as in image 3. Medium-wide shot from the knees up at eye level. He now stands facing the camera, relaxed and slightly out of breath, holding the one dumbbell by its handle at his right side with his left arm relaxed. Soft daylight comes from the left. Photorealistic, sharp focus.</code></pre>
+<p>The welcome and finish pictures use the <b>combine three pictures</b> workflow. For the grip, use the <a href="../assets/workflows/3-combine-two-pictures.json" download>combine two pictures</a> workflow with <code>welcome.png</code> and <code>dumbbell.png</code>.</p>
+<h2>4. Lay them out</h2>
+<p><b>Workflow:</b> <a href="../assets/workflows/4-storyboard-grid.json" download>storyboard grid</a>. Drag the file onto the ComfyUI canvas.</p>
+<figure><img src="../assets/examples/p-storyboard.jpg" alt="Storyboard with five pictures" width="2040" height="780" loading="lazy"><figcaption>The five pictures in order: welcome, grip, start, bottom, finish.</figcaption></figure>
+<p>Look at the board, not the single pictures, and ask:</p>
+<ol><li>Is it clearly the same man, dumbbell and gym in every picture?</li><li>Could someone guess the exercise without any words?</li><li>Is the light coming from the same side?</li><li>Is anything on the board not needed?</li></ol>
+<h2>5. Done when</h2>
+<ul class="todo" data-key="project-3"><li>Shot table filled in for your exercise</li><li><code>start.png</code> and <code>bottom.png</code> match, apart from the body</li><li><code>welcome.png</code>, <code>grip.png</code> and <code>finish.png</code></li><li>The storyboard makes sense to someone else</li></ul>
+<div class="quiz" data-why="H3 must connect the two pictures, so the feet have to travel.">
+<p>The feet are in a different place in the bottom position. What happens if you film it anyway?</p>
+<div class="opts"><button data-correct>The feet will slide</button><button>The clip stays still</button><button>The voice goes wrong</button></div></div>
+<div class="quiz" data-why="The same pictures as the way down, in the other order.">
+<p>Which two pictures does the way up use?</p>
+<div class="opts"><button data-correct>Bottom, then start</button><button>Start, then bottom</button><button>Welcome, then finish</button></div></div>
+<div class="ask"><b>Ask me.</b> Name your exercise and I will fill in the shot table.</div>
+<nav class="nav bottom"><a href="0013-build-the-gym.html">← 0013 · Build the Gym</a><a class="next" href="0015-film-the-shots.html">0015 · Film the Shots →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/gym-equipment.html">gym equipment</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

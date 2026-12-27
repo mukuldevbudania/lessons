@@ -1,0 +1,111 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "flux-2-klein-9b.safetensors",
+   "weight_dtype": "default"
+  },
+  "_meta": {
+   "title": "FLUX.2 klein 9B"
+  }
+ },
+ "2": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+   "type": "flux2"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "flux2-vae.safetensors"
+  }
+ },
+ "4": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "Photorealistic character reference sheet on a seamless light grey studio background. One man shown in exactly five views: three full-body views in a row across the left, and two portraits stacked in a column on the right. He is a 35-year-old man with an athletic build, light brown skin, short black hair, a neatly trimmed beard and a calm, friendly face. He wears a fitted navy blue training t-shirt, charcoal joggers, white training shoes and a black watch on his left wrist. From left to right: front view, left side view and back view, each full body from head to toe with both shoes visible. Right column: a head-and-shoulders portrait facing the camera above, and a head-and-shoulders portrait in left profile below. He stands straight and relaxed with his arms at his sides. His face, hair, body and clothes are identical in every view. Soft, even light comes from the front. Shot on a 50mm lens at f/8 with everything in sharp focus. Style: clean studio reference photography. Mood: neutral.",
+   "clip": [
+    "2",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "PROMPT: paste here"
+  }
+ },
+ "5": {
+  "class_type": "ConditioningZeroOut",
+  "inputs": {
+   "conditioning": [
+    "4",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "EmptyFlux2LatentImage",
+  "inputs": {
+   "width": 1920,
+   "height": 1088,
+   "batch_size": 1
+  },
+  "_meta": {
+   "title": "Picture size"
+  }
+ },
+ "7": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "positive": [
+    "4",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "6",
+    0
+   ],
+   "seed": 3001,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  },
+  "_meta": {
+   "title": "Change the seed for a new take"
+  }
+ },
+ "8": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "7",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "filename_prefix": "exercise-video/sheet"
+  }
+ }
+}

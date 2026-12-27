@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Equipment</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Reference</p>
+<h1>Gym Equipment</h1>
+<p class="lede">How to describe the weight, the hands and the movement for seven exercises.</p>
+
+<p>Use this with the <a href="../lessons/0012-cast-your-trainer.html">step-by-step exercise project</a>. The form cues come from the linked coaching pages. The difficulty ratings are this course's judgement and have not been tested in H3.</p>
+<h2>Four rules for equipment</h2>
+<ol><li><b>Count it.</b> “One dumbbell in each hand, two in total.”</li><li><b>Name the contact.</b> Which part of the hand touches which part of the weight.</li><li><b>Say how it travels.</b> “The bar stays close to his legs as it rises.”</li><li><b>Say what stays still.</b> The bench, the rack, the feet.</li></ol>
+<h2>Exercise by exercise</h2>
+<div class="table-wrap"><table>
+<tr><th>Exercise</th><th>Start → end pictures</th><th>Words for the hands and weight</th><th>Watch for</th><th>AI difficulty</th></tr>
+<tr><td><b><a href="https://www.nasm.org/resource-center/exercise-library/goblet-squat">Goblet squat</a></b><br>one dumbbell or kettlebell</td><td>Standing → thighs level with the floor</td><td>Held vertically at the chest, both hands cupping the top; it moves with the body</td><td>Weight drifting away from the chest</td><td>Easy</td></tr>
+<tr><td><b><a href="https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/">Hammer curl</a></b><br>two dumbbells</td><td>Arms straight at the thighs → dumbbells near the front of the shoulders</td><td>One dumbbell in each hand, palms facing his body, thumbs around the handles; elbows stay by his sides</td><td>Elbows moving forward, a third dumbbell</td><td>Easy</td></tr>
+<tr><td><b><a href="https://www.acefitness.org/resources/everyone/exercise-library/169/seated-high-back-rows/">Seated machine row</a></b><br>machine</td><td>Arms straight, chest on the pad → handles pulled back</td><td>Both hands on the handles at shoulder height; the seat and frame stay still while the handles move</td><td>Handles separating from the machine</td><td>Medium</td></tr>
+<tr><td><b><a href="https://www.acefitness.org/resources/everyone/exercise-library/19/chest-press/">Dumbbell chest press</a></b><br>two dumbbells, bench</td><td>Arms straight above → dumbbells at mid-chest</td><td>Palms facing forward; head, shoulders and hips stay on the bench, feet on the floor</td><td>Bench changing shape, arched lower back</td><td>Medium</td></tr>
+<tr><td><b><a href="https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/">Bent-over row</a></b><br>barbell</td><td>Bent forward, arms straight → bar at the belly button</td><td>Palms down on the bar; back flat, knees slightly bent; the bar stays level</td><td>Rounded back, uneven plates</td><td>Medium</td></tr>
+<tr><td><b><a href="https://www.acefitness.org/resources/everyone/exercise-library/6/deadlift/">Deadlift</a></b><br>barbell</td><td>Hips back, both hands on the bar, shins almost touching it → standing tall</td><td>The bar rises close to his legs and stays level; plates leave the floor together</td><td>Bar passing through the legs, rounded back</td><td>Hard</td></tr>
+<tr><td><b><a href="https://www.acefitness.org/resources/everyone/exercise-library/391/swing/">Kettlebell swing</a></b><br>one kettlebell</td><td>Kettlebell back between the legs → swung up in front of the body</td><td>Both hands on the one handle, palms down; the hips drive it forward</td><td>Needs a middle picture. Do not play it backwards</td><td>Hard</td></tr>
+</table></div>
+<p>Not in the list? Search the <a href="https://www.acefitness.org/resources/everyone/exercise-library/">ACE exercise library</a>, which you can filter by equipment. Take the start and end positions from its steps.</p>
+<h2>Which camera?</h2>
+<div class="table-wrap"><table>
+<tr><th>Movement</th><th>Camera</th></tr>
+<tr><td>Squats, deadlifts, rows, swings</td><td>Side view, at hip height</td></tr>
+<tr><td>Curls, shoulder raises</td><td>Front view, at chest height</td></tr>
+<tr><td>Bench exercises</td><td>Side view, at bench height</td></tr>
+<tr><td>Machines</td><td>Side view that shows the moving part</td></tr>
+</table></div>
+<h2>Equipment reference prompts</h2>
+<pre class="prompt flux" data-label="FLUX · kettlebell · 1024 × 1024" data-mode="flux"><code>Close-up product photo at eye level of one single kettlebell standing on a plain light grey studio surface. It has a smooth matte black body, a flat base and one thick curved handle with a thin teal ring at each end. The whole kettlebell is inside the frame with space on every side. Soft, even light comes from the upper left. Shot on an 85mm lens at f/8 with everything in sharp focus. Style: clean product reference photography. Mood: neutral.</code></pre>
+<pre class="prompt flux" data-label="FLUX · barbell · 1344 × 768" data-mode="flux"><code>Wide product photo at eye level of one straight steel barbell lying on a plain light grey studio floor, seen from the front with its full length inside the frame. One plain matte black plate of the same size sits on each end, held by a silver collar. The bar between the plates is bare chrome with fine knurling. Soft, even light comes from the upper left. Shot on a 50mm lens at f/8 with everything in sharp focus. Style: clean product reference photography. Mood: neutral.</code></pre>
+<pre class="prompt flux" data-label="FLUX · flat bench · 1344 × 768" data-mode="flux"><code>Three-quarter view product photo at eye level of one flat weight bench on a plain light grey studio floor. It has one long matte black pad, a dark grey steel frame and two wide feet. The whole bench is inside the frame with space on every side. Soft, even light comes from the upper left. Shot on a 50mm lens at f/8 with everything in sharp focus. Style: clean product reference photography. Mood: neutral.</code></pre>
+<p>For big machines, put the machine in the location picture instead of making it a separate reference. That leaves fewer things for FLUX to combine.</p>
+<h2>When there are too many pictures</h2>
+<p>Klein accepts <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">up to four references</a>. If you have a trainer, two pieces of equipment and a gym, first add the bench or rack to the empty gym picture. Then use that as your gym.</p>
+<div class="callout warn"><b>Heavier lifts need more care.</b> A generated deadlift or swing can look smooth with unsafe form. Check it against the linked page, and ask a qualified trainer before others copy it.</div>
+<div class="ask"><b>Ask me.</b> Name an exercise and its equipment. I will write the start and end positions.</div>
+
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/gym-equipment.html">gym equipment</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

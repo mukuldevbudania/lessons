@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast Your Trainer</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0012 <span class="level advanced">Project: exercise video</span></p>
+<h1>Cast Your Trainer</h1>
+<p class="lede">Step 1 of 5. One person, seen from every side you will need.</p>
+
+<div class="pipeline"><span class="stage"><b>1. Trainer</b></span><span class="arrow">→</span><span class="stage"><a href="0013-build-the-gym.html">2. Gym</a></span><span class="arrow">→</span><span class="stage"><a href="0014-draw-the-storyboard.html">3. Storyboard</a></span><span class="arrow">→</span><span class="stage"><a href="0015-film-the-shots.html">4. Clips</a></span><span class="arrow">→</span><span class="stage"><a href="0016-voice-and-finish.html">5. Finished video</a></span></div>
+<p>This project makes a 40-second video of a <b>dumbbell goblet squat</b>, one step at a time. At the end of each step you have files the next step needs. When it works, swap in your own trainer, gym and exercise.</p>
+<p><b>Before you start,</b> make a folder called <code>goblet-squat</code>, and save every picture you approve there under the name given.</p>
+<h2>1. Make the character sheet</h2>
+<p>The sheet shows one person from several angles in one picture. You use it to approve the person, and as the source for cleaner pictures.</p>
+<pre class="prompt flux" data-label="FLUX · Character sheet · 1920 × 1088" data-mode="flux"><code>Photorealistic character reference sheet on a seamless light grey studio background. One man shown in exactly five views: three full-body views in a row across the left, and two portraits stacked in a column on the right. He is a 35-year-old man with an athletic build, light brown skin, short black hair, a neatly trimmed beard and a calm, friendly face. He wears a fitted navy blue training t-shirt, charcoal joggers, white training shoes and a black watch on his left wrist. From left to right: front view, left side view and back view, each full body from head to toe with both shoes visible. Right column: a head-and-shoulders portrait facing the camera above, and a head-and-shoulders portrait in left profile below. He stands straight and relaxed with his arms at his sides. His face, hair, body and clothes are identical in every view. Soft, even light comes from the front. Shot on a 50mm lens at f/8 with everything in sharp focus. Style: clean studio reference photography. Mood: neutral.</code></pre>
+<p><b>Workflow:</b> <a href="../assets/workflows/1-new-picture.json" download>new picture</a>. Drag the file onto the ComfyUI canvas.</p>
+<figure><img src="../assets/examples/p-sheet.jpg" alt="First render of the character sheet" width="1920" height="1088" loading="lazy"><figcaption>First render from this prompt.</figcaption></figure>
+<p>Make four versions with different seeds. Keep one where <b>all five views are clearly the same man</b>, with the same clothes, shoes and watch. Save it as <code>sheet.png</code>.</p>
+<h2>2. Cut out the views you will film</h2>
+<p>Don't use the whole sheet in your scenes. FLUX may copy its five-panel layout. Make one clean picture for each camera angle instead.</p>
+<pre class="prompt flux" data-label="FLUX · Side view · 832 × 1216 · image 1 is the character sheet" data-mode="edit"><code>Image 1 is a character reference sheet. Make one single photo of the same man, with the same face, hair, beard, body and clothes: a fitted navy blue training t-shirt, charcoal joggers, white training shoes and a black watch on his left wrist. He now stands alone in strict left profile, full body from head to toe, arms relaxed at his sides, with floor visible below both shoes and space above his head. Plain light grey studio background. Soft, even light comes from the front. Photorealistic, sharp focus.</code></pre>
+<p><b>Workflow:</b> <a href="../assets/workflows/2-edit-one-picture.json" download>change one picture</a>. Drag the file onto the ComfyUI canvas.</p>
+<p>In this and every later workflow, first choose your own file in each box titled <b>IMAGE</b> or <b>PICTURE</b>. Then paste the prompt, and set the picture size from its label.</p>
+<p>Save it as <code>side.png</code>. Then make <code>front.png</code> the same way, replacing “in strict left profile” with “facing the camera”.</p>
+<div class="pair"><figure><img src="../assets/examples/p-side.jpg" alt="Side view of the trainer" width="832" height="1216" loading="lazy"><figcaption>side.png, for the exercise itself</figcaption></figure><figure><img src="../assets/examples/p-front.jpg" alt="Front view of the trainer" width="832" height="1216" loading="lazy"><figcaption>front.png, for the welcome and the ending</figcaption></figure></div>
+<h2>3. Make it your own trainer</h2>
+<ul><li><b>Change the description once,</b> then paste the same words into every prompt.</li><li><b>Choose clothes that show the movement.</b> Fitted sleeves and plain colors make elbows, knees and back easy to see.</li><li><b>Add one easy marker,</b> like the watch. If it changes wrist or disappears, reject the picture.</li><li><b>Keep the shoes simple and a different color from the floor.</b> You must be able to see if the heels lift.</li></ul>
+<h2>4. Done when</h2>
+<ul class="todo" data-key="project-1"><li><code>sheet.png</code>: five views, one person</li><li><code>side.png</code>: whole body, both shoes visible</li><li><code>front.png</code>: same face, clothes and watch</li><li>The description is saved in a text file, word for word</li></ul>
+<div class="quiz" data-why="A sheet used as a reference can bring its panels into your scene.">
+<p>Why make a separate side view instead of using the whole sheet?</p>
+<div class="opts"><button data-correct>It keeps panels out</button><button>It renders much faster</button><button>It hides the watch</button></div></div>
+<div class="quiz" data-why="Fix the face now. Every later picture is built from this one.">
+<p>From lesson 3: the side view has a different beard. What do you do?</p>
+<div class="opts"><button data-correct>Make it again</button><button>Fix it later</button><button>Describe the gym</button></div></div>
+<div class="ask"><b>Ask me.</b> Describe your trainer in a sentence and I will write the sheet prompt.</div>
+<nav class="nav bottom"><a href="0011-make-one-finished-piece.html">← 0011 · Make One Finished Piece</a><a class="next" href="0013-build-the-gym.html">0013 · Build the Gym →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/gym-equipment.html">gym equipment</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

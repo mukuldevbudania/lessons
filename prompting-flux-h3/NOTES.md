@@ -24,6 +24,12 @@ Classic pack, built-in voice, transcribed with Whisper small:
 - Turbo, three seeds each: [chuckle], [sigh] and [whispering] were not spoken as words. The chuckle added 1.0 to 1.2 s and the sigh about 0.6 s. Nobody has judged the acting yet.
 - Not tested: Hindi, voice samples, and Add Guide with audio.
 
+## Exercise video project (lessons 12 to 16)
+
+- One worked example, a dumbbell goblet squat, in the order the learner asked for: character sheet, location and scene, storyboard, video.
+- Stills use seeds 3001 to 3010 in prompt order and are first renders. Nobody has judged them yet.
+- Voice: three seeds, all words correct by transcription, every cue inside its shot. The clip prompts and workflows 5 and 6 have not been rendered.
+
 ## Workspace conventions
 
 - `MISSION.md` and `RESOURCES.md` are the source of truth. `mission.html` and `resources.html` are the site's pages. Update both together.

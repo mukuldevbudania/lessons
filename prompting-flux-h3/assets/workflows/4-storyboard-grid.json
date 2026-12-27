@@ -1,0 +1,108 @@
+{
+ "10": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "welcome.png"
+  },
+  "_meta": {
+   "title": "SHOT PICTURE 1"
+  }
+ },
+ "11": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "grip.png"
+  },
+  "_meta": {
+   "title": "SHOT PICTURE 2"
+  }
+ },
+ "12": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "start.png"
+  },
+  "_meta": {
+   "title": "SHOT PICTURE 3"
+  }
+ },
+ "13": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bottom.png"
+  },
+  "_meta": {
+   "title": "SHOT PICTURE 4"
+  }
+ },
+ "14": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "finish.png"
+  },
+  "_meta": {
+   "title": "SHOT PICTURE 5"
+  }
+ },
+ "2": {
+  "class_type": "BatchImagesNode",
+  "inputs": {
+   "images.image0": [
+    "10",
+    0
+   ],
+   "images.image1": [
+    "11",
+    0
+   ],
+   "images.image2": [
+    "12",
+    0
+   ],
+   "images.image3": [
+    "13",
+    0
+   ],
+   "images.image4": [
+    "14",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "RebatchImages",
+  "inputs": {
+   "images": [
+    "2",
+    0
+   ],
+   "batch_size": 1
+  }
+ },
+ "4": {
+  "class_type": "ImageGrid",
+  "inputs": {
+   "images": [
+    "3",
+    0
+   ],
+   "columns": 3,
+   "cell_width": 672,
+   "cell_height": 384,
+   "padding": 12
+  },
+  "_meta": {
+   "title": "Storyboard"
+  }
+ },
+ "5": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "4",
+    0
+   ],
+   "filename_prefix": "exercise-video/storyboard"
+  }
+ }
+}

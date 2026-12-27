@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the Gym</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0013 <span class="level advanced">Project: exercise video</span></p>
+<h1>Build the Gym</h1>
+<p class="lede">Step 2 of 5. The equipment, the location, and the first real scene.</p>
+
+<div class="pipeline"><span class="stage"><a href="0012-cast-your-trainer.html">1. Trainer</a></span><span class="arrow">→</span><span class="stage"><b>2. Gym</b></span><span class="arrow">→</span><span class="stage"><a href="0014-draw-the-storyboard.html">3. Storyboard</a></span><span class="arrow">→</span><span class="stage"><a href="0015-film-the-shots.html">4. Clips</a></span><span class="arrow">→</span><span class="stage"><a href="0016-voice-and-finish.html">5. Finished video</a></span></div>
+<p>You need two more reference pictures, then you put everything together. FLUX.2 klein accepts <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">up to four</a>, and this step uses three.</p>
+<h2>1. Photograph the equipment</h2>
+<p>Give each piece of equipment its own plain picture, like the trainer. Without one, it can change shape from shot to shot.</p>
+<pre class="prompt flux" data-label="FLUX · Equipment · 1024 × 1024" data-mode="flux"><code>Close-up product photo at eye level of one single hexagonal dumbbell standing upright on one end in the middle of a plain light grey studio surface. It has two plain matte black rubber heads and a straight chrome handle with a fine knurled grip, and one thin teal ring where the handle meets each head. The whole dumbbell is inside the frame with space on every side. Soft, even light comes from the upper left and leaves a faint shadow on the right. Shot on an 85mm lens at f/8 with everything in sharp focus. Style: clean product reference photography. Mood: neutral.</code></pre>
+<p>Say how many there are, use plain surfaces instead of logos and numbers, and add one small marker. Here it is the teal ring. Save it as <code>dumbbell.png</code>. For other equipment, see the <a href="../reference/gym-equipment.html">gym equipment sheet</a>.</p>
+<h2>2. Build an empty location</h2>
+<p>Make the room without people, with clear floor where the exercise will happen. You can use the same room for every video in a series.</p>
+<pre class="prompt flux" data-label="FLUX · Location · 1344 × 768" data-mode="flux"><code>Wide shot at hip height of a small, tidy training gym, empty and ready for a class. A black rubber floor fills the front half of the picture and stays completely clear. Against the back wall stand a dumbbell rack on the left and a flat bench with a squat rack on the right. The wall is warm light grey with one horizontal navy stripe. Soft daylight comes through tall windows on the left and falls evenly across the floor. Shot on a 35mm lens at f/8 with everything in sharp focus. Style: clean fitness instruction photography. Mood: calm and focused.</code></pre>
+<div class="pair"><figure><img src="../assets/examples/p-dumbbell.jpg" alt="Reference picture of the dumbbell" width="1024" height="1024" loading="lazy"><figcaption>dumbbell.png</figcaption></figure><figure><img src="../assets/examples/p-gym.jpg" alt="Empty gym" width="1344" height="768" loading="lazy"><figcaption>gym.png</figcaption></figure></div>
+<p>Use the <b>new picture</b> workflow from step 1 for both, and set the size shown in each label.</p>
+<h2>3. Put the trainer in the scene</h2>
+<p>Now combine all three. This becomes the <b>start position</b>, and the most important picture in the project, because the exercise is built from it. The grip and stance follow <a href="https://www.nasm.org/resource-center/exercise-library/goblet-squat">NASM's goblet squat guide</a>.</p>
+<pre class="prompt flux" data-label="FLUX · Start position · 1344 × 768 · 1 trainer, 2 dumbbell, 3 gym" data-mode="edit"><code>Place the man from image 1 in the gym from image 3, holding the dumbbell from image 2. Keep his face, hair, beard, body and clothes the same as in image 1, the dumbbell the same as in image 2, and the gym the same as in image 3. He now stands in the middle of the clear floor in strict left profile, feet hip-width apart and flat on the floor, knees soft, back straight, eyes looking ahead. He holds the one dumbbell vertically against his chest, with both hands cupped under its top head and his elbows pointing down. His whole body is in frame from head to toe, with floor visible below his shoes and space above his head. The camera is at hip height. Soft daylight comes from the left. Photorealistic, sharp focus.</code></pre>
+<p><b>Workflow:</b> <a href="../assets/workflows/3-combine-three-pictures.json" download>combine three pictures</a>. Drag the file onto the ComfyUI canvas.</p>
+<p>Load <code>side.png</code>, <code>dumbbell.png</code> and <code>gym.png</code> in that order. The order must match “image 1, 2, 3” in the prompt.</p>
+<figure><img src="../assets/examples/p-start.jpg" alt="The trainer holding the dumbbell in the gym" width="1344" height="768" loading="lazy"><figcaption>First render from these three pictures.</figcaption></figure>
+<h2>4. Check it like a coach</h2>
+<p>Make at least four versions. Reject any picture that fails one of these:</p>
+<div class="table-wrap"><table>
+<tr><th>Look at</th><th>It should be</th></tr>
+<tr><td>Hands</td><td>Two hands, both touching the dumbbell, with a sensible number of fingers</td></tr>
+<tr><td>Equipment</td><td>One dumbbell, same shape and rings as your reference, not melted into the shirt</td></tr>
+<tr><td>Feet</td><td>Both visible and flat on the floor</td></tr>
+<tr><td>Body</td><td>Strict side view, back straight, elbows down</td></tr>
+<tr><td>Room</td><td>Rack, bench and stripe in the same places as in <code>gym.png</code></td></tr>
+</table></div>
+<p><b>If the dumbbell looks wrong,</b> say more about contact: which part of the hand touches which part of the weight. <b>If the room changes,</b> make the scene again from <code>gym.png</code> instead of editing the bad version.</p>
+<h2>5. Done when</h2>
+<ul class="todo" data-key="project-2"><li><code>dumbbell.png</code></li><li><code>gym.png</code>, with a clear floor</li><li><code>start.png</code>, which passes all five checks</li></ul>
+<div class="quiz" data-why="Stating the exact number is the clearest fix.">
+<p>The scene shows two dumbbells. What do you change?</p>
+<div class="opts"><button data-correct>Write “one single dumbbell”</button><button>Write “not two dumbbells”</button><button>Raise the picture size</button></div></div>
+<div class="quiz" data-why="One empty room can be the background for every shot and every video.">
+<p>Why build the gym without people first?</p>
+<div class="opts"><button data-correct>It can be reused</button><button>It needs no light</button><button>It skips a seed</button></div></div>
+<div class="ask"><b>Ask me.</b> Tell me which equipment you want and I will write its reference prompt.</div>
+<nav class="nav bottom"><a href="0012-cast-your-trainer.html">← 0012 · Cast Your Trainer</a><a class="next" href="0014-draw-the-storyboard.html">0014 · Draw the Storyboard →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/gym-equipment.html">gym equipment</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>
