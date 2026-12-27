@@ -14,7 +14,7 @@ Open [`lessons/0001-shape-of-the-pipeline.html`](lessons/0001-shape-of-the-pipel
 | `NOTES.md` | Learner preferences & setup facts |
 | `lessons/` | The lessons. Self-contained HTML, Tufte-clean, printable. Start at `0001`. |
 | `reference/` | `pipeline.html` (the 9-stage map) and `glossary.html` (shared nomenclature) |
-| `assets/` | `course.css` — shared styling every lesson links |
+| `../assets/site.css` | The styling shared by the whole site, including themes |
 | `learning-records/` | What's been learned / decided, ADR-style |
 
 ## The one rule

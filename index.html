@@ -4,53 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Courses</title>
-<style>
-  :root{
-    --bg:#000; --surface:#0a0f0d; --rule:#1c2b25;
-    --text:#e8ece9; --muted:#8a9690; --heading:#fff;
-    --accent:#34d399; --accent-dim:#1b7a5a;
-    --maxw:1080px;
-    --font-ui:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-    --font-serif:Georgia,"Times New Roman",serif;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--text)}
-  body{font-family:var(--font-serif);line-height:1.6;padding:4rem 1.5rem 6rem}
-  .wrap{max-width:var(--maxw);margin:0 auto}
-  .eyebrow{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.14em;
-    font-size:.74rem;color:var(--accent);margin:0 0 .5rem}
-  h1{font-family:var(--font-ui);font-weight:800;color:var(--heading);
-    font-size:2.6rem;line-height:1.1;margin:0 0 .6rem}
-  .lede{color:var(--muted);font-size:1.15rem;max-width:60ch;margin:0 0 2.5rem}
-  .courses{list-style:none;padding:0;margin:0;display:grid;gap:1.1rem}
-  .course{display:block;text-decoration:none;color:inherit;
-    background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);
-    border-radius:10px;padding:1.4rem 1.6rem;transition:border-color .15s,transform .15s}
-  .course:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .course h2{font-family:var(--font-ui);color:var(--heading);font-size:1.4rem;margin:0 0 .3rem}
-  .course p{color:var(--muted);margin:0;font-size:1rem}
-  .course .meta{font-family:var(--font-ui);font-size:.76rem;letter-spacing:.06em;
-    text-transform:uppercase;color:var(--accent);margin-top:.7rem}
-  footer{color:var(--muted);font-family:var(--font-ui);font-size:.8rem;
-    margin-top:3.5rem;border-top:1px solid var(--rule);padding-top:1.2rem}
-
-  /* ---- per-course theme picker ---- */
-  .course-row{background:var(--surface);border:1px solid var(--rule);
-    border-left:4px solid var(--accent);border-radius:10px;overflow:hidden}
-  .course-row .course{background:none;border:none;border-radius:0;margin:0}
-  .course-row .course:hover{transform:none}
-  .theme-pick{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;
-    padding:.75rem 1.6rem 1rem;border-top:1px dashed var(--rule);
-    font-family:var(--font-ui)}
-  .theme-pick .tp-label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--muted);margin-right:.2rem}
-  .swatch{width:1.35rem;height:1.35rem;border-radius:50%;border:2px solid transparent;
-    cursor:pointer;padding:0;outline:none;transition:transform .1s,border-color .1s}
-  .swatch:hover{transform:scale(1.15)}
-  .swatch[aria-pressed="true"]{border-color:var(--heading);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--heading)}
-  .swatch.is-default{background:repeating-conic-gradient(#555 0 25%,#888 0 50%);}
-  .tp-current{font-size:.74rem;color:var(--muted);margin-left:.3rem}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 <script src="assets/theme.js"></script>
 </head>
 <body>
@@ -60,114 +14,50 @@
   <h1>Courses</h1>
   <p class="lede">Short, hands-on courses — each lesson is a single page that ends with one concrete result. Pick one and start at lesson 0001.</p>
 
+  <section class="themes" aria-labelledby="themes-h">
+    <h2 id="themes-h">Choose a look for every course</h2>
+    <div class="theme-cards"></div>
+  </section>
+
   <ul class="courses">
 
-    <li class="course-row">
+    <li>
       <a class="course" href="github-for-creatives/index.html">
         <h2>GitHub for Creatives</h2>
         <p>From "never opened a terminal" to running your own version-controlled skills library. GUI-first, built for Windows, no jargon.</p>
         <div class="meta">12 lessons · Beginner → Advanced</div>
       </a>
-      <div class="theme-pick" data-course="github"></div>
     </li>
 
-    <li class="course-row">
+    <li>
       <a class="course" href="ai-video-creation/index.html">
         <h2>AI Brand-Ad Course</h2>
         <p>Make a cinematic brand ad on a DGX Spark using only commercial-safe open models — pipeline, keyframes, motion, grade, ship.</p>
         <div class="meta">12 lessons · Beginner → Advanced</div>
       </a>
-      <div class="theme-pick" data-course="aivideo"></div>
     </li>
 
-    <li class="course-row">
+    <li>
       <a class="course" href="youtube-for-developers/index.html">
         <h2>YouTube for Developers</h2>
         <p>From "never made a video" to running several small faceless channels — teaching, music, mythology, exercise and UGC. Plan, record, edit, publish, grow. Developer analogies throughout.</p>
         <div class="meta">17 lessons · Beginner → Advanced</div>
       </a>
-      <div class="theme-pick" data-course="youtube"></div>
     </li>
 
-    <li class="course-row">
+    <li>
       <a class="course" href="prompting-flux-h3/index.html">
         <h2>Prompting FLUX, H3 &amp; Chatterbox</h2>
         <p>Write prompts that give you the shot you meant — stills in FLUX.2 klein, video in MiniMax H3, voices in Chatterbox. For ads, dialogue and exercise videos, with a live prompt checker.</p>
         <div class="meta">11 lessons · Beginner → Advanced</div>
       </a>
-      <div class="theme-pick" data-course="prompting"></div>
     </li>
 
   </ul>
 
-  <footer>Hosted on GitHub Pages. Pick a theme per course above — your choice is saved on this device and applied across that course's pages.</footer>
+  <footer>Hosted on GitHub Pages. Your theme is saved on this device and used on every page.</footer>
 
 </div>
 
-<script>
-/* Render the per-course theme swatch pickers from the shared THEMES catalog. */
-(function () {
-  var LT = window.LessonsTheme;
-  if (!LT) return;
-  var THEMES = LT.THEMES;
-  // Order the swatches are shown in.
-  var ORDER = ["default", "emerald", "youtube", "indigo", "cyan", "violet", "amber", "rose"];
-
-  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
-
-  document.querySelectorAll(".theme-pick").forEach(function (box) {
-    var courseKey = box.getAttribute("data-course");
-    var current = LT.get(courseKey) || "default";
-    var row = box.closest(".course-row");
-    var link = row && row.querySelector("a.course");
-    var baseHref = link && link.getAttribute("href");
-
-    // Preview the theme on the card and carry it in the course link, so the
-    // course opens in that theme even if the browser doesn't share storage
-    // between local files.
-    function reflect(id) {
-      LT.apply(id, row);
-      if (link) link.setAttribute("href", LT.withTheme(baseHref, id));
-    }
-
-    var label = document.createElement("span");
-    label.className = "tp-label";
-    label.textContent = "Theme";
-    box.appendChild(label);
-
-    var cur = document.createElement("span");
-    cur.className = "tp-current";
-
-    function refreshCurrent(id) {
-      cur.textContent = (THEMES[id] && THEMES[id].label) || "Course default";
-    }
-
-    ORDER.forEach(function (id) {
-      var t = THEMES[id];
-      if (!t) return;
-      var b = document.createElement("button");
-      b.className = "swatch" + (id === "default" ? " is-default" : "");
-      b.type = "button";
-      b.title = t.label;
-      b.setAttribute("aria-label", t.label);
-      b.setAttribute("aria-pressed", String(id === current));
-      if (t.accent) b.style.background = t.accent;
-      b.addEventListener("click", function () {
-        LT.set(courseKey, id);
-        current = id;
-        box.querySelectorAll(".swatch").forEach(function (s) { s.setAttribute("aria-pressed", "false"); });
-        b.setAttribute("aria-pressed", "true");
-        refreshCurrent(id);
-        reflect(id);
-      });
-      box.appendChild(b);
-    });
-
-    refreshCurrent(current);
-    reflect(current);
-    box.appendChild(cur);
-  });
-})();
-</script>
 </body>
 </html>

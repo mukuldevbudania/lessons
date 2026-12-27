@@ -1,0 +1,213 @@
+/* site.css: the one stylesheet for the landing page and every course.
+   A theme is only a block of tokens. Everything below the tokens uses them, so a new theme
+   needs one more [data-theme] block here and one line in theme.js.
+   "emerald" is the default and matches the landing page. */
+
+:root, [data-theme] {
+  color-scheme: dark;
+  --paper: #000; --panel: #0a0f0d; --code-bg: #0d1512; --rule: #24372f;
+  --ink: #e8ece9; --ink-strong: #fff; --muted: #9aa6a0; --code-ink: #a7f3d0;
+  --accent: #34d399; --accent-2: #6ee7b7;
+  --info: #34d399; --ok: #34d399; --warn: #e5b454; --bad: #f58a9b;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: Georgia, "Times New Roman", serif;
+  --font-head: var(--font-ui);
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --head-weight: 800; --radius: 10px; --bar: 4px; --shadow: none; --leading: 1.65;
+}
+
+/* A printed book: warm, serif, light. */
+[data-theme="paper"] {
+  color-scheme: light;
+  --paper: #faf6ec; --panel: #f3ecdc; --code-bg: #efe7d4; --rule: #d9cdb3;
+  --ink: #2e2a24; --ink-strong: #17130d; --muted: #665d4e; --code-ink: #5b3a1e;
+  --accent: #8c3b1b; --accent-2: #5f2610;
+  --info: #8c3b1b; --ok: #3f6b2f; --warn: #865a00; --bad: #a3262a;
+  --font-body: Charter, "Iowan Old Style", Palatino, Georgia, serif;
+  --font-head: var(--font-body);
+  --head-weight: 600; --radius: 2px; --bar: 1px; --shadow: none; --leading: 1.7;
+}
+
+/* A modern docs site: white, sans-serif, rounded cards. */
+[data-theme="daylight"] {
+  color-scheme: light;
+  --paper: #fff; --panel: #f5f8fc; --code-bg: #eef2f8; --rule: #d5deea;
+  --ink: #27313f; --ink-strong: #0d1624; --muted: #566376; --code-ink: #1d3f91;
+  --accent: #1f55c8; --accent-2: #163f98;
+  --info: #1f55c8; --ok: #18703f; --warn: #8a5a00; --bad: #b3261e;
+  --font-body: var(--font-ui); --font-head: var(--font-ui);
+  --head-weight: 700; --radius: 14px; --bar: 1px; --shadow: 0 1px 3px rgb(20 40 80 / .12); --leading: 1.65;
+}
+
+/* Soft dark grey: less glare than black, sans-serif, no hard edges. */
+[data-theme="slate"] {
+  color-scheme: dark;
+  --paper: #22262e; --panel: #2b303a; --code-bg: #1c2027; --rule: #434b59;
+  --ink: #dde1e8; --ink-strong: #f6f7f9; --muted: #aab2c0; --code-ink: #ffd9a8;
+  --accent: #f2b36d; --accent-2: #ffd09b;
+  --info: #8fb4e8; --ok: #8fd19e; --warn: #f0c674; --bad: #f4a3a0;
+  --font-body: var(--font-ui); --font-head: var(--font-ui);
+  --head-weight: 600; --radius: 12px; --bar: 0px; --shadow: 0 2px 8px rgb(0 0 0 / .25); --leading: 1.7;
+}
+
+/* A text editor: monospace, square corners. */
+[data-theme="terminal"] {
+  color-scheme: dark;
+  --paper: #10141c; --panel: #10141c; --code-bg: #1a202c; --rule: #3a465c;
+  --ink: #ccd6e6; --ink-strong: #fff; --muted: #94a2ba; --code-ink: #a5e8c4;
+  --accent: #6cc7ff; --accent-2: #a9deff;
+  --info: #6cc7ff; --ok: #7ee0a3; --warn: #f3cb6b; --bad: #ff9a9a;
+  --font-ui: var(--font-mono); --font-body: var(--font-mono); --font-head: var(--font-mono);
+  --head-weight: 700; --radius: 0px; --bar: 1px; --shadow: none; --leading: 1.6;
+}
+
+/* ---------- Page ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; background: var(--paper); }
+body {
+  max-width: 1130px; margin: 0 auto; padding: 3rem 25px 6rem;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); line-height: var(--leading); overflow-wrap: break-word;
+}
+[data-theme="terminal"] body { font-size: .92rem; }
+
+h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-weight); line-height: 1.2; color: var(--ink-strong); }
+h1 { font-size: 2.5rem; line-height: 1.1; margin: 0 0 .6rem; }
+h2 { font-size: 1.5rem; margin: 2.8rem 0 .6rem; }
+h3 { font-size: 1.18rem; margin: 1.8rem 0 .4rem; }
+p, li { font-size: 1.06em; }
+li p, li li, .callout p, .callout li, .analogy p, .teacher p { font-size: 1em; }
+strong, b { color: var(--ink-strong); }
+em { font-style: italic; }
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { color: var(--accent-2); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.kicker, .eyebrow { font: 700 .76rem var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 .6rem; }
+.subtitle, .lede { color: var(--muted); font-size: 1.18rem; margin: 0 0 2rem; }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: .35rem 0; }
+ul.plain { list-style: none; padding-left: 0; }
+ul.plain > li { padding-left: 1.3rem; position: relative; }
+ul.plain > li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
+
+code, kbd { font-family: var(--font-mono); font-size: .87em; color: var(--code-ink); background: var(--code-bg);
+  border: 1px solid var(--rule); border-radius: min(var(--radius), 4px); padding: .1em .35em; }
+kbd { border-bottom-width: 2px; }
+td code, li code, p code { overflow-wrap: anywhere; }
+pre { background: var(--code-bg); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem 1.2rem; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; border: none; padding: 0; font-size: .85rem; color: var(--ink); }
+blockquote { margin: 1.4rem 0; padding: .2rem 0 .2rem 1.2rem; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
+
+/* ---------- Boxes ---------- */
+.callout, .analogy, .clickpath, .teacher, .ask {
+  background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1rem 1.25rem; margin: 1.4rem 0;
+}
+.callout, .analogy, .clickpath, .teacher, .ask, .course { border-left: max(1px, var(--bar)) solid var(--box, var(--accent)); }
+.callout { --box: var(--info); } .callout.skill { --box: var(--accent); }
+.callout.ok { --box: var(--ok); } .callout.warn { --box: var(--warn); } .callout.bad { --box: var(--bad); }
+.teacher, .ask { margin-top: 2.4rem; }
+.clickpath { font-family: var(--font-ui); font-size: .95em; line-height: 1.8; }
+.tag { display: block; font: 700 .74rem var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--box, var(--accent)); margin-bottom: .4rem; }
+.level { display: inline-block; font: 700 .74rem var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+  background: var(--panel); border: 1px solid var(--rule); border-radius: max(var(--radius), 2px); padding: .2rem .6rem; margin-left: .5rem; vertical-align: middle; }
+.note { color: var(--muted); font-family: var(--font-ui); font-size: .92rem; margin: 1.6rem 0 0; }
+
+/* ---------- Steps, tables, pipeline ---------- */
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.2rem 0; }
+ol.steps > li { counter-increment: step; position: relative; padding: .1rem 0 .8rem 3rem; margin: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; width: 2rem; text-align: center; font: 700 1.2rem/1.5 var(--font-ui); color: var(--accent); }
+.step { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; margin: 1rem 0; }
+.step .n { font: 700 1.2rem/1.5 var(--font-ui); color: var(--accent); }
+table { border-collapse: collapse; width: 100%; margin: 1.4rem 0; font-size: 1rem; }
+[data-theme="terminal"] table { font-size: .88rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border-bottom: 1px solid var(--rule); }
+th { font: 700 .78rem var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+.pipeline { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 1.2rem 0; font: .88rem var(--font-ui); }
+.pipeline .stage { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: .35rem .6rem; }
+.pipeline .arrow { color: var(--accent); font-weight: 700; }
+
+/* ---------- Navigation and lists ---------- */
+.nav, .lesson-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font: .9rem var(--font-ui); }
+.nav.top { margin: 0 0 1.8rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.nav.bottom { margin: 3rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+.nav a { font-weight: 600; text-decoration: none; } .nav a:hover { text-decoration: underline; }
+.nav .spacer { flex: 1; } .nav .muted, .muted { color: var(--muted); } .nav .next { margin-left: auto; }
+.lesson-list { list-style: none; padding: 0; margin: 1rem 0 2rem; }
+.lesson-list li { padding: .6rem 0; margin: 0; border-bottom: 1px solid var(--rule); font-family: var(--font-ui); font-size: 1.02rem; }
+.lesson-list a { text-decoration: none; } .lesson-list a:hover { text-decoration: underline; }
+.lesson-list .num { font: .85rem var(--font-mono); color: var(--muted); margin-right: .7rem; }
+.group-h { font: 700 1.15rem var(--font-head); color: var(--ink-strong); margin: 2rem 0 .4rem; }
+footer { margin-top: 2rem; color: var(--muted); font: .9rem var(--font-ui); }
+
+/* ---------- Theme picker ---------- */
+.theme-select { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); font: .9rem var(--font-ui); }
+select, input, textarea { font: .9rem var(--font-ui); color: var(--ink); background: var(--code-bg); border: 1px solid var(--rule); border-radius: min(var(--radius), 6px); padding: .3rem .5rem; }
+.themes { margin: 0 0 2.5rem; }
+.themes h2 { font-size: 1rem; margin: 0 0 .7rem; }
+.theme-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; }
+.theme-card { text-align: left; padding: .8rem 1rem; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
+.theme-card b { display: block; font: var(--head-weight) 1.1rem var(--font-head); color: var(--ink-strong); }
+.theme-card span { display: block; font: .85rem/1.4 var(--font-body); color: var(--muted); margin-top: .2rem; }
+.theme-card i { display: block; width: 2.2rem; height: 4px; background: var(--accent); margin-top: .6rem; }
+.theme-card[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Landing page ---------- */
+.courses { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+.courses > li { margin: 0; font-size: 1em; }
+.course { display: block; color: inherit; text-decoration: none; background: var(--panel); border: 1px solid var(--rule);
+  border-left: max(1px, var(--bar)) solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem 1.6rem; }
+.course:hover { color: inherit; border-color: var(--accent); }
+.course h2 { font-size: 1.4rem; margin: 0 0 .3rem; }
+.course p { color: var(--ink); margin: 0; }
+.course .meta { font: 600 .82rem var(--font-ui); color: var(--accent); margin-top: .7rem; }
+
+/* ---------- Quizzes, prompts, checker ---------- */
+button { font: 600 .9rem var(--font-ui); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: min(var(--radius), 8px); padding: .4rem .8rem; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.quiz { margin: 1.5rem 0; }
+.quiz details { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: .2rem 1.1rem; margin: .6rem 0; }
+.quiz summary, details > summary { cursor: pointer; font-family: var(--font-ui); color: var(--ink-strong); padding: .6rem 0; }
+.quiz details > p { margin: 0 0 .9rem; }
+.quiz .opts { display: grid; gap: .5rem; }
+.quiz button { text-align: left; padding: .65rem .9rem; }
+.quiz button.right { border: 2px solid var(--ok); } .quiz button.wrong { border: 2px solid var(--bad); }
+.quiz .why { color: var(--muted); font-size: 1rem; }
+pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; position: relative; padding-top: 2.8rem; }
+pre.prompt::before { content: attr(data-label); position: absolute; top: .8rem; left: 1.2rem; right: 5.5rem; font: 700 .76rem var(--font-ui); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.copy { position: absolute; top: .5rem; right: .6rem; padding: .25rem .7rem; }
+.checker { border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.4rem 0; }
+.checker .row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-bottom: .7rem; font: .9rem var(--font-ui); }
+.checker input { width: 4.5rem; }
+.checker textarea { width: 100%; min-height: 17rem; padding: .8rem; font: .88rem/1.5 var(--font-mono); }
+.checker ul { list-style: none; padding: 0; }
+.checker li::before { font-weight: 700; margin-right: .5rem; }
+.checker li.error::before { content: "Fix"; color: var(--bad); }
+.checker li.warn::before { content: "Check"; color: var(--warn); }
+.checker li.pass::before { content: "Pass"; color: var(--ok); }
+.todo { list-style: none; padding: 0; } .todo label { display: flex; gap: .7rem; align-items: baseline; cursor: pointer; }
+figure { margin: 1.4rem 0; } figure img { display: block; max-width: 100%; height: auto; border-radius: var(--radius); }
+figcaption { color: var(--muted); font-size: .95rem; margin-top: .4rem; }
+audio { width: 100%; max-width: 32rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.2rem; } .pair figure { margin: .4rem 0; }
+
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  body { padding: 1.6rem 18px 4rem; }
+  h1 { font-size: 1.95rem; }
+  table { display: block; overflow-x: auto; }
+  .theme-cards { grid-template-columns: 1fr 1fr; }
+}
+
+/* Paper always prints dark on white, whatever the theme. */
+@media print {
+  :root[data-theme] { color-scheme: light; --paper: #fff; --panel: #fff; --code-bg: #f4f4f4; --rule: #bbb; --ink: #000; --ink-strong: #000; --muted: #444; --code-ink: #000; --accent: #000; --accent-2: #000; --info: #555; --ok: #555; --warn: #555; --bad: #555; --shadow: none; }
+  body { max-width: none; padding: 0; font-size: 11pt; }
+  .nav, .copy, .checker, .themes, audio { display: none; }
+  pre, .callout, .analogy { break-inside: avoid; }
+}

@@ -11,4 +11,8 @@ Short, hands-on courses — each lesson is a single styled page that ends with o
 - [YouTube for Developers](https://mukuldevbudania.github.io/lessons/youtube-for-developers/) — from "never made a video" to running several small faceless channels (teaching, music, mythology, exercise, UGC): plan, record, edit, publish, and grow.
 - [Prompting FLUX, H3 & Chatterbox](https://mukuldevbudania.github.io/lessons/prompting-flux-h3/) — write prompts for local stills, video and voices in ComfyUI: ads, dialogue and exercise videos, with a live prompt checker.
 
+## Styling
+
+Every page links `assets/site.css` and `assets/theme.js`. There are no per-course stylesheets. The default theme, Emerald, is the landing page look, and a visitor's choice applies to the whole site. To add a theme, add a token block to `site.css` and one line to `theme.js`. New courses should link the same two files.
+
 Hosted on GitHub Pages.
