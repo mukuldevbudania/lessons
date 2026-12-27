@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0011 — Train Your Hero LoRA</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav top">
+    <a href="../../index.html">↑ Courses</a>
+    <span class="muted">· AI Brand-Ad Course</span>
+    <span class="spacer"></span>
+    <a href="../index.html">Course Home ▸</a>
+  </nav>
+
+<p class="eyebrow">Lesson 0011 · Consistency, level two <span class="level advanced">Advanced</span></p>
+<h1>Train Your Hero LoRA</h1>
+<p class="lede">The sheet and IPAdapter got you through one spot. A hero who comes back spot after spot deserves a LoRA: a small file that teaches the base model exactly who your hero is.</p>
+
+<p>In Lesson 0003 you chose between a character sheet + IPAdapter (~70–85% consistency, no training)
+and a <a href="../reference/glossary.html">LoRA</a> (~90%, one training run). Now that your fictional
+brand has shipped a spot (0009), its hero is going to recur, so the training run pays for itself.
+~15 min to set up, then one overnight run on the Spark. Your win: <b>a trained hero LoRA</b> that
+loads in ComfyUI and puts the same hero into four very different prompts.</p>
+
+<h2>1. When a LoRA earns its training run</h2>
+<table>
+<tr><th></th><th>Sheet + IPAdapter (0003)</th><th>Hero LoRA (this lesson)</th></tr>
+<tr><td><b>Setup</b></td><td>Minutes, no training</td><td>A dataset + one overnight run</td></tr>
+<tr><td><b>Lock</b></td><td>~70–85%: drifts on unusual angles</td><td>~90%: holds across angles, lighting, scenes</td></tr>
+<tr><td><b>Use it when</b></td><td>One spot, or a static product</td><td>The hero recurs across many shots and future spots</td></tr>
+<tr><td><b>Reuse</b></td><td>Re-attach references every workflow</td><td>One trigger word in any prompt</td></tr>
+</table>
+
+<h2>2. Pick the trainer and the base: both must be commercial-safe</h2>
+<p>Use <b>ostris AI Toolkit</b> (MIT). It officially supports the Spark: its install steps "also work on
+ARM64 Linux, including DGX Spark / DGX OS", using the <code>cu130</code> PyTorch wheels. It's also the
+trainer NVIDIA's own Spark fine-tuning playbook uses.
+<a href="https://github.com/ostris/ai-toolkit">ai-toolkit README</a></p>
+<table>
+<tr><th>Base model</th><th>License</th><th>Verdict</th></tr>
+<tr><td><b>Qwen-Image</b> (20B)</td><td>Apache-2.0 <a href="https://huggingface.co/Qwen/Qwen-Image">model card</a></td><td>✅ <b>Recommended.</b> It's the base you already use for product heroes, and AI Toolkit ships a ready config: <code>train_lora_qwen_image_24gb.yaml</code>.</td></tr>
+<tr><td><b>FLUX.1 [schnell]</b></td><td>Apache-2.0 <a href="https://huggingface.co/black-forest-labs/FLUX.1-schnell">model card</a></td><td>⚠️ Works, but it's a distilled model, so the config requires a separate training adapter (<code>ostris/FLUX.1-schnell-training-adapter</code>). Check that adapter's own license card before you ship.</td></tr>
+<tr><td><b>FLUX.1 [dev]</b></td><td>Non-Commercial <a href="https://huggingface.co/black-forest-labs/FLUX.1-dev">model card</a></td><td>❌ Never, and that includes any LoRA trained on it.</td></tr>
+</table>
+<div class="callout bad"><b>Licensing trap in the official playbook.</b> NVIDIA's Spark playbook
+<a href="https://build.nvidia.com/spark/flux-finetuning">Fine-Tune FLUX.2 Klein</a> trains FLUX.2 Klein,
+and its 128&nbsp;GB setup uses the <b>9B</b> model, which is <b>non-commercial</b>. Only
+<a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B">Klein 4B</a> is Apache-2.0. The
+playbook doesn't mention the license, so if you follow it, switch to 4B.</div>
+<div class="callout"><b>What the license gives you.</b> Apache-2.0 grants a royalty-free license that
+covers derivative works and requires you to keep the license and notices
+(<a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0 §2, §4</a>). Train on an Apache-2.0
+base, keep the notices with your LoRA, and the base doesn't block commercial use. This isn't legal
+advice: for a real client, have their counsel confirm.</div>
+
+<h2>3. Build the dataset: variety is the teacher</h2>
+<p>The LoRA learns what stays <i>constant</i> across your images (the hero) and ignores what changes
+(background, lighting, angle). So vary everything except the hero.</p>
+<ul>
+<li><b>How many:</b> 15–30 images is the common community range for a recurring character or
+product. The diffusers Qwen-Image example trains a single subject on "just a few (3~5) images", so
+start lean and add images if the hero drifts.
+<a href="https://github.com/huggingface/diffusers/blob/main/examples/dreambooth/README_qwen.md">diffusers: Qwen-Image</a></li>
+<li><b>Where they come from:</b> your 0003 sheet tiles plus your best locked keyframes from 0005.
+They're already commercial-safe and on-brand.</li>
+<li><b>Format:</b> jpg, jpeg or png only. No need to crop or resize, but images are "never
+upscaled", so give it ≥1024&nbsp;px originals.</li>
+<li><b>Captions:</b> one <code>.txt</code> per image with the same name. Write <code>[trigger]</code>
+where the hero goes; AI Toolkit swaps in your <code>trigger_word</code>. Caption what <i>changes</i>
+("[trigger] on a rooftop at dusk, low angle") and leave the hero's fixed traits implicit.
+<a href="https://github.com/ostris/ai-toolkit">ai-toolkit: dataset</a></li>
+<li><b>Trigger word:</b> a made-up token that can't collide with real words, e.g. <code>nvbrhero</code>.</li>
+</ul>
+
+<h2>4. Configure and run on the Spark</h2>
+<pre><code>git clone https://github.com/ostris/ai-toolkit.git &amp;&amp; cd ai-toolkit
+python3 -m venv venv &amp;&amp; source venv/bin/activate
+pip3 install --no-cache-dir torch==2.13.0 torchvision==0.28.0 torchaudio==2.11.0 \
+  --index-url https://download.pytorch.org/whl/cu130
+pip3 install -r requirements.txt
+
+cp config/examples/train_lora_qwen_image_24gb.yaml config/hero.yml
+# edit config/hero.yml: name, dataset folder_path, trigger_word, sample prompts
+python run.py config/hero.yml</code></pre>
+<p>The example's defaults are a sound first run. Change only the four fields above.</p>
+<table>
+<tr><th>Setting</th><th>Example value</th><th>What it means</th></tr>
+<tr><td><b>Rank</b> (<code>linear</code>)</td><td>16</td><td>The LoRA's capacity, its "inner dimension". 16 is plenty for one hero.</td></tr>
+<tr><td><b>Steps</b></td><td>2000</td><td>AI Toolkit's schnell example calls "500 - 4000" a good range.</td></tr>
+<tr><td><b>Learning rate</b></td><td>1e-4</td><td>Also diffusers' default.
+<a href="https://huggingface.co/docs/diffusers/training/lora">diffusers: LoRA</a></td></tr>
+<tr><td><b>Resolution</b></td><td>512, 768, 1024</td><td>Multi-resolution buckets. Keep all three.</td></tr>
+<tr><td><b>Checkpoints</b></td><td>every 250 steps</td><td>Writes a LoRA plus sample images each time, so you can pick the best one, not just the last.</td></tr>
+</table>
+<div class="callout warn"><b>The Spark rhythm again.</b> The example is tuned for 24&nbsp;GB cards: the
+base is quantized to 3-bit and low-VRAM mode is on. Your 128&nbsp;GB has room to relax that, but it's
+bandwidth-bound, so start the run before bed. For scale, NVIDIA's Spark playbook budgets about
+"4 HOURS" for its LoRA run, downloads included.
+<a href="https://build.nvidia.com/spark/flux-finetuning">NVIDIA playbook</a></div>
+<p>Prefer clicking to YAML? AI Toolkit has a web UI (<code>cd ui &amp;&amp; npm run build_and_start</code>,
+then <code>http://localhost:8675</code>). It needs Node.js 20+.</p>
+
+<h2>5. Pick the checkpoint, load it in ComfyUI</h2>
+<p>Training writes an output folder with every checkpoint and its sample images. Pick the
+<b>earliest</b> checkpoint where the samples clearly read as your hero. Later ones often overfit
+and copy your dataset's backgrounds. Copy that <code>.safetensors</code> file into
+<code>ComfyUI/models/loras</code>, then add a <b>Load LoRA</b> node between the model loader and the
+sampler. It has <code>strength_model</code> and <code>strength_clip</code> sliders.
+<a href="https://docs.comfy.org/tutorials/basic/lora">ComfyUI docs: LoRA</a></p>
+<div class="callout"><b>Tripwire from 0003.</b> LoRA + IPAdapter both at full strength fight late in
+sampling and the face drifts. With a good LoRA, drop IPAdapter or run it low. Fix the seed while you
+compare strengths.</div>
+
+<h2>6. Your win: train it and prove it ✍️</h2>
+<ol class="steps">
+  <li>Collect 15–30 hero images (sheet tiles + best keyframes) into one folder, each with a <code>.txt</code> caption containing <code>[trigger]</code>.</li>
+  <li>Copy the Qwen-Image example config, set name / folder / trigger word / 4 sample prompts, and start the run overnight.</li>
+  <li>Morning: scroll the checkpoint samples and pick the earliest one that reads as your hero.</li>
+  <li>In ComfyUI, same seed, LoRA at 1.0: render the hero in <b>four</b> prompts that look nothing like your dataset (new location, new lighting, new angle, new action).</li>
+</ol>
+<div class="callout ok"><b>Done =</b> four renders a stranger would call "the same character/product"
+in settings it was never trained on, from a LoRA on a commercial-licensed base, with the license
+notice saved next to the file.</div>
+
+<div class="callout ok"><b>Primary source for this lesson:</b> the
+<a href="https://github.com/ostris/ai-toolkit">ostris AI Toolkit README</a>. It covers the Spark
+install, the dataset format, the config fields and the UI. Read its dataset section before you caption
+anything. Stuck on a training problem? Ask in the
+<a href="https://discuss.huggingface.co/c/diffusers/63">Hugging Face Diffusers forum</a>.</div>
+
+<h2>7. Retrieval check (eyes closed first)</h2>
+<div class="quiz">
+<details><summary>Why caption what changes in each image, but not the hero's fixed traits?</summary>
+<p>The LoRA ties whatever the captions <i>don't</i> explain to the trigger word. Describe the
+background and lighting and the model learns they're optional. Leave the hero's traits implicit and
+they become the meaning of the trigger.</p></details>
+<details><summary>You followed NVIDIA's FLUX.2 Klein playbook on the 128&nbsp;GB setup. Can you ship the LoRA in a brand ad?</summary>
+<p><b>No.</b> That setup uses Klein 9B, which is non-commercial. Retrain on Klein 4B (Apache-2.0) or,
+better for this course, on Qwen-Image.</p></details>
+<details><summary>Why pick the earliest good checkpoint instead of the final one?</summary>
+<p>Later checkpoints tend to overfit: they reproduce the dataset (its backgrounds, its poses) and get
+worse at putting the hero somewhere new, which is the whole point of the LoRA.</p></details>
+</div>
+
+<div class="teacher">
+👩‍🏫 <strong>Ask me.</strong> Not sure which images to include? Samples look like your dataset instead
+of your hero? Run crashing on the Spark? Paste your config and a sample grid and we'll fix it. Next
+lesson: <b>cutdowns. You'll turn one finished spot into every format a campaign needs.</b></div>
+
+<p class="note">When your four "never-seen" renders read as one hero, send them; that unlocks Lesson 0012.</p>
+
+  <nav class="nav bottom">
+    <a href="0010-make-the-hero-speak.html">← 0010 · Make the Hero Speak</a>
+    <span class="spacer"></span>
+    <a href="0012-cutdowns-every-format.html">0012 · Cutdowns →</a>
+    <span class="muted">·</span>
+    <a href="../mission.html">mission</a>
+    <span class="muted">·</span>
+    <a href="../reference/glossary.html">glossary</a>
+  </nav>
+
+</div>
+</body>
+</html>

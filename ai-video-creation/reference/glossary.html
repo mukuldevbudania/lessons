@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference — Glossary</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav top">
+    <a href="../../index.html">↑ Courses</a>
+    <span class="muted">· AI Brand-Ad Course</span>
+    <span class="spacer"></span>
+    <a href="../index.html">Course Home ▸</a>
+  </nav>
+
+<p class="eyebrow">Reference</p>
+<h1>Glossary</h1>
+<p class="lede">Shared nomenclature. Every lesson uses these terms exactly as defined here.</p>
+
+<h2>Models & runners</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>ComfyUI</b></td><td>Node-graph app that runs open image/video models. The orchestration hub of the whole pipeline.</td></tr>
+<tr><td><b>Wan 2.2</b></td><td>Alibaba open video model (Apache-2.0). MoE architecture, T2V + I2V, up to ~10s. The default cinematic workhorse.</td></tr>
+<tr><td><b>HunyuanVideo 1.5</b></td><td>Tencent open video model (Apache-2.0). 8.3B rebuild runs on consumer VRAM. Strong motion.</td></tr>
+<tr><td><b>LTX-Video</b></td><td>Lightricks open video model (Apache-2.0). Fastest of the three; lower ceiling. Good for drafts.</td></tr>
+<tr><td><b>Qwen-Image</b></td><td>Alibaba open image model, 20B, Apache-2.0. Commercial-safe; excellent text-in-image. A top brand-ad pick.</td></tr>
+<tr><td><b>FLUX.1 [schnell]</b></td><td>Fast FLUX variant, Apache-2.0 → <b>commercial-OK</b>. (Contrast with [dev].)</td></tr>
+<tr><td><b>FLUX.1 [dev]</b></td><td>Highest-quality FLUX, but <b>non-commercial license</b>. ❌ Not for brand work.</td></tr>
+<tr><td><b>SDXL</b></td><td>Stable Diffusion XL. Deepest LoRA/ControlNet ecosystem. Commercial-OK under Stability Community License (with conditions).</td></tr>
+</table>
+
+<h2>Consistency & control</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>LoRA</b></td><td>Low-Rank Adaptation — a small fine-tune that teaches a base model one specific character, product, or style. Your "casting" of a recurring hero.</td></tr>
+<tr><td><b>ControlNet</b></td><td>Conditions a generation on structure — a pose skeleton, depth map, or edge map — so composition/camera is controlled, not random.</td></tr>
+<tr><td><b>IPAdapter</b></td><td>"Image Prompt" adapter — feeds a reference image for identity/style transfer <i>without</i> training a LoRA. Fast consistency.</td></tr>
+<tr><td><b>Character sheet / turnaround</b></td><td>A reference grid of one character from multiple angles + expressions, under consistent lighting. The source of truth for identity.</td></tr>
+<tr><td><b>Keyframe</b></td><td>A locked still for a specific shot — the exact frame you'll animate. Composition is resolved here, cheaply.</td></tr>
+<tr><td><b>Seed</b></td><td>The random number that determines a generation. Fix it to reproduce / vary deliberately.</td></tr>
+</table>
+
+<h2>Film craft (the non-AI half)</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Shot sizes</b></td><td>WS wide, MS medium, CU close-up, ECU extreme close-up. Vary them for rhythm.</td></tr>
+<tr><td><b>Beat sheet</b></td><td>The ad's structure as timed beats: hook → problem → product → payoff → CTA.</td></tr>
+<tr><td><b>180° rule</b></td><td>Keep the camera on one side of the action line so screen direction stays consistent between cuts.</td></tr>
+<tr><td><b>Color grade</b></td><td>Deliberate, consistent color/mood applied in post. The thing that makes mismatched AI clips feel like one film.</td></tr>
+<tr><td><b>I2V / T2V</b></td><td>Image-to-Video / Text-to-Video. This pipeline is I2V-first (lock the frame, then move it).</td></tr>
+<tr><td><b>Three-point lighting</b></td><td>Key (main light), fill (softens shadows), backlight (separates subject from background). Describe it in keyframe prompts.</td></tr>
+</table>
+
+<h2>Training a LoRA (Lesson 0011)</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>AI Toolkit</b></td><td>ostris's open-source (MIT) LoRA trainer. Officially supports ARM64 / DGX Spark.</td></tr>
+<tr><td><b>Dataset</b></td><td>The 15–30 hero images (jpg/png) you train on, each with a same-name <code>.txt</code> caption.</td></tr>
+<tr><td><b>Trigger word</b></td><td>A made-up token (e.g. <code>nvbrhero</code>) that summons your hero in any prompt once the LoRA is loaded.</td></tr>
+<tr><td><b>Rank</b></td><td>The LoRA's capacity (its "inner dimension"). 16 is plenty for one hero.</td></tr>
+<tr><td><b>Steps / checkpoint</b></td><td>Training iterations; a checkpoint is the LoRA saved partway (e.g. every 250 steps) with sample images.</td></tr>
+<tr><td><b>Overfitting</b></td><td>The LoRA starts copying the dataset (its backgrounds, its poses) instead of learning the hero. Pick an earlier checkpoint.</td></tr>
+</table>
+
+<h2>Delivery (Lesson 0012)</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Master</b></td><td>The finished 16:9 timeline every other version is duplicated from.</td></tr>
+<tr><td><b>Cutdown</b></td><td>A shorter version (15s, 6s) made by removing whole beats, not by speeding up.</td></tr>
+<tr><td><b>Reframe</b></td><td>Re-positioning each shot inside a new aspect ratio (9:16, 4:5) so the subject stays in frame. Manual in free Resolve; Smart Reframe is Studio-only.</td></tr>
+<tr><td><b>Safe zone</b></td><td>The middle of a vertical frame that platform UI doesn't cover. Meta: keep the top 14%, bottom 35% and 6% each side clear.</td></tr>
+<tr><td><b>Bumper</b></td><td>A non-skippable YouTube ad of 5–6 seconds. One idea, brand on screen.</td></tr>
+<tr><td><b>ABCD</b></td><td>Google's creative framework: Attention, Branding, Connection, Direction.</td></tr>
+</table>
+
+<p class="note">A term missing or unclear? Ask me and I'll add it here.</p>
+
+  <nav class="nav bottom">
+    <a href="../index.html">← Course Home</a>
+    <span class="spacer"></span>
+    <a href="../mission.html">mission</a>
+    <span class="muted">·</span>
+    <a href="../resources.html">resources</a>
+    <span class="muted">·</span>
+    <a href="pipeline.html">pipeline</a>
+    <span class="muted">·</span>
+    <a href="spark-fit.html">spark-fit</a>
+  </nav>
+
+</div>
+</body>
+</html>

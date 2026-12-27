@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0012 — Cutdowns: One Spot, Every Format</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav top">
+    <a href="../../index.html">↑ Courses</a>
+    <span class="muted">· AI Brand-Ad Course</span>
+    <span class="spacer"></span>
+    <a href="../index.html">Course Home ▸</a>
+  </nav>
+
+<p class="eyebrow">Lesson 0012 · Delivery <span class="level advanced">Advanced</span></p>
+<h1>Cutdowns: One Spot, Every Format</h1>
+<p class="lede">A campaign never runs one file. Turn your finished 16:9 spot into vertical, feed and 6-second versions without generating a single new frame.</p>
+
+<p>You shipped a 15–30s spot in 16:9 (0009). Real campaigns need the same ad in every placement:
+vertical for Shorts / Reels / TikTok, 4:5 for the Facebook feed, and short edits down to a
+6-second bumper. All of it happens in DaVinci Resolve (free), with no GPU work. ~15 min. Your win:
+<b>a delivery set</b>: the 16:9 master plus a 9:16, a 4:5, a 15s and a 6s version, each to spec.</p>
+
+<h2>1. The rule: one master, many derived timelines</h2>
+<p>Never re-edit from scratch. Your 16:9 timeline is the master; every cutdown is a
+<b>duplicate</b> of it, re-framed or re-paced. Fix a typo in the end card on the master, then rebuild
+the derivatives. Right-click the timeline in the Media Pool → <b>Duplicate Timeline</b>, then rename
+it (<code>Spot_9x16</code>, <code>Spot_4x5</code>, <code>Spot_15s</code>, <code>Spot_06s</code>).
+<a href="https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Editors-Guide.pdf">Editor's Guide to Resolve 20, Lesson 9</a></p>
+
+<h2>2. The delivery matrix</h2>
+<table>
+<tr><th>Version</th><th>Ratio · size</th><th>Where it runs</th><th>Source</th></tr>
+<tr><td><b>Master</b></td><td>16:9 · 1920×1080</td><td>YouTube, web hero</td><td><a href="https://support.google.com/youtube/answer/1722171">YouTube encoding</a>: H.264 High, MP4 Fast Start, AAC-LC 48kHz; 8 Mbps at 24/25/30fps</td></tr>
+<tr><td><b>Vertical</b></td><td>9:16 · 1080×1920</td><td>Shorts, Reels, TikTok</td><td>Shorts need "square or vertical" <a href="https://support.google.com/youtube/answer/15424877">(YouTube)</a>; Reels ads 9:16, 1440×2560 recommended <a href="https://www.facebook.com/business/ads-guide/update/video/instagram-reels">(Meta)</a>; TikTok 9:16 recommended <a href="https://ads.tiktok.com/help/article/video-ads-specifications">(TikTok)</a></td></tr>
+<tr><td><b>Feed</b></td><td>4:5 · 1440×1800</td><td>Facebook Feed</td><td><a href="https://www.facebook.com/business/ads-guide/update/video">Meta Ads Guide</a>: ratio 4:5, stereo AAC ≥128kbps</td></tr>
+<tr><td><b>15s</b></td><td>16:9 + 9:16</td><td>Pre-roll, Reels</td><td>Re-paced cut of the master</td></tr>
+<tr><td><b>6s bumper</b></td><td>16:9</td><td>YouTube bumper ads</td><td>"non-skippable video ads lasting between 5 and 6 seconds" <a href="https://support.google.com/google-ads/answer/2375464">(Google Ads)</a></td></tr>
+</table>
+<p>TikTok also accepts 1:1 (640×640 minimum), so add a square version only if a placement asks for it.
+Specs change, so re-check each page before a real delivery.</p>
+
+<h2>3. Re-frame: vertical and 4:5 in the free edition</h2>
+<ol class="steps">
+  <li>On <code>Spot_9x16</code>: open its <b>Timeline Settings</b>, untick <b>Use Project Settings</b>, tick <b>Use vertical resolution</b>. Resolve sets 1080×1920 and switches mismatched clips to "Scale full frame with crop".</li>
+  <li>Turn on the <b>9:16 Social Media</b> viewer guide and scrub the whole spot for shots where the hero or product is cropped out.</li>
+  <li>Fix each one by hand: Inspector → <b>Transform → Position</b> to slide the frame onto the subject. Keyframe the position if the subject moves. For graphics and the end card, use <b>Scaling: Fit</b> and rebuild the layout vertically.</li>
+  <li>For <code>Spot_4x5</code>: same steps with a custom timeline resolution of 1440×1800.</li>
+</ol>
+<div class="callout warn"><b>Smart Reframe is Studio-only.</b> Resolve's AI Smart Reframe does this
+automatically, but it's a paid DaVinci Resolve Studio feature
+(<a href="https://www.blackmagicdesign.com/products/davinciresolve/studio">Studio page</a>). On the free
+edition you reframe manually. With 6–10 shots that's a few minutes, and you choose every crop.</div>
+<div class="callout bad"><b>Mind the UI.</b> Vertical feeds cover the frame with captions, buttons and
+profile names. Meta says to keep "at least 14% of the top, 35% of the bottom, and 6% on each side"
+free of text, logos and key elements
+(<a href="https://www.facebook.com/business/ads-guide/update/video/instagram-reels">Meta Reels specs</a>).
+TikTok publishes downloadable safe-zone overlays instead of fixed numbers. Your logo and CTA live in
+the middle band.</div>
+<div class="callout"><b>Plan for it next time.</b> Shots framed with the subject centred (from your 0004
+shot list) crop to 9:16 cleanly. If vertical matters, compose your 16:9 keyframes (0005) with a
+centre-safe zone, and the cutdowns become almost free.</div>
+
+<h2>4. Re-pace: the 15s and the 6s</h2>
+<p>Shorter isn't the same spot, faster. It's the same <a href="../reference/glossary.html">beat
+sheet</a> (0004) with beats removed. Cut whole beats; don't speed up clips.</p>
+<table>
+<tr><th>Length</th><th>Keep</th><th>Cut</th></tr>
+<tr><td><b>30s master</b></td><td>Hook → problem → product → payoff → CTA</td><td>—</td></tr>
+<tr><td><b>15s</b></td><td>Hook → product → payoff → CTA</td><td>The problem beat (or merge it into the hook)</td></tr>
+<tr><td><b>6s</b></td><td>Hero shot → product + logo → CTA</td><td>Everything else: one idea, one image, the brand</td></tr>
+</table>
+<p>Google's <a href="https://business.google.com/us/think/future-of-marketing/youtube-video-ad-creative/">ABCDs of effective creative</a>
+say the same thing in ad-industry terms: <b>Attention</b> (hook early), <b>Branding</b> (product and logo
+woven through), <b>Connection</b>, <b>Direction</b> (a clear CTA). The shorter the cut, the earlier the
+branding has to appear.</p>
+<p>Re-cut music to land on the new end: trim on a downbeat and let the music's natural ending ride
+out (0008). Brand must be on screen in the 6s, since a bumper can't be skipped and has no time to
+build up to it.</p>
+
+<h2>5. Deliver: one render queue, every file</h2>
+<p>Deliver page: start from the <b>H.264 Master</b> preset (or the built-in YouTube / TikTok presets),
+leave Resolution at <b>Timeline Resolution</b> so each derived timeline renders at its own size, and
+name files with the <code>%Timeline Name</code> variable. Add each timeline to the Render Queue and
+render them all in one go.
+<a href="https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Editors-Guide.pdf">Editor's Guide, Lesson 9</a></p>
+
+<h2>6. Your win: the delivery set ✍️</h2>
+<ol class="steps">
+  <li>Duplicate your master four times and rename: 9×16, 4×5, 15s, 06s.</li>
+  <li>Re-frame the 9×16 and 4×5 with the guide on, keeping logo and CTA inside the safe zones.</li>
+  <li>Re-pace the 15s and 6s by cutting whole beats; brand on screen in the 6s.</li>
+  <li>Render all five from one queue with <code>%Timeline Name</code>, then watch each one on a phone.</li>
+</ol>
+<div class="callout ok"><b>Done =</b> five files (16:9 master, 9:16, 4:5, 15s, 6s), each to spec, hero
+never cropped out, logo and CTA readable on a phone, and every asset still commercial-licensed. That's
+a campaign, not a clip.</div>
+
+<div class="callout ok"><b>Primary source for this lesson:</b> Blackmagic's free
+<a href="https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Editors-Guide.pdf">Editor's Guide to DaVinci Resolve 20</a>,
+Lesson 9 "Delivering Projects" (pp. 553–576). It walks through exactly this: duplicating timelines,
+the social guides, vertical resolution, manual reframing and the Deliver page.</div>
+
+<h2>7. Retrieval check (eyes closed first)</h2>
+<div class="quiz">
+<details><summary>Why duplicate the master timeline instead of editing each version from scratch?</summary>
+<p>Every version inherits the master's cut, grade and sound. You only change what differs (frame or
+length), and you can't let the versions drift apart in content.</p></details>
+<details><summary>Your 6s version speeds up the 30s cut to fit. What's wrong with that?</summary>
+<p>Speeding up keeps every beat and gives each one no time to land. A cutdown removes beats: hero,
+product + logo, CTA. One idea, with the brand on screen.</p></details>
+<details><summary>Where does the CTA go in a 9:16 Reels ad, and why?</summary>
+<p>In the middle band. Meta's UI covers the top 14%, bottom 35% and 6% of each side, so anything there
+can be hidden behind captions and buttons.</p></details>
+</div>
+
+<div class="teacher">
+👩‍🏫 <strong>Ask me.</strong> A shot that won't crop to vertical? Not sure which beat to cut for the 15s?
+A platform rejecting your file? Paste a frame or your render settings and we'll sort it. That's the
+course: <b>you can now make, ship and scale a brand ad end-to-end.</b> Next step: run it again for a
+second fictional brand, faster.</div>
+
+<p class="note">When your five-file delivery set plays cleanly on a phone, send it; that completes the course. 🎬</p>
+
+  <nav class="nav bottom">
+    <a href="0011-train-your-hero-lora.html">← 0011 · Train Your Hero LoRA</a>
+    <span class="spacer"></span>
+    <a href="../index.html">Course Home</a>
+    <span class="muted">·</span>
+    <a href="../mission.html">mission</a>
+    <span class="muted">·</span>
+    <a href="../reference/glossary.html">glossary</a>
+  </nav>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0005 — Lock Your Keyframes</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav top">
+    <a href="../../index.html">↑ Courses</a>
+    <span class="muted">· AI Brand-Ad Course</span>
+    <span class="spacer"></span>
+    <a href="../index.html">Course Home ▸</a>
+  </nav>
+
+<p class="eyebrow">Lesson 0005 · The Lock <span class="level intermediate">Intermediate</span></p>
+<h1>Lock Your Keyframes</h1>
+<p class="lede">Generate one locked still per shot — matched to your sheet — so the slow video step has nothing left to get wrong.</p>
+
+<p>This is the hinge of the whole course. You have a cast (0003) and a shot list (0004). Now you
+turn each shot-list row into one <b>locked still</b> — the exact frame you'll animate next lesson.
+Everything about identity, composition, and palette gets resolved <i>here</i>, cheaply, where
+iteration costs seconds. ~12 min. Your win: <b>a keyframe folder — one locked still per shot.</b></p>
+
+<h2>1. The rule, now operational</h2>
+<blockquote>Resolve consistency on cheap stills first. Only animate frames you've already locked.</blockquote>
+<p>Lesson 0001 stated it; this is where you execute it. On the Spark a video clip costs minutes;
+a still costs seconds. So you do <i>all</i> your deciding on stills: is it the right hero, the right
+pose, the right light? Lock yes/no here — never discover a problem in the video step.</p>
+
+<h2>2. The control stack for a keyframe</h2>
+<p>Per shot, you're combining three things from earlier lessons into one generation:</p>
+<table>
+<tr><th>Layer</th><th>Comes from</th><th>Job in this frame</th></tr>
+<tr><td><b>Identity</b></td><td>Your LoRA or IPAdapter (0003)</td><td>Make the hero the same hero</td></tr>
+<tr><td><b>Composition</b></td><td><a href="../reference/glossary.html">ControlNet</a> (pose/depth/edge)</td><td>Force the shot's framing &amp; camera angle</td></tr>
+<tr><td><b>Content</b></td><td>The shot-list prompt (0004)</td><td>Say what's happening in this beat</td></tr>
+</table>
+<div class="callout"><b>Where ControlNet earns its place.</b> IPAdapter/LoRA hold <i>who</i>; ControlNet
+holds <i>how it's framed</i>. Feed a pose skeleton or depth map so shot 2's wide and shot 3's medium
+are compositions you chose — not the model's random guess.
+<a href="https://dev.to/rashid_inmarketing_19a21d/maintaining-character-consistency-in-comfyui-lora-controlnet-ipadapter-5883">the LoRA + ControlNet + IPAdapter stack</a></div>
+
+<h2>3. Workflow, per shot</h2>
+<ol class="steps">
+  <li>Start from your Lesson-0002 image graph. Add the identity layer (LoRA loader or IPAdapter + your sheet) and a ControlNet node for composition.</li>
+  <li>Paste the shot's still-image prompt from the shot list. Set the aspect ratio you locked in 0004.</li>
+  <li>Generate a few <a href="../reference/glossary.html">seeds</a>. Compare against your sheet: same face/logo? right framing? on-palette?</li>
+  <li><b>Lock it:</b> save the winner and <i>record its seed + settings</i>. That reproducibility is what lets you regenerate or tweak one frame later without redoing all of them.</li>
+  <li>Repeat for every row. One locked still per shot, named by shot number.</li>
+</ol>
+<div class="callout warn"><b>Match the sheet ruthlessly.</b> This is the last cheap place to catch
+drift. If shot 4's hero looks 90% right, fix it <i>now</i> — it will only get more expensive, and
+less fixable, once it's a moving clip.</div>
+
+<h2>4. Your win — the keyframe folder ✍️</h2>
+<div class="callout ok"><b>Done =</b> one locked still per shot-list row, each matching your sheet's
+hero and the shot's framing, each with its seed/settings recorded. Lay them in shot order — that's
+your <b>animatic in stills</b>. If it already reads as a coherent little story, the video step is
+now low-risk.</div>
+
+<div class="callout ok"><b>Primary source for this lesson:</b> the official <a href="https://docs.comfy.org/tutorials/controlnet/controlnet">ComfyUI ControlNet guide</a> (Load / Apply ControlNet nodes). Depth, pose and canny preprocessors come from the ControlNet aux custom nodes it points to.</div>
+
+<h2>5. Retrieval check (eyes closed first)</h2>
+<div class="quiz">
+<details><summary>Why resolve framing and identity on a still rather than in the video clip?</summary>
+<p>Stills cost seconds and are fully controllable; a Spark video clip costs minutes and is the least
+controllable step. Catching a problem on the still is cheap; catching it in video is enormously
+expensive.</p></details>
+<details><summary>Which layer holds the hero's identity, and which holds the shot's framing?</summary>
+<p>LoRA/IPAdapter hold <b>identity</b>; <b>ControlNet</b> holds composition/framing. Content comes
+from the shot-list prompt.</p></details>
+<details><summary>Why record each keyframe's seed and settings?</summary>
+<p>Reproducibility — you can regenerate or tweak one frame later without redoing the whole set.</p></details>
+</div>
+<div class="teacher">
+👩‍🏫 <strong>Ask me.</strong> A keyframe won't match the sheet? ControlNet fighting your
+identity layer? Unsure if your stills-animatic holds together? Paste the frames in shot order and
+we'll read it as a cut. Next lesson:
+<b>image→video on the Spark — animating your locked frames with Wan 2.2, batched overnight.</b></div>
+
+<p class="note">When you have one locked still per shot, send the set in order — that unlocks Lesson 0006.</p>
+
+  <nav class="nav bottom">
+    <a href="0004-script-and-shot-list.html">← 0004 · Script &amp; Shot List</a>
+    <span class="spacer"></span>
+    <a href="0006-make-it-move.html">0006 · Make It Move →</a>
+    <span class="muted">·</span>
+    <a href="../mission.html">mission</a>
+    <span class="muted">·</span>
+    <a href="../reference/glossary.html">glossary</a>
+  </nav>
+
+</div>
+</body>
+</html>

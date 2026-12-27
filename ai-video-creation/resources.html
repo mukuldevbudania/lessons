@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources — AI Brand-Ad Course</title>
+<link rel="stylesheet" href="assets/course.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav top">
+    <a href="../index.html">↑ Courses</a>
+    <span class="muted">· AI Brand-Ad Course</span>
+    <span class="spacer"></span>
+    <a href="index.html">Course Home ▸</a>
+  </nav>
+
+<p class="eyebrow">Reference</p>
+<h1>Resources</h1>
+<p class="lede">Vetted sources used to ground the lessons. Trust tier: ⭐⭐⭐ primary/official, ⭐⭐ strong community, ⭐ useful but verify.</p>
+
+<h2>Hardware — DGX Spark</h2>
+<ul>
+<li>⭐⭐⭐ <a href="https://docs.nvidia.com/dgx/dgx-spark/hardware.html">DGX Spark Hardware Overview (NVIDIA docs)</a></li>
+<li>⭐⭐⭐ <a href="https://docs.nvidia.com/dgx/dgx-spark-porting-guide/overview.html">DGX Spark Porting Guide — System Overview</a> — confirms 20-core ARM64 + 128GB LPDDR5x shared with iGPU.</li>
+<li>⭐⭐ <a href="https://intuitionlabs.ai/articles/nvidia-dgx-spark-review">Intuition Labs DGX Spark review</a> — the bandwidth reality: ~273 GB/s, ~38 tok/s on 120B. The "fits but slow" fact.</li>
+</ul>
+
+<h2>Video models (image-to-video) — all commercial-OK (Apache-2.0)</h2>
+<ul>
+<li>⭐⭐⭐ Wan 2.2 (Hugging Face / Wan team) — MoE, T2V + I2V, up to 10s, Apache-2.0. The default cinematic workhorse.</li>
+<li>⭐⭐⭐ <a href="https://huggingface.co/tencent/HunyuanVideo-I2V/blob/main/README.md">tencent/HunyuanVideo-I2V (Hugging Face)</a> — image-to-video, LoRA training code for effects.</li>
+<li>⭐⭐ <a href="https://localaimaster.com/blog/hunyuan-video-guide">HunyuanVideo 1.5 guide (localaimaster)</a> — 8.3B rebuild, ~14GB with offload, 24GB native in ComfyUI.</li>
+<li>⭐⭐ <a href="https://www.aimagicx.com/blog/open-source-ai-video-models-comparison-2026">Open-source video model comparison 2026 (aimagicx)</a> — Wan 2.2 vs Hunyuan 1.5 vs LTX, quality/speed/VRAM table.</li>
+<li>⭐⭐ <a href="https://www.thundercompute.com/blog/best-open-source-ai-video-generation-models">Best open-source video models (thundercompute)</a></li>
+<li>⭐⭐ <a href="https://localaimaster.com/blog/wan-video-generation-guide">Wan 2.2 local guide (localaimaster)</a></li>
+</ul>
+
+<h2>Image models (character sheets / keyframes) — commercial licensing matters here</h2>
+<ul>
+<li>⭐⭐ <a href="https://d-central.tech/local-image-generation-models/">Local image-generation model DB (d-central)</a> — the commercial-safe list: FLUX.1 [schnell], Qwen-Image, HiDream, Lumina-2, SD family.</li>
+<li>⭐⭐ <a href="https://localaimaster.com/blog/best-local-image-models-compared">Best local image models 2026 (localaimaster)</a> — FLUX dev vs SDXL vs Qwen roles.</li>
+<li>⭐⭐ <a href="https://www.abaka.ai/blog/qwen-vs-flux-ai-image-model">Qwen-Image vs FLUX.1 (abaka)</a> — Qwen 20B, Apache license, strong text + editing.</li>
+</ul>
+
+<h2>Runner / orchestration</h2>
+<ul>
+<li>⭐⭐⭐ <a href="https://github.com/comfyanonymous/ComfyUI">ComfyUI</a> — node graph; native support for Wan/Hunyuan/LTX. The hub of the whole pipeline.</li>
+<li>⭐⭐⭐ <a href="https://build.nvidia.com/spark/comfyui/image-gen-quick-start">NVIDIA DGX Spark ComfyUI playbook — Image Gen Quick Start</a> — official install for ARM64 + Blackwell (sm_121, CUDA 13): setup/launch scripts + pinned manual steps (ComfyUI v0.33.2, PyTorch cu130). Used in Lesson 0002.</li>
+<li>⭐⭐⭐ <a href="https://docs.comfy.org/tutorials/image/qwen/qwen-image">Qwen-Image ComfyUI native workflow (comfy.org docs)</a> — the 20B Apache-2.0 base-model workflow (commercial-safe baseline).</li>
+<li>⭐⭐ <a href="https://note.com/ai_driven/n/n02680c93c735?hl=en">Qwen-Image-2.1 licensing wall (note.com)</a> — flags that the newer 7B Qwen-Image-2.1 ships under the Qwen <em>Research</em> License (non-commercial), unlike the Apache-2.0 20B base.</li>
+<li>⭐⭐ <a href="https://github.com/luix93/DGX-Spark-ComfyUI">DGX-Spark-ComfyUI Docker setup (luix93)</a> — Spark-tuned container (CUDA 13.1, cu130 wheels, SageAttention 2, unified-memory flags) as an alternative to the host install.</li>
+<li>⭐⭐ <a href="https://www.thundercompute.com/blog/hunyuan-video-comfyui">Run HunyuanVideo in ComfyUI (thundercompute)</a></li>
+</ul>
+
+<h2>LoRA training (Lesson 0011)</h2>
+<ul>
+<li>⭐⭐⭐ <a href="https://github.com/ostris/ai-toolkit">ostris AI Toolkit</a> (MIT) — the trainer. Official ARM64 / DGX Spark install (cu130), dataset format, Qwen-Image / FLUX schnell / Wan 2.2 example configs, web UI.</li>
+<li>⭐⭐⭐ <a href="https://build.nvidia.com/spark/flux-finetuning">NVIDIA DGX Spark playbook — Fine-Tune FLUX.2 Klein</a> — uses AI Toolkit; ~4 hours incl. downloads. ⚠️ Its 128GB setup uses Klein 9B, which is non-commercial; only <a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B">Klein 4B</a> is Apache-2.0.</li>
+<li>⭐⭐⭐ <a href="https://github.com/huggingface/diffusers/blob/main/examples/dreambooth/README_qwen.md">diffusers — DreamBooth for Qwen-Image</a> and <a href="https://huggingface.co/docs/diffusers/training/lora">diffusers — LoRA training</a> — rank, learning rate (default 1e-4), small-dataset baselines.</li>
+<li>⭐⭐⭐ <a href="https://docs.comfy.org/tutorials/basic/lora">ComfyUI docs — LoRA</a> — <code>models/loras</code>, the Load LoRA node and its strengths.</li>
+<li>⭐⭐⭐ License cards: <a href="https://huggingface.co/Qwen/Qwen-Image">Qwen-Image</a> (Apache-2.0) · <a href="https://huggingface.co/black-forest-labs/FLUX.1-schnell">FLUX.1 [schnell]</a> (Apache-2.0) · <a href="https://huggingface.co/black-forest-labs/FLUX.1-dev">FLUX.1 [dev]</a> (non-commercial) · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0 text</a>.</li>
+</ul>
+
+<h2>Music (Lesson 0008)</h2>
+<ul>
+<li>⭐⭐⭐ <a href="https://huggingface.co/ACE-Step/Ace-Step1.5">ACE-Step 1.5 (Hugging Face)</a> — MIT; "You can strictly use the generated music for commercial purposes." Style tags + lyrics → full song, 10s–10 min, &lt;4GB VRAM.</li>
+<li>⭐⭐⭐ <a href="https://docs.comfy.org/tutorials/audio/ace-step/ace-step-v1-5">ACE-Step 1.5 in ComfyUI (official docs)</a> — the template workflow and model file locations.</li>
+<li>❌ <a href="https://huggingface.co/facebook/musicgen-large">MusicGen</a> — weights CC-BY-NC 4.0 (non-commercial). Don't ship ad music made with it.</li>
+</ul>
+
+<h2>Editing / finishing</h2>
+<ul>
+<li>⭐⭐⭐ <a href="https://www.blackmagicdesign.com/products/davinciresolve/training">Blackmagic DaVinci Resolve training</a> — official free PDFs + certification.</li>
+<li>⭐⭐⭐ <a href="https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Editors-Guide.pdf">The Editor's Guide to DaVinci Resolve 20</a> — Lesson 9 "Delivering Projects" (pp. 553–576): duplicate timelines, 9:16 guide, vertical resolution, Deliver page. Used in Lesson 0012.</li>
+<li>⭐⭐⭐ <a href="https://www.blackmagicdesign.com/products/davinciresolve/studio">DaVinci Resolve Studio</a> — confirms Smart Reframe is Studio-only (paid).</li>
+</ul>
+
+<h2>Platform delivery specs (Lesson 0012)</h2>
+<ul>
+<li>⭐⭐⭐ <a href="https://support.google.com/youtube/answer/1722171">YouTube recommended upload encoding settings</a> · <a href="https://support.google.com/youtube/answer/15424877">YouTube Shorts length &amp; ratio</a> · <a href="https://support.google.com/google-ads/answer/2375464">Google Ads video formats (6s bumpers)</a></li>
+<li>⭐⭐⭐ Meta Ads Guide: <a href="https://www.facebook.com/business/ads-guide/update/video/instagram-reels">Instagram Reels</a> (9:16, safe zones) · <a href="https://www.facebook.com/business/ads-guide/update/video">Facebook Feed</a> (4:5)</li>
+<li>⭐⭐⭐ <a href="https://ads.tiktok.com/help/article/video-ads-specifications">TikTok In-Feed ads specifications</a> — ratios, minimum sizes, safe-zone overlays.</li>
+</ul>
+
+<h2>Craft (the non-AI half — cinematography &amp; brand storytelling)</h2>
+<ul>
+<li>⭐⭐ <a href="https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/">The ultimate guide to camera shots (StudioBinder)</a> — shot sizes from extreme wide to extreme close-up, with film examples. Used in Lessons 0004–0005.</li>
+<li>⭐⭐ <a href="https://www.studiobinder.com/blog/what-is-the-180-degree-rule/">What is the 180-degree rule? (StudioBinder)</a> — the action axis and screen direction between cuts.</li>
+<li>⭐⭐ <a href="https://www.studiobinder.com/blog/three-point-lighting/">Three-point lighting: key, fill &amp; backlight (StudioBinder)</a> — includes 2:1 (cinematic) vs 1.5:1 (commercial) light ratios; describe these in your keyframe prompts.</li>
+<li>⭐⭐ Neutral reference set (Wikipedia): <a href="https://en.wikipedia.org/wiki/Shot_(filmmaking)">Shot (filmmaking)</a> · <a href="https://en.wikipedia.org/wiki/180-degree_rule">180-degree rule</a> · <a href="https://en.wikipedia.org/wiki/Three-point_lighting">Three-point lighting</a>.</li>
+<li>⭐⭐⭐ <a href="https://business.google.com/us/think/future-of-marketing/youtube-video-ad-creative/">The ABCDs of effective creative on YouTube (Think with Google)</a> — <b>A</b>ttention (early hook), <b>B</b>randing (product + logo woven through), <b>C</b>onnection (emotion or education), <b>D</b>irection (clear CTA). The industry version of the 0004 beat sheet.</li>
+<li>⭐⭐⭐ <a href="https://ads.tiktok.com/help/article/creative-best-practices">Creative best practices for performance ads (TikTok)</a> — hook in the first 6 seconds, introduce the offer fast, on-screen text, end on a clear CTA.</li>
+</ul>
+
+<h2>Communities (wisdom)</h2>
+<ul>
+<li>⭐⭐ <a href="https://www.reddit.com/r/StableDiffusion/">r/StableDiffusion</a> and <a href="https://www.reddit.com/r/comfyui/">r/comfyui</a> — local-gen troubleshooting &amp; workflow sharing.</li>
+<li>⭐⭐ Banodoco — the serious open-source AI film/animation community (Wan/Hunyuan workflows). Find it via <a href="https://github.com/banodoco">github.com/banodoco</a>; the Discord invite is in its <a href="https://github.com/banodoco/Steerable-Motion">Steerable-Motion README</a>. (banodoco.com is not theirs; it's a parked domain.)</li>
+<li>⭐⭐ <a href="https://discuss.huggingface.co/c/diffusers/63">Hugging Face Diffusers forum</a> — LoRA training help (Lesson 0011).</li>
+</ul>
+
+<p class="note"><a href="index.html">Course Home</a> · <a href="mission.html">mission</a> · <a href="reference/glossary.html">glossary</a></p>
+
+<h2>Gaps (still to find)</h2>
+<ul>
+<li><b>Licensed SFX:</b> no vetted commercial-safe sound-effects library yet (music is covered by ACE-Step below).</li>
+<li><b>LoRA dataset size:</b> "15–30 images" is community practice; no primary source found.</li>
+<li><b>FLUX.1 schnell training adapter license:</b> not yet checked.</li>
+<li><b>LoRA as a "derivative work"</b> under Apache-2.0: no authoritative source; not legal advice.</li>
+</ul>
+
+  <nav class="nav bottom">
+    <a href="index.html">← Course Home</a>
+    <span class="spacer"></span>
+    <a href="mission.html">mission</a>
+    <span class="muted">·</span>
+    <a href="reference/glossary.html">glossary</a>
+    <span class="muted">·</span>
+    <a href="reference/pipeline.html">pipeline</a>
+    <span class="muted">·</span>
+    <a href="reference/spark-fit.html">spark-fit</a>
+  </nav>
+
+</div>
+</body>
+</html>
