@@ -23,11 +23,12 @@
 <p><b>Workflow:</b> <a href="../assets/workflows/6-clip-first-and-last-frame.json" download>clip between two pictures (shots 3 and 4)</a>. Drag the file onto the ComfyUI canvas.</p>
 <div class="table-wrap"><table>
 <tr><th>Setting</th><th>Draft</th><th>Final</th></tr>
-<tr><td>Size</td><td>864 × 480</td><td>1344 × 768</td></tr>
+<tr><td>Size</td><td>896 × 512</td><td>1344 × 768</td></tr>
 <tr><td>Length</td><td>124 frames, which is 5.17 seconds</td><td>The same</td></tr>
 <tr><td>Steps</td><td>20</td><td>20 or more</td></tr>
 </table></div>
 <p>Size and step advice is from <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">ComfyUI’s H3 page</a>. Draft all five clips before you make any final. A new size gives a new take, so check the final again.</p>
+<p>The draft size has the same shape as your pictures. With a different shape, the first and last pictures are fitted differently, and the scene can shift between them. On a DGX Spark, one draft clip took about 6 minutes, so five take about half an hour.</p>
 <h2>2. Film the exercise first</h2>
 <p>Shots 3 and 4 are the hardest and matter most. If they fail, the other clips are wasted.</p>
 <pre class="prompt h3" data-label="H3 · Shot 3, down · first and last frame · 5 seconds" data-mode="fl2va" data-seconds="5"><code>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.

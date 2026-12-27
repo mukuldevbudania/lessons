@@ -28,7 +28,7 @@ Classic pack, built-in voice, transcribed with Whisper small:
 
 - One worked example, a dumbbell goblet squat, in the order the learner asked for: character sheet, location and scene, storyboard, video.
 - Stills use seeds 3001 to 3010 in prompt order and are first renders. Nobody has judged them yet.
-- Voice: three seeds, all words correct by transcription, every cue inside its shot. The clip prompts and workflows 5 and 6 have not been rendered.
+- Voice: three seeds, all words correct by transcription, every cue inside its shot. All five clips were then rendered as drafts at 896 × 512 and 20 steps, 346 to 415 s each on a DGX Spark, with no speech in their audio. The learner has not judged the picture yet.
 
 ## Workspace conventions
 

@@ -46,8 +46,8 @@
     0
    ],
    "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action fitness instruction video, the trainer shown in <Picture 1> stands in the gym with the dumbbell held upright against his chest, his lips closed in a small smile. The camera pushes in with small amplitude at slow speed as he looks into the lens, gives one short nod, and lifts the dumbbell slightly higher against his chest. He settles and holds the pose.\n\noverall_soundscape: Quiet gym room tone with a low ventilation hum and one soft breath.\n\nnon_diegetic_music: N/A",
-   "width": 864,
-   "height": 480,
+   "width": 896,
+   "height": 512,
    "length": 124,
    "first_frame": [
     "10",
