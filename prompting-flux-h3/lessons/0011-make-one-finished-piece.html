@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0011: Make One Finished Piece</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0011 <span class="level advanced">Final project</span></p>
+<h1>Make One Finished Piece</h1>
+<p class="lede">Three shots, one look, one short video.</p>
+
+<p>By the end you will have a finished three-clip video of about 15 to 25 seconds. This lesson adds nothing new. It asks you to use everything together.</p>
+<h2>1. Choose one brief</h2>
+<div class="table-wrap"><table>
+<tr><th>Brief</th><th>Shot 1</th><th>Shot 2</th><th>Shot 3</th></tr>
+<tr><td><b>Ad:</b> a bottle on a cold morning</td><td>Wide: your character on the trail, pull out</td><td>Close-up: water runs down the steel, static shot</td><td>Medium: she drinks, looks out, label to camera, push in</td></tr>
+<tr><td><b>Drama:</b> a letter that was never sent</td><td>Two-shot: she slides the letter over</td><td>Close-up: his hands open it, no speech</td><td>Close-up: one line each, then silence</td></tr>
+<tr><td><b>Exercise:</b> one perfect squat</td><td>Standing to bottom, first and last frame</td><td>Bottom to standing, pictures swapped</td><td>Three-quarter view: she stands and breathes out</td></tr>
+</table></div>
+<h2>2. Plan before you render</h2>
+<p>Fill in one row per shot. If you cannot finish a row, the shot is not ready.</p>
+<pre class="prompt " data-label="Shot plan"><code>SHOT 1
+Purpose (what is new here?):
+First frame (and last frame, if any):
+Action, as cause -&gt; change -&gt; end state:
+Camera, one move:
+Voice: none / voiceover / swapped / leads:
+Words, and who says them:
+Sounds:
+Seconds:
+
+SHOT 2
+...
+
+SHOT 3
+...
+
+SAME IN EVERY SHOT
+Character description, word for word:
+Voice description, word for word:
+Voice sample file and settings:
+Style and mood line:</code></pre>
+<div class="callout skill"><b>Claude skill: <a href="../reference/claude-skills.html">short-drama-script-writer, then short-drama-director</a>.</b> They can fill in the first draft of your plan. Try: “Write a 20-second scene from this brief, then turn it into three shots.”</div>
+<h2>3. Make it</h2>
+<p>Your ticks are saved in this browser.</p>
+<ul class="todo" data-key="final"><li>One plain character or product reference (lesson 3)</li><li>One still per shot, 1344 × 768, all with the same style line (lesson 2)</li><li>The stills in order already tell the story</li><li>One H3 prompt per shot, and each passes the checker below</li><li>Drafts of all three at 864 × 480</li><li>Faults logged and fixed one at a time (lesson 8)</li><li>Voice route chosen, script checked, best of three or four takes kept (lessons 9 and 10)</li><li>Final renders, with turbo off for speech or fast movement</li><li>Clips joined in your editor, with one music track across all three</li><li>Exercise only: form checked at the start, middle and end</li></ul>
+<div class="callout"><b>Music tip.</b> H3 writes a new score for every clip. If you plan to add one track in the edit, write <code>N/A</code> in <code>non_diegetic_music</code> and keep only the real sounds.</div>
+<h2>4. Check each prompt</h2>
+<div class="checker" data-mode="i2va" data-seconds="5"><textarea>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] 
+
+overall_soundscape: 
+
+non_diegetic_music: </textarea></div>
+<h2>5. Judge the result</h2>
+<p>Watch it once without stopping, then answer:</p>
+<ol><li>With the sound off, is the story still clear?</li><li>Is it the same person or product in every shot?</li><li>Does each shot show something new?</li><li>Which single shot would you redo, and which line would you change?</li></ol>
+<p>Then show it to someone who has not seen the prompts, and ask what happened in it. Their answer is the best test of your prompts.</p>
+<p>For feedback from people using the same model, try the <a href="https://discord.com/invite/dbMxutw7tP">MiniMax Discord</a>.</p>
+<h2>6. Final recall: the whole course</h2>
+<div class="quiz" data-why="Chatterbox reads everything you type.">
+<p>Lesson 9. What happens to “(softly)” on the classic pack?</p>
+<div class="opts"><button data-correct>It is spoken aloud</button><button>It lowers the volume</button><button>It is quietly ignored</button></div></div>
+<div class="quiz" data-why="Lock the look first, then spend the clip prompt on change.">
+<p>Lesson 1. What does the still decide, and what does the clip decide?</p>
+<div class="opts"><button data-correct>Look, then action</button><button>Action, then look</button><button>Sound, then look</button></div></div>
+<div class="quiz" data-why="Going back to the original stops errors from adding up.">
+<p>Lesson 3. Which image keeps a character steady across shots?</p>
+<div class="opts"><button data-correct>The first plain reference</button><button>The last finished frame</button><button>The most dramatic still</button></div></div>
+<div class="quiz" data-why="A visible action shows who is about to speak.">
+<p>Lesson 5. What comes just before a spoken line?</p>
+<div class="opts"><button data-correct>A visible action</button><button>A second timestamp</button><button>A camera label</button></div></div>
+<div class="quiz" data-why="If nothing new appears, move the camera instead.">
+<p>Lesson 6. What does a cut need?</p>
+<div class="opts"><button data-correct>Something new to show</button><button>A change of music</button><button>At least two speakers</button></div></div>
+<div class="quiz" data-why="One change with the same seed tells you what worked.">
+<p>Lesson 8. How many things do you change per test?</p>
+<div class="opts"><button data-correct>Only one</button><button>About three</button><button>Everything wrong</button></div></div>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">MiniMax: base prompt writing guide</a>. Read it again from the start. It should feel familiar now, and you will notice different things.</p>
+
+<div class="ask"><b>Ask me.</b> Paste your shot plan before you render. Fixing a plan is much faster than fixing a clip.</div>
+<nav class="nav bottom"><a href="0010-put-the-voice-on-the-picture.html">← 0010 · Put the Voice on the Picture</a><a class="next" href="../index.html">Course home →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

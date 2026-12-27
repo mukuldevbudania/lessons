@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Recipes: Ads, Dialogue, Exercise</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Reference</p>
+<h1>Recipes</h1>
+<p class="lede">Three sets to copy and change: a FLUX still, the H3 clip that starts from it, and a voice.</p>
+<p>The images are first renders from these exact prompts, shown without any selection. Compare each one with its prompt and note what FLUX missed. The H3 prompts follow the official format but have not been rendered yet.</p>
+<p><a href="#ad">Cinematic ad</a> · <a href="#dialogue">Dialogue</a> · <a href="#exercise">Exercise</a> · <a href="#check">Check your own</a></p>
+
+<h2 id="ad">1. Cinematic ad</h2>
+<p><b>Keep:</b> one product, one light idea, one camera move. <b>Change:</b> the product, surface, light and label.</p>
+<pre class="prompt flux" data-label="FLUX · 1344 × 768" data-name="ad"><code>Low-angle close-up of a matte black steel water bottle standing on wet volcanic rock beside a mountain stream at dawn. The bottle carries a small white label reading "NORTHLINE" in clean capital letters. Low golden sun comes from behind and to the left, soft through thin mist, drawing a bright rim along the edge of the bottle and lighting the water droplets on its surface. Dark pine forest falls out of focus in the background. Shot on an 85mm lens at f/2.8, with sharp focus on the label, fine scratches in the steel and grainy texture in the stone. Style: premium outdoor commercial photography. Mood: quiet and confident.</code></pre>
+<figure><img src="../assets/examples/ad.jpg" alt="First FLUX render of the ad prompt" width="1344" height="768" loading="lazy"><figcaption>Did it get the label, the light direction and the mist?</figcaption></figure>
+<pre class="prompt h3" data-label="H3 · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic outdoor commercial, the matte black bottle shown in &lt;Picture 1&gt; stands on the wet rock with its "NORTHLINE" label facing the lens. The camera pushes in with small amplitude at slow speed as thin mist drifts from left to right behind the bottle. A single droplet slides down the steel, catches the golden light, and drops onto the stone. The sun lifts slightly, and the bright rim along the bottle grows warmer as the shot settles on the label.
+
+overall_soundscape: A mountain stream runs steadily over stones while a light breeze moves through the pines. One clear water drop lands on rock.
+
+non_diegetic_music: A sustained low synth note with sparse piano at a slow tempo, rising gently in volume and ending on one held note.</code></pre>
+
+<pre class="prompt voice" data-label="Chatterbox · ad voiceover, exaggeration 0.5, cfg_weight 0.5" data-mode="tts" data-pack="classic"><code>Some mornings start before the sun does. Northline keeps the cold in, and the quiet with it.</code></pre><figure><audio controls preload="none" src="../assets/examples/voice-ad.mp3"></audio><figcaption>First take, with the built-in voice. It lasts about four seconds.</figcaption></figure>
+<h2 id="dialogue">2. Dialogue</h2>
+<p><b>Keep:</b> two people who look and sound clearly different, one short line each, and a visible action before each line. <b>Change:</b> the people, place and lines. Render with turbo off.</p>
+<pre class="prompt flux" data-label="FLUX · 1344 × 768" data-name="dialogue"><code>Medium two-shot at eye level inside a small late-night diner. On the left, a man in his sixties with short grey hair, a trimmed beard and a worn brown leather jacket sits with both hands around a white coffee mug. On the right, across the table, a woman in her late twenties with shoulder-length black hair and a mustard yellow raincoat sits upright, a folded letter on the table in front of her. They look at each other. A warm pendant lamp hangs above the table and casts soft light on both faces, while blue neon from the rainy window behind them edges their shoulders. Shot on a 35mm lens with shallow depth of field, natural skin texture, visible pores and creased leather. Style: cinematic drama, 35mm film. Mood: tense and tender.</code></pre>
+<figure><img src="../assets/examples/dialogue.jpg" alt="First FLUX render of the dialogue prompt" width="1344" height="768" loading="lazy"><figcaption>Are the two people on the correct sides, and is the letter in front of her?</figcaption></figure>
+<pre class="prompt h3" data-label="H3 · first frame · 8 seconds" data-mode="i2va" data-seconds="8"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the grey-haired man and the woman in the yellow raincoat shown in &lt;Picture 1&gt; sit facing each other in the diner booth. The camera pushes in with small amplitude at slow speed as the woman slides the folded letter across the table. The young woman with a clear, quiet voice (S1) says: &lt;d&gt;[English] You kept it all this time.&lt;/d&gt; The man lowers his eyes to the letter, sets down his mug, and rests two fingers on the paper. The man in his sixties with a low, gravelly voice (S2) answers slowly: &lt;d&gt;[English] I was waiting for you to ask.&lt;/d&gt; She holds his gaze, and her shoulders relax.
+
+overall_soundscape: Rain taps on the diner window over a low refrigerator hum. Paper slides across the table, and a ceramic mug touches down softly.
+
+non_diegetic_music: Sparse piano notes at a slow tempo over one sustained cello note.</code></pre>
+<p><b>For the next shot,</b> use your character stills as FLUX references to make a new first frame. Repeat the same voice descriptions word for word. That should help the voices match, but expect some change between clips. To give a character one steady voice, <a href="../lessons/0010-put-the-voice-on-the-picture.html">swap the voice with Chatterbox</a>.</p>
+
+<h2 id="exercise">3. Exercise</h2>
+<p><b>Keep:</b> side view, whole body in frame, a still camera, and two keyframes. <b>Change:</b> the person, the setting, and the joints you describe. Your <code>exercise-video</code> tool already makes these keyframes.</p>
+<pre class="prompt flux" data-label="FLUX · start position · 1344 × 768" data-name="exercise-top"><code>Full-body side view of an adult woman aged 30 with an athletic build, warm brown skin and black hair in a low ponytail, wearing a fitted teal training t-shirt, full-length black leggings and white training shoes. She stands tall in strict left profile, feet shoulder-width apart and flat on the floor, knees soft, spine straight, arms extended straight forward at shoulder height, eyes looking ahead. Her whole body is in frame from head to toe, with floor visible below her shoes and space above her head. The setting is a bright minimal home gym with a wooden floor and a plain white wall. Soft daylight comes from a large window in front of her. Shot at hip height on a 50mm lens at f/8 with everything in sharp focus. Style: clean fitness instruction photography. Mood: calm and focused.</code></pre>
+<figure><img src="../assets/examples/exercise-top.jpg" alt="First FLUX render of the standing squat position" width="1344" height="768" loading="lazy"><figcaption>Are both feet flat and fully visible?</figcaption></figure>
+<pre class="prompt flux" data-label="FLUX edit · end position · image 1 is the start position" data-name="exercise-bottom" data-ref="exercise-top"><code>Image 1 is the scene. Keep the same woman, face, hair, clothes, room, lighting, camera position and framing. Change only her body position. She is now at the bottom of a deep squat in strict left profile: feet flat in the same place, thighs parallel to the floor, hips pushed back, knees in line with her toes, spine straight and leaning slightly forward, arms extended straight forward at shoulder height. Her whole body stays in frame from head to toe.</code></pre>
+<figure><img src="../assets/examples/exercise-bottom.jpg" alt="First FLUX render of the bottom squat position" width="1344" height="768" loading="lazy"><figcaption>Check the form: heels down, spine straight, knees over toes. Re-roll until it is right.</figcaption></figure>
+<pre class="prompt h3" data-label="H3 · first and last frame · 5 seconds" data-mode="fl2va" data-seconds="5"><code>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action fitness demonstration, the woman begins in the standing position and side-view framing established by Picture 1. The camera holds a static shot as she sends her hips back first, then bends her knees and lowers at a slow, even pace. Her heels stay flat, her spine stays long, and her arms stay level in front of her for balance. Her thighs approach parallel to the floor as the movement slows, and she settles into the exact squat position and composition established by Picture 2 at the end of the shot.
+
+overall_soundscape: Quiet room tone with one slow, steady inhale and a faint creak from the wooden floor.
+
+non_diegetic_music: N/A</code></pre>
+<p><b>For the way up,</b> swap the two pictures and describe the rise, or play the clip backwards, as your tool does. Generated form can look right and still be unsafe to copy. Check it against proper coaching guidance before anyone follows it.</p>
+
+<pre class="prompt voice" data-label="Chatterbox subtitles · coaching for one squat, down and up" data-mode="srt"><code>1
+00:00:00,500 --&gt; 00:00:05,000
+Breathe in, send your hips back, and lower slowly.
+
+2
+00:00:05,700 --&gt; 00:00:10,000
+Press through your heels, and breathe out as you rise.</code></pre>
+<h2 id="check">Check your own H3 prompt</h2>
+<div class="checker" data-mode="i2va" data-seconds="5"><textarea>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] 
+
+overall_soundscape: 
+
+non_diegetic_music: </textarea></div>
+<p>It checks structure, not quality.</p>
+<div class="ask"><b>Ask me.</b> Tell me your product, scene or exercise and I will turn it into a matched pair.</div>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

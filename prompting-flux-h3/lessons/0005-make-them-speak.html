@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0005: Make Them Speak</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0005 <span class="level intermediate">One format at a time</span></p>
+<h1>Make Them Speak</h1>
+<p class="lede">Give every voice an ID, a sound, and something to do before the line.</p>
+
+<p>By the end you will have a two-person exchange where it is clear who says what.</p>
+<p><b>Warm-up.</b> What do you write so the camera stays still? (Lesson 1.)</p>
+<h2>1. Anatomy of a spoken line</h2>
+<pre class="prompt " data-label="One line of dialogue"><code>The man in his sixties with a low, gravelly voice (S2) answers slowly: &lt;d&gt;[English] Then you know.&lt;/d&gt;</code></pre>
+<div class="table-wrap"><table>
+<tr><th>Part</th><th>Job</th></tr>
+<tr><td>Who, with their voice</td><td>Fixes the voice the first time they speak: age, pitch, texture, pace, accent</td></tr>
+<tr><td><code>(S2)</code></td><td>The speaker's ID. It stays the same in every shot</td></tr>
+<tr><td><code>answers slowly</code></td><td>Delivery. It goes outside the tag</td></tr>
+<tr><td><code>&lt;d&gt;[English] … &lt;/d&gt;</code></td><td>The language, then the exact words and nothing else</td></tr>
+</table></div>
+<p>Rules from <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">MiniMax’s guide</a>. Double quotes mean text visible on screen, so never use them for speech. Characters who stay silent get no ID.</p>
+<h2>2. Stop the wrong person talking</h2>
+<p>ComfyUI's guide warns that lines <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide">can go to the wrong speaker</a>, and suggests tying each line to a visible event instead of a time. So write in this order: <b>action, speaker, line, reaction</b>. It also helps to make the voices very different.</p>
+<h2>3. Fit the words to the clip</h2>
+<p>As a rule of thumb, allow two to two and a half words per second, and less if people pause. An eight-second clip holds about 15 to 20 words in total. The checker uses that upper limit.</p>
+<p>For speech, <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">use at least 12 steps</a>, so turn turbo off. ComfyUI also advises <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide">plain punctuation</a>: ellipses often make speech harder to understand.</p>
+<h2>4. Voiceover</h2>
+<p>Use the exact phrase <code>says in an off-screen voiceover</code>, then say that the lips stay closed.</p>
+<pre class="prompt h3" data-label="H3 · first frame · 8 seconds · voiceover" data-mode="i2va" data-seconds="8"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the grey-haired man and the woman in the yellow raincoat shown in &lt;Picture 1&gt; sit across from each other in the diner. The camera pushes in with small amplitude at slow speed toward the man as he looks down at his coffee and turns the mug a quarter turn. The man in his sixties with a low, gravelly voice (S1) says in an off-screen voiceover: &lt;d&gt;[English] Thirty years, and she still takes the window seat.&lt;/d&gt; while his lips remain completely closed. He looks up at her, and the corner of his mouth lifts.
+
+overall_soundscape: Rain taps on the window over a low refrigerator hum. A ceramic mug turns on the tabletop.
+
+non_diegetic_music: Sparse piano notes at a slow tempo.</code></pre>
+<h2>5. Talking without words</h2>
+<p>For background people or B-roll you will cover with music, describe a “silent exchange”. MiniMax does this in <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/reproducible-768p-fl2va-request.sh">its own family-dinner example</a>, where mouths move while the sound field lists only bowls, chopsticks and clothing.</p>
+<p>H3 invents a voice for each clip, so the same character can sound different next time. <a href="0010-put-the-voice-on-the-picture.html">Lesson 10</a> shows how to fix that with Chatterbox.</p>
+<div class="callout skill"><b>Claude skill: <a href="../reference/claude-skills.html">short-drama-script-writer</a>.</b> It writes lines people can say in one breath, in English, Hindi or Hinglish. Try: “Write six short lines for these two people, 20 spoken words in total.”</div>
+<h2>6. Your turn</h2>
+<p>Start from the diner still in the <a href="../reference/recipes.html#dialogue">recipes</a>. Fix the format, then cut the lines until they fit eight seconds.</p>
+<div class="checker" data-mode="i2va" data-seconds="8"><textarea>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the two people shown in &lt;Picture 1&gt; talk in the diner. The camera holds a static shot. She says "I read the letter last night and I have not been able to stop thinking about it since then." He says "I know. I should have told you a long time ago but I was afraid of what you would say."
+
+overall_soundscape: Rain on the window.
+
+non_diegetic_music: N/A</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt h3" data-label="H3 · first frame · 8 seconds" data-mode="i2va" data-seconds="8"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the grey-haired man and the woman in the yellow raincoat shown in &lt;Picture 1&gt; sit across from each other in the diner. The camera holds a static shot as she lays her palm flat on the folded letter. The young woman with a clear, quiet voice (S1) says: &lt;d&gt;[English] I read it last night.&lt;/d&gt; The man stops moving and lets go of his mug. The man in his sixties with a low, gravelly voice (S2) answers slowly: &lt;d&gt;[English] Then you know.&lt;/d&gt; She nods once.
+
+overall_soundscape: Rain taps on the diner window over a low refrigerator hum. A palm presses onto paper.
+
+non_diegetic_music: N/A</code></pre>
+</details>
+<h2>7. Recall</h2>
+<div class="quiz" data-why="Inside the tag goes only the language and the spoken words.">
+<p>Where does “whispering, close to tears” belong?</p>
+<div class="opts"><button data-correct>Outside the d tag</button><button>Inside the d tag</button><button>Inside double quote marks</button></div></div>
+<div class="quiz" data-why="A visible action just before the line shows who is about to speak.">
+<p>The wrong character says the line. What do you try first?</p>
+<div class="opts"><button data-correct>Give the speaker an action</button><button>Give the line a timestamp</button><button>Give both speakers one ID</button></div></div>
+<div class="quiz" data-why="The face comes from the first frame, so repair the still.">
+<p>From lesson 3: a character's face drifts between clips. What do you fix?</p>
+<div class="opts"><button data-correct>The FLUX first frame</button><button>The H3 dialogue line</button><button>The H3 step count</button></div></div>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide">ComfyUI: H3 prompt guide, “Dialogue and speakers”</a>. It covers accents, cut-off lines and punctuation.</p>
+
+<div class="ask"><b>Ask me.</b> Paste two lines of dialogue and I will turn them into a shot.</div>
+<nav class="nav bottom"><a href="0004-direct-an-ad-shot.html">← 0004 · Direct an Ad Shot</a><a class="next" href="0006-cut-between-shots.html">0006 · Cut Between Shots →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

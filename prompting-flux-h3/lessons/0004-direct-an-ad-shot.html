@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0004: Direct an Ad Shot</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0004 <span class="level intermediate">One format at a time</span></p>
+<h1>Direct an Ad Shot</h1>
+<p class="lede">One product, one action, one camera move.</p>
+
+<p>By the end you will have a five-second product clip prompt with one controlled camera move and a proper sound design.</p>
+<p><b>Warm-up.</b> From memory, name the three H3 fields in order. (Lesson 1.)</p>
+<h2>1. Pick the move by what it says</h2>
+<div class="table-wrap"><table>
+<tr><th>You want to say</th><th>Move</th><th>Write</th></tr>
+<tr><td>Look closer</td><td>Push in</td><td><code>The camera pushes in with small amplitude at slow speed toward…</code></td></tr>
+<tr><td>See its shape</td><td>Arc shot</td><td><code>The camera moves in an arc shot around…</code></td></tr>
+<tr><td>Here is the whole world</td><td>Pull out</td><td><code>The camera pulls out with large amplitude at slow speed, revealing…</code></td></tr>
+<tr><td>Watch what happens</td><td>Static shot</td><td><code>The camera holds a static shot as…</code></td></tr>
+</table></div>
+<p>The meanings are this course's suggestions. The move names, sizes and speeds are <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">MiniMax’s own vocabulary</a>. Write the move inside the action. Don't stack move names at the end.</p>
+<p>“Push in” moves the camera. “Zoom in” only <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">changes the lens</a> while the camera stays put, so it feels flatter.</p>
+<h2>2. Same still, two different ads</h2>
+<p>Both start from the bottle still in the <a href="../reference/recipes.html#ad">recipes</a>. In the first the camera acts. In the second the product does.</p>
+<pre class="prompt h3" data-label="H3 · first frame · 5 seconds · the camera acts" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic outdoor commercial, the matte black bottle shown in &lt;Picture 1&gt; stands on the wet rock with the stream behind it. The camera moves in an arc shot around the bottle with small amplitude at slow speed. The rim of golden light travels along the steel as the angle changes, and thin mist slides past in the background. The move ends with the "NORTHLINE" label facing the lens.
+
+overall_soundscape: A mountain stream runs steadily over stones while a light breeze moves through the pines.
+
+non_diegetic_music: A sustained low synth note with a soft pulse at a slow tempo, ending on one held note.</code></pre>
+<pre class="prompt h3" data-label="H3 · first frame · 5 seconds · the product acts" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic outdoor commercial, the matte black bottle shown in &lt;Picture 1&gt; stands on the wet rock. The camera holds a static shot as a hand in a grey wool glove enters from the right, closes around the bottle, and lifts it upward in one smooth motion. Water drips from its base onto the rock, and the empty stone stays in frame with a dry ring where the bottle stood.
+
+overall_soundscape: A stream runs over stones. A glove brushes against steel, and drops of water tap onto the rock.
+
+non_diegetic_music: N/A</code></pre>
+<h2>3. Sound sells the material</h2>
+<p>Put what the viewer should hear up close in <code>overall_soundscape</code>: steel, water, fabric. For the score, MiniMax asks for <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">instruments, speed, rhythm and changes</a> instead of mood words. If there is no score, write <code>N/A</code>.</p>
+<h2>4. Words on screen</h2>
+<p>Put exact words in <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">double quotes</a>, and keep them short. MiniMax's own <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/minimalist-product-ad-generator/SKILL.md">product-ad skill</a> keeps each line to 3 to 5 words and uses fewer lines when the text comes out wrong. For a logo that must be perfect, add it in your editor.</p>
+<h2>5. Your turn</h2>
+<p>This prompt asks for everything at once. Choose one move and one action.</p>
+<div class="checker" data-mode="i2va" data-seconds="5"><textarea>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Epic commercial, the bottle shown in &lt;Picture 1&gt; looks amazing. The camera zooms in, pans left, tilts up and pushes in. Don't show any people.
+
+overall_soundscape: 
+
+non_diegetic_music: Epic inspiring music.</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt h3" data-label="H3 · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic outdoor commercial, the matte black bottle shown in &lt;Picture 1&gt; stands on the wet rock beside the stream. The camera pedestals up with small amplitude at slow speed, rising from the wet stone to the bottle's cap, as a line of droplets runs down the steel and catches the sun.
+
+overall_soundscape: A mountain stream runs over stones, and single drops of water land on rock.
+
+non_diegetic_music: A plucked acoustic guitar pattern at a moderate tempo with soft bass, ending on one held chord.</code></pre>
+</details>
+<h2>6. Recall</h2>
+<div class="quiz" data-why="Push in moves the camera. Zoom in changes the lens from a fixed spot.">
+<p>The viewer should feel the camera travel toward the product. Which move?</p>
+<div class="opts"><button data-correct>Push in</button><button>Zoom in</button><button>Tilt up</button></div></div>
+<div class="quiz" data-why="Instruments and tempo are things a model can play. Moods are not.">
+<p>Which music line gives H3 the most to work with?</p>
+<div class="opts"><button data-correct>Slow piano over low strings</button><button>Epic score with deep emotion</button><button>Inspiring music that feels premium</button></div></div>
+<div class="quiz" data-why="It matches H3&#x27;s native landscape canvas, so nothing is stretched.">
+<p>From lesson 2: what size should this still be?</p>
+<div class="opts"><button data-correct>1344 by 768</button><button>1024 by 1024</button><button>1920 by 1080</button></div></div>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">MiniMax: base prompt writing guide, section 4.3</a>. It is the complete list of camera moves with example sentences.</p>
+
+<div class="ask"><b>Ask me.</b> Tell me the product and the one thing people should remember. I will suggest a move.</div>
+<nav class="nav bottom"><a href="0003-keep-the-same-person.html">← 0003 · Keep the Same Person</a><a class="next" href="0005-make-them-speak.html">0005 · Make Them Speak →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

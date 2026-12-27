@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLUX.2 klein 9B Prompt Cheat Sheet</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Reference</p>
+<h1>FLUX.2 klein 9B</h1>
+<p class="lede">Prompting stills that will become video frames.</p>
+
+<h2>The shape</h2>
+<pre class="prompt" data-label="FLUX template"><code>SHOT SIZE AND ANGLE of SUBJECT, with APPEARANCE AND CLOTHES, DOING ACTION in SETTING. LIGHT SOURCE falls from DIRECTION, SOFT OR HARD, and what it does to the scene. LENS AND FOCUS. REAL TEXTURE DETAILS. Style: STYLE. Mood: MOOD.</code></pre>
+<ul>
+<li><b>Write prose, not keyword lists.</b> Klein receives exactly what you write. <a href="https://docs.bfl.ml/guides/prompting_unified_reference">BFL</a></li>
+<li><b>Describe the light:</b> its source, direction and softness. <a href="https://docs.bfl.ml/guides/prompting_unified_reference">BFL</a></li>
+<li><b>End with</b> <code>Style: … Mood: …</code> for a consistent look across shots. <a href="https://docs.bfl.ml/guides/prompting_unified_reference">BFL</a></li>
+<li><b>For realism,</b> prompt as if taking a real photo, and ask for pores, wrinkles and fabric wear. <a href="https://docs.bfl.ml/guides/usecases_t2i_photorealistic">BFL</a></li>
+<li><b>For an exact color,</b> use a hex code such as <code>#0E7C7B</code>. <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">BFL</a></li>
+</ul>
+
+<h2>Settings on this machine</h2>
+<table>
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td>Steps, cfg</td><td>4, 1.0</td><td>The distilled model. At cfg 1 a negative prompt has no effect, so describe what you want.</td></tr>
+<tr><td>Sampler</td><td>euler, simple</td><td>The local working default.</td></tr>
+<tr><td>Landscape still for H3</td><td>1344 × 768</td><td>Matches H3's native canvas. ComfyUI <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native">stretches a first frame</a> that has a different shape.</td></tr>
+<tr><td>Portrait still for H3</td><td>768 × 1344</td><td>The same canvas turned upright, for Shorts.</td></tr>
+</table>
+
+<h2>Keeping a character the same</h2>
+<p>Klein accepts <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">up to four reference images</a>. Make one good front view, then feed it back in. Say what stays, then the one thing that changes.</p>
+<pre class="prompt" data-label="FLUX edit template"><code>Image 1 is the scene. Keep the same person, face, hair, clothes, room, lighting, camera position and framing. Change only THE ONE THING.</code></pre>
+
+<h2>Words that change the picture</h2>
+<table>
+<tr><th>Goal</th><th>Write</th></tr>
+<tr><td>Flattering portrait</td><td>85mm, shallow depth of field</td></tr>
+<tr><td>Natural scene</td><td>35mm, eye level</td></tr>
+<tr><td>Everything sharp</td><td>f/8 to f/16, deep depth of field</td></tr>
+<tr><td>Widescreen film look</td><td>anamorphic lens, oval bokeh</td></tr>
+<tr><td>Warm and soft</td><td>golden hour, low sun from the left</td></tr>
+<tr><td>Dramatic face</td><td>Rembrandt lighting, chiaroscuro</td></tr>
+<tr><td>Subject stands out</td><td>rim light from behind</td></tr>
+<tr><td>Subject looks powerful</td><td>low angle</td></tr>
+</table>
+<p>From <a href="https://docs.bfl.ml/guides/prompting_unified_reference">BFL's prompt reference</a>.</p>
+
+<h2>Fixing a bad still</h2>
+<table>
+<tr><th>Problem</th><th>Try</th></tr>
+<tr><td>Flat or generic</td><td>Add the light's source, direction and softness</td></tr>
+<tr><td>Plastic skin</td><td>Ask for pores, fine lines and fabric wear</td></tr>
+<tr><td>Feet or head cut off</td><td>"Full body from head to toe, with floor visible below the shoes"</td></tr>
+<tr><td>Wrong pose</td><td>Describe feet, knees, hips, spine, arms and head in turn, or use a pose image</td></tr>
+<tr><td>Garbled label</td><td>Put the exact words in quotes and keep them short</td></tr>
+</table>
+<p>These fixes combine BFL's advice with the local exercise tool's practice. Test them with a fixed seed.</p>
+<div class="ask"><b>Ask me.</b> Paste a prompt and say what looks wrong.</div>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script>
+</body></html>

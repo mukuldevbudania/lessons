@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0007: Show an Exercise</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0007 <span class="level intermediate">One format at a time</span></p>
+<h1>Show an Exercise</h1>
+<p class="lede">Two correct pictures, then the path between them.</p>
+
+<p>By the end you will have a first-and-last-frame prompt for a clean exercise repetition.</p>
+<p><b>Warm-up.</b> In a reference edit, what two things must you always say? (Lesson 3.)</p>
+<h2>1. Why two pictures</h2>
+<p>With only a first frame, H3 decides where the body ends up. With a first and a last frame, both ends are fixed, and your prompt describes <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">the path between them</a>. Keep it to one shot, and don't describe the two pictures again.</p>
+<h2>2. Get the form from a coach, not from the model</h2>
+<p>Look up the movement first, then turn each cue into something visible. From the American Council on Exercise's <a href="https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/">squat</a> and <a href="https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/">forward lunge</a> pages:</p>
+<div class="table-wrap"><table>
+<tr><th>Coaching cue</th><th>In the prompt</th></tr>
+<tr><td>Squat: hips go back, then down</td><td><code>sends her hips back first, then bends her knees</code></td></tr>
+<tr><td>Squat: heels stay flat, knees over the second toe</td><td><code>heels stay flat, knees in line with her toes</code></td></tr>
+<tr><td>Squat: inhale down, exhale up</td><td>Goes in <code>overall_soundscape</code></td></tr>
+<tr><td>Lunge: heel lands first</td><td><code>the heel touches down first, then the whole foot settles flat</code></td></tr>
+<tr><td>Lunge: drop the hips, don't drive them forward</td><td><code>her hips drop straight down</code></td></tr>
+</table></div>
+<h2>3. The way up</h2>
+<p>The <a href="../reference/recipes.html#exercise">squat recipe</a> covers the way down. For the way up, swap the two pictures and describe the rise. The breath changes too.</p>
+<pre class="prompt h3" data-label="H3 · first and last frame · 5 seconds · picture 1 is the bottom position" data-mode="fl2va" data-seconds="5"><code>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action fitness demonstration, the woman begins at the bottom of the squat in the side-view framing established by Picture 1. The camera holds a static shot as she presses through her heels and rises at a steady pace, her hips and chest lifting together. Her heels stay flat, her knees stay in line with her toes, and her arms stay level in front of her. Her knees and hips straighten together as the movement slows, and she settles into the exact standing position and composition established by Picture 2 at the end of the shot.
+
+overall_soundscape: Quiet room tone with one long, steady exhale and a faint creak from the wooden floor.
+
+non_diegetic_music: N/A</code></pre>
+<p>For the time in the first line, use the clip's <b>real</b> length. A five-second request <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">renders 124 frames</a>, which is 5.17 seconds.</p>
+<h2>4. When two pictures are not enough</h2>
+<p>If the body could take several routes from start to finish, add a middle picture and make two clips. Burpees and get-ups need this, and a lunge may too. Keep each clip to one clear change.</p>
+<p>For fast exercises, use the full 20 steps or more, because <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native">turbo softens fast action first</a>.</p>
+<div class="callout skill"><b>Claude skill: <a href="../reference/claude-skills.html">exercise-video</a>.</b> It handles the pictures, clips, rep counter and on-screen cues. Try: “Make a forward lunge with my character, and show me the prompts first.”</div>
+<h2>5. Your turn: a lunge</h2>
+<p>Picture 1 is the standing pose from the recipe. Picture 2 comes from this edit:</p>
+<pre class="prompt flux" data-label="FLUX edit · image 1 is the standing position" data-mode="edit" data-name="exercise-lunge" data-ref="exercise-top"><code>Image 1 is the scene. Keep the same woman, face, hair, clothes, room, lighting, camera position and framing. Change only her body position. She is now at the bottom of a forward lunge in strict left profile: front foot flat on the floor one long step ahead, front thigh parallel to the floor, front shin leaning slightly forward, back knee bent and hovering just above the floor, back heel lifted, hips low, back flat with a slight forward lean, hands on her hips, eyes looking ahead. Her whole body stays in frame from head to toe.</code></pre>
+<figure><img src="../assets/examples/exercise-lunge.jpg" alt="Render of the bottom of a lunge" width="1344" height="768" loading="lazy"><figcaption>First render. Check the form before you use it: front foot flat, back flat, two legs, two feet.</figcaption></figure>
+<p>Now repair the clip prompt for five seconds.</p>
+<div class="checker" data-mode="fl2va" data-seconds="5"><textarea>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.00-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Fitness video of a lunge. The woman stands in a bright gym with a wooden floor and white walls wearing a teal shirt and black leggings. Then she is in a lunge. No camera movement, don't bend the back.
+
+overall_soundscape: 
+
+non_diegetic_music: Energetic workout music.</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt h3" data-label="H3 · first and last frame · 5 seconds" data-mode="fl2va" data-seconds="5"><code>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action fitness demonstration, the woman begins in the standing position and side-view framing established by Picture 1. The camera holds a static shot as she brings her hands to her hips, lifts her front foot, and takes one long, controlled step forward. The heel touches down first, then the whole foot settles flat. Her hips drop straight down, her front thigh approaches parallel to the floor, and her back heel lifts as her back knee lowers. Her back stays flat throughout. The movement slows, and she settles into the exact lunge position and composition established by Picture 2 at the end of the shot.
+
+overall_soundscape: Quiet room tone, one soft footstep on a wooden floor, and a slow, steady inhale.
+
+non_diegetic_music: N/A</code></pre>
+</details>
+<p>Want a coach's voice over it? <a href="0010-put-the-voice-on-the-picture.html">Lesson 10</a> times the words to the movement.</p>
+<h2>6. Before anyone copies it</h2>
+<div class="callout warn"><b>Looking right is not the same as safe.</b> Check the middle of the movement, not only the two ends. Count limbs, and watch the knees, back and heels. If the video is for beginners, heavy weights or people with injuries, ask a qualified trainer to review it. For a public follow-along channel, <a href="../../youtube-for-developers/lessons/0016-exercise-channel.html">film a real body</a> for the movement itself. Generated clips suit intros, mood shots and personal use.</div>
+<h2>7. Recall</h2>
+<div class="quiz" data-why="The pictures already show both ends, so your words supply the movement.">
+<p>In a first-and-last-frame prompt, what should most of your words describe?</p>
+<div class="opts"><button data-correct>The path between pictures</button><button>The look of pictures</button><button>The room behind her</button></div></div>
+<div class="quiz" data-why="ComfyUI rounds up to 124 frames, which lasts 5.17 seconds.">
+<p>You asked for five seconds. Which time goes in the first line?</p>
+<div class="opts"><button data-correct>5.17</button><button>5.00</button><button>4.83</button></div></div>
+<div class="quiz" data-why="State what should happen, using the word H3 knows.">
+<p>From lesson 4: the camera keeps drifting. What do you write?</p>
+<div class="opts"><button data-correct>Holds a static shot</button><button>Has no camera movement</button><button>Avoids moving the camera</button></div></div>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/">American Council on Exercise: bodyweight squat</a>. Read it once and underline every cue you could see from the side.</p>
+
+<div class="ask"><b>Ask me.</b> Name an exercise and I will help you choose the pictures and write the path.</div>
+<nav class="nav bottom"><a href="0006-cut-between-shots.html">← 0006 · Cut Between Shots</a><a class="next" href="0008-diagnose-a-bad-clip.html">0008 · Diagnose a Bad Clip →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

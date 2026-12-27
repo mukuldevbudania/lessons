@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0001: Lock, Then Move</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0001 <span class="level beginner">Foundations</span></p>
+<h1>Lock, Then Move</h1>
+<p class="lede">Decide how the shot looks in FLUX. Decide what happens in H3.</p>
+
+<p>By the end you will have repaired a broken H3 prompt so that it passes every format check. The same repair works for ads, dialogue and exercise clips.</p>
+
+<h2>1. Two prompts, two jobs</h2>
+<table>
+<tr><th></th><th>FLUX.2 klein still</th><th>MiniMax H3 clip</th></tr>
+<tr><td><b>Decides</b></td><td>Who, where, clothes, light, lens, framing</td><td>Action, camera move, speech, sound</td></tr>
+<tr><td><b>Write it as</b></td><td>Prose, like a novelist (<a href="https://docs.bfl.ml/guides/prompting_unified_reference">BFL</a>)</td><td>Three labelled fields (<a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">MiniMax</a>)</td></tr>
+<tr><td><b>If it goes wrong</b></td><td>Re-roll the still</td><td>Change the action, not the look</td></tr>
+</table>
+<p>Fix the look first, because a still renders much faster than a clip. FLUX.2 klein has no prompt upsampling, so it <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">gets only the detail you write</a>.</p>
+
+<h2>2. The H3 skeleton</h2>
+<p>For a clip that starts from your still, the official guide uses this shape. The first line is fixed text. ComfyUI does not add it for you.</p>
+<pre class="prompt" data-label="H3 first-frame skeleton"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] STYLE, the SUBJECT shown in &lt;Picture 1&gt; STARTING STATE. The camera MOVE as the subject ACTION. RESULT.
+
+overall_soundscape: AMBIENCE AND ACTION SOUNDS.
+
+non_diegetic_music: INSTRUMENTS AND TEMPO, or N/A.</code></pre>
+<p>MiniMax recommends this order inside the shot: <b>first-frame anchor, action onset, continuous development, result</b>. Keep the anchor short. The picture already shows the rest.</p>
+
+<h2>3. Three habits to drop</h2>
+<ul>
+<li><b>Negative wording.</b> In ComfyUI, H3 runs without a negative branch, and lists of banned things can <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide">add the very thing you banned</a>. Replace "no camera movement" with "the camera holds a static shot".</li>
+<li><b>Time ranges.</b> Replace <code>[0s-2s]</code> with a single cut time on each later shot: <code>[Shot 2] At 00:03.500, the camera cuts to...</code></li>
+<li><b>Mood words for music.</b> The guide asks for instruments, tempo and rhythm. "Epic" gives H3 little to work with.</li>
+</ul>
+
+<h2>4. Your turn: repair this prompt</h2>
+<p>This is a typical first attempt at a squat clip that starts from a still. Edit it until every message is gone. The three habits above and the skeleton contain every fix you need.</p>
+<div class="checker" data-mode="i2va" data-seconds="5"><textarea>Fitness video of a woman doing a squat in a bright home gym. [0s-2s] she goes down. [2s-5s] she comes back up. No zoom, no cuts, no talking. Energetic music.</textarea></div>
+<p>The checker reads structure only. It cannot tell whether the clip will look good.</p>
+<details><summary>Show one working answer</summary>
+<pre class="prompt h3" data-label="H3 · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action fitness demonstration, the woman shown in &lt;Picture 1&gt; stands tall in the same home gym. The camera holds a static shot as she sends her hips back and lowers into a squat at a slow, even pace, with her heels flat and her knees in line with her toes. She reaches the bottom, then presses through her heels and rises until she stands tall again.
+
+overall_soundscape: Soft room tone, a slow inhale on the way down, a steady exhale on the way up, and a light creak from the wooden floor.
+
+non_diegetic_music: A light electronic beat at a moderate tempo with soft bass.</code></pre>
+</details>
+
+<div class="callout skill"><b>Claude skill: <a href="../reference/claude-skills.html">h3-prompt-writing</a>.</b> MiniMax's official skill writes this format for you. Learn to repair one by hand first, so you can judge what it gives you. Try: “Turn this idea into a first-frame H3 prompt, 5 seconds long.”</div>
+<h2>5. Recall</h2>
+<p>Answer from memory before you scroll back.</p>
+<div class="quiz" data-why="The still already fixes the look, so the clip prompt should spend its words on change.">
+<p>Your clip has the right face but the wrong movement. What do you edit?</p>
+<div class="opts"><button data-correct>The action in H3</button><button>The lighting in FLUX</button><button>The seed in FLUX</button></div></div>
+<div class="quiz" data-why="State what should appear. A static shot is an instruction H3 has a word for.">
+<p>You want the camera to stay still. What do you write?</p>
+<div class="opts"><button>There is no camera movement</button><button data-correct>Camera holds a static shot</button><button>Avoid zooms and camera pans</button></div></div>
+<div class="quiz" data-why="Shot 1 starts at zero and takes no timestamp. Later shots each open with one cut time.">
+<p>How do you time a second shot?</p>
+<div class="opts"><button>Range before the action</button><button>Seconds after the action</button><button data-correct>One time after label</button></div></div>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">MiniMax's base prompt writing guide</a>. Read the four cases in section 5. They are short, and they show the finished format.</p>
+
+<div class="ask"><b>Ask me.</b> Paste a prompt, or tell me what a clip got wrong, and we will find the line that caused it.</div>
+<nav class="nav bottom"><a href="../reference/minimax-h3.html">H3 cheat sheet</a><a class="next" href="0002-write-a-still.html">0002 · Write a Still Worth Animating →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

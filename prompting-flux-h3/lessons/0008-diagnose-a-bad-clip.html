@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0008: Diagnose a Bad Clip</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0008 <span class="level intermediate">Fix and voice it</span></p>
+<h1>Diagnose a Bad Clip</h1>
+<p class="lede">Find the one line to change, then change only that.</p>
+
+<p>By the end you will have a routine for fixing a clip without random re-rolls.</p>
+<p><b>Warm-up.</b> When would you render three shots as three clips? (Lesson 6.)</p>
+<h2>1. The routine</h2>
+<div class="step"><div class="n">1</div><div><b>Pause on the first frame.</b> If the problem is already there, fix the FLUX still. No clip prompt will repair it.</div></div>
+<div class="step"><div class="n">2</div><div><b>Name the fault in one sentence.</b> “The camera drifts left after two seconds”, not “it looks off”.</div></div>
+<div class="step"><div class="n">3</div><div><b>Find the line responsible.</b> Is it missing, vague or negative?</div></div>
+<div class="step"><div class="n">4</div><div><b>Change one thing and keep the seed.</b> Then you know what made the difference.</div></div>
+<div class="step"><div class="n">5</div><div><b>Try a new seed only after the prompt is right.</b> If three seeds fail in the same way, the prompt or the still is the cause.</div></div>
+<p>Test at one size. A different canvas gives <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide">a different take</a> even with the same prompt and seed. When you love a draft, upscale it.</p>
+<h2>2. Fault finder</h2>
+<div class="table-wrap"><table>
+<tr><th>What you see</th><th>Look at first</th><th>Lesson</th></tr>
+<tr><td>Wrong face, clothes or product</td><td>The FLUX still</td><td><a href="0003-keep-the-same-person.html">3</a></td></tr>
+<tr><td>Stretched picture</td><td>The still's size</td><td><a href="0002-write-a-still.html">2</a></td></tr>
+<tr><td>Almost nothing moves</td><td>Missing verbs and end state</td><td><a href="0004-direct-an-ad-shot.html">4</a></td></tr>
+<tr><td>Camera wanders</td><td>No camera line, or a negative one</td><td><a href="0004-direct-an-ad-shot.html">4</a></td></tr>
+<tr><td>Wrong speaker, or mushy speech</td><td>No action before the line, too many words, or turbo</td><td><a href="0005-make-them-speak.html">5</a></td></tr>
+<tr><td>Cuts in odd places</td><td>Shot times</td><td><a href="0006-cut-between-shots.html">6</a></td></tr>
+<tr><td>Body bends the wrong way halfway</td><td>A vague path, or a missing middle picture</td><td><a href="0007-show-an-exercise.html">7</a></td></tr>
+<tr><td>Triangle or grid patterns on fine detail</td><td><a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">Too few steps</a>, and worse with turbo</td><td>Settings</td></tr>
+<tr><td>Soft picture at full size</td><td><a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">Resolution, more often than steps</a></td><td>Settings</td></tr>
+</table></div>
+<p>Voice problems have their own list on the <a href="../reference/chatterbox.html">Chatterbox cheat sheet</a>.</p>
+<h2>3. Keep a log</h2>
+<p>Copy this for each shot, so you never repeat a test.</p>
+<pre class="prompt " data-label="Shot log"><code>Shot:
+Still file and seed:
+Size, seconds, steps, turbo on/off, seed:
+Fault, in one sentence:
+The one thing I changed:
+Result: better / same / worse</code></pre>
+<h2>4. Your turn</h2>
+<p>In this clip the woman barely moves, the camera drifts and the music is random. The first frame is fine. Rewrite the prompt so something happens.</p>
+<div class="checker" data-mode="i2va" data-seconds="5"><textarea>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, the woman shown in &lt;Picture 1&gt; has short wavy black hair, a scar through her eyebrow, light brown skin, dark brown eyes, a rust-orange canvas jacket and a white t-shirt, and the street has blue and pink neon and wet pavement. There is no camera movement. She looks worried.
+
+overall_soundscape: Rain.
+
+non_diegetic_music: Sad music.</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt h3" data-label="H3 · first frame · 5 seconds" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the woman in the orange jacket shown in &lt;Picture 1&gt; stands still on the wet street. The camera holds a static shot as a car passes behind her and its headlights sweep across her face. She turns her head sharply to follow it, takes one step back, and pulls her jacket closed with her right hand. Her breath shows in the cold air as she lets it out.
+
+overall_soundscape: Steady rain on pavement. A car passes from left to right with a hiss of wet tires, followed by one shaky breath.
+
+non_diegetic_music: A low, sustained synth note at a slow tempo that grows slightly louder toward the end.</code></pre>
+</details>
+<p>The original spent its words describing the picture. The new one gives her a cause, an action and a reaction.</p>
+<h2>5. Recall: four mixed cases</h2>
+<div class="quiz" data-why="It is wrong before anything moves, so it came from the still.">
+<p>The jacket is the wrong color from the very first frame.</p>
+<div class="opts"><button data-correct>Fix the FLUX still</button><button>Change the H3 seed</button><button>Add more H3 steps</button></div></div>
+<div class="quiz" data-why="Both ends are fixed, so the middle is what your words control.">
+<p>The squat looks right at both ends but the knees cave in halfway.</p>
+<div class="opts"><button data-correct>Describe the path better</button><button>Re-roll the first still</button><button>Change the music field</button></div></div>
+<div class="quiz" data-why="Audio settles later than video. ComfyUI recommends 12 or more steps for speech.">
+<p>The dialogue sounds slurred, and turbo is on at 8 steps.</p>
+<div class="opts"><button data-correct>Turn turbo off</button><button>Raise the resolution</button><button>Add another speaker</button></div></div>
+<div class="quiz" data-why="With three changes at once, you cannot tell which one helped.">
+<p>You changed the prompt, the seed and the size, and the clip got better. What did you learn?</p>
+<div class="opts"><button data-correct>Almost nothing for certain</button><button>The new prompt works</button><button>The new seed works</button></div></div>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">ComfyUI: H3 overview, “Step count”</a>. It explains which faults come from settings instead of wording.</p>
+
+<div class="ask"><b>Ask me.</b> Describe the fault in one sentence and paste the prompt. We will find the line.</div>
+<nav class="nav bottom"><a href="0007-show-an-exercise.html">← 0007 · Show an Exercise</a><a class="next" href="0009-write-for-a-voice.html">0009 · Write for a Voice →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

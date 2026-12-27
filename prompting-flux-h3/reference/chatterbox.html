@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatterbox</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Reference</p>
+<h1>Chatterbox</h1>
+<p class="lede">Scripts, settings and nodes for the voice track.</p>
+
+<p>Settings come from <a href="https://github.com/resemble-ai/chatterbox#original-chatterbox-tips">Resemble AI</a> and the <a href="https://github.com/wildminder/ComfyUI-Chatterbox">ComfyUI nodes</a>. Rows marked <b>tested</b> were rendered for this course with the classic pack.</p>
+<h2>Which node?</h2>
+<div class="table-wrap"><table>
+<tr><th>Job</th><th>Node</th></tr>
+<tr><td>One voice, English</td><td>Chatterbox TTS</td></tr>
+<tr><td>Hindi and 22 other languages</td><td>Chatterbox Multilingual TTS</td></tr>
+<tr><td>Lines at exact times</td><td>Chatterbox SRT / Subtitles</td></tr>
+<tr><td>Up to four voices in one conversation</td><td>Chatterbox Multi-Speaker Dialog. Needs a sample for each voice</td></tr>
+<tr><td>Change the voice in existing speech</td><td>Chatterbox Voice Conversion</td></tr>
+</table></div>
+<h2>Which pack?</h2>
+<div class="table-wrap"><table>
+<tr><th>Pack</th><th>Good for</th><th>Watch out for</th></tr>
+<tr><td><b>chatterbox</b> (installed)</td><td>English, with emotion controls and a built-in voice</td><td>Reads tags aloud (tested)</td></tr>
+<tr><td><b>chatterbox-turbo</b></td><td>English with laugh, sigh and whisper tags</td><td>About 3 GB to download. Ignores <code>cfg_weight</code></td></tr>
+<tr><td><b>chatterbox-nano</b></td><td>The same tags in a smaller model</td><td>Turbo is the larger of the two</td></tr>
+<tr><td><b>chatterbox-multilingual-hi</b></td><td>Hindi</td><td>Needs a sample clip</td></tr>
+</table></div>
+<h2>Settings</h2>
+<div class="table-wrap"><table>
+<tr><th>Style</th><th>exaggeration</th><th>cfg_weight</th></tr>
+<tr><td>Coach or narrator</td><td>0.5</td><td>0.5</td></tr>
+<tr><td>Drama</td><td>0.7 or higher</td><td>about 0.3</td></tr>
+<tr><td>Fast-talking sample</td><td>0.5</td><td>about 0.3</td></tr>
+<tr><td>Sample in another language</td><td>0.5</td><td>0, in the Multilingual node. The main node stops at 0.2</td></tr>
+</table></div>
+<p>Change one at a time with a fixed seed. Once the settings feel right, try three or four seeds and keep the best take. A seed of 0 means random.</p>
+<h2>Writing rules</h2>
+<div class="table-wrap"><table>
+<tr><th>Instead of</th><th>Write</th></tr>
+<tr><td><code>3x12 @ 60%</code> (tested)</td><td>three sets of twelve at sixty percent</td></tr>
+<tr><td><code>(whispering)</code> or <code>*sighs*</code> (tested)</td><td>Nothing. Use the words, the sample, or a Turbo tag</td></tr>
+<tr><td><code>[pause:1.5]</code> (tested)</td><td>A full stop, or a gap between subtitle cues</td></tr>
+<tr><td><code>Wait… no — stop;</code></td><td>Wait. No. Stop there.</td></tr>
+<tr><td>A 40-word sentence</td><td>Two or three short ones</td></tr>
+</table></div>
+<h2>Turbo and Nano tags</h2>
+<p><b>Sounds:</b> <code>[laugh]</code> <code>[chuckle]</code> <code>[sigh]</code> <code>[gasp]</code> <code>[cough]</code> <code>[sniff]</code> <code>[groan]</code> <code>[shush]</code> <code>[clear throat]</code></p>
+<p><b>Delivery:</b> <code>[whispering]</code> <code>[narration]</code> <code>[advertisement]</code> <code>[dramatic]</code> <code>[happy]</code> <code>[angry]</code> <code>[fear]</code> <code>[surprised]</code> <code>[crying]</code> <code>[sarcastic]</code></p>
+<h2>How long will it be?</h2>
+<p>The built-in voice spoke at about 3 to 4.5 words per second (tested). Plan for three, and you will rarely run over.</p>
+<div class="table-wrap"><table>
+<tr><th>Clip</th><th>Comfortable words</th></tr>
+<tr><td>5 seconds</td><td>12 to 15</td></tr>
+<tr><td>8 seconds</td><td>20 to 24</td></tr>
+<tr><td>10 seconds</td><td>25 to 30</td></tr>
+</table></div>
+<h2>Fixing a bad take</h2>
+<div class="table-wrap"><table>
+<tr><th>Problem</th><th>Try</th></tr>
+<tr><td>Rushed</td><td>Lower <code>cfg_weight</code> to 0.3, and add full stops</td></tr>
+<tr><td>A stray “hmm” in subtitles or dialogue (tested)</td><td>Make each line 21 characters or longer, or clear <code>crash_protection_template</code></td></tr>
+<tr><td>Flat</td><td>Raise <code>exaggeration</code> to 0.7, or record a livelier sample</td></tr>
+<tr><td>Says strange words</td><td>Remove tags, symbols and numbers, then try another seed</td></tr>
+<tr><td>A very short line sounds odd</td><td>Join it to the next line</td></tr>
+<tr><td>Wrong accent</td><td>Match the sample's language to the script</td></tr>
+<tr><td>Voice differs between clips</td><td>Use the same sample file, pack and settings every time</td></tr>
+</table></div>
+<h2>Check a script</h2>
+<div class="checker" data-mode="tts" data-pack="classic"><textarea></textarea></div>
+<p>Chatterbox is MIT licensed, and <a href="https://github.com/resemble-ai/chatterbox">has been retired since August 2026</a>. It still works, but expect no fixes. Use only voices you have permission to use, and say when a voice is AI-generated.</p>
+<div class="ask"><b>Ask me.</b> Paste a line, the settings you used, and what sounded wrong.</div>
+
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

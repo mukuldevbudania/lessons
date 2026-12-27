@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources — Prompting FLUX, H3 &amp; Chatterbox</title>
+<link rel="stylesheet" href="assets/course.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+
+<nav class="nav top">
+  <a href="index.html">← Course Home</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="mission.html">mission</a>
+  <span class="muted">·</span>
+  <a href="resources.html">resources</a>
+</nav>
+
+<p class="eyebrow">Resources</p>
+<h1>Resources</h1>
+<p class="lede">The sources these lessons are built on, and what is still missing.</p>
+
+<h2>Knowledge</h2>
+<ul>
+<li><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">MiniMax: H3 base prompt writing guide</a><br>The official format for text, first-frame, and first-and-last-frame prompts, with full examples. Use for: anything about H3 structure. This is the primary source.</li>
+<li><a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide">ComfyUI: H3 prompt guide</a><br>The same rules applied to ComfyUI, plus canvas size, dialogue and negative wording. Use for: how the nodes treat a prompt.</li>
+<li><a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">ComfyUI: H3 overview</a><br>Model files, resolution, clip length, steps and turbo. Use for: settings.</li>
+<li><a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native">ComfyUI: H3 native workflows</a><br>Text, image and reference workflows. Use for: how first and last frames are resized.</li>
+<li><a href="https://docs.bfl.ml/guides/prompting_unified_reference">Black Forest Labs: prompt reference</a><br>Lens, lighting and composition terms, with a short FLUX.2 klein section. Use for: vocabulary. Most of the page is about FLUX 3.</li>
+<li><a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">Black Forest Labs: generating with FLUX.2 klein</a><br>What klein supports, and its core prompting tips. Use for: limits and sizes.</li>
+<li><a href="https://docs.bfl.ml/guides/usecases_t2i_photorealistic">Black Forest Labs: photorealistic images</a><br>Prompting FLUX.2 as if a real photo is being taken. Use for: skin, fabric and texture.</li>
+</ul>
+<ul>
+<li><a href="https://docs.bfl.ml/guides/prompting_editing_multi_reference">Black Forest Labs: multi-reference editing</a><br>How to give each reference image a job. Use for: wording. Written for FLUX 3, so its box coordinates do not apply to klein.</li>
+<li><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/minimalist-product-ad-generator/SKILL.md">MiniMax: product-ad skill</a><br>MiniMax's workflow for product films. Use for: on-screen text and ad pacing.</li>
+<li><a href="https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/">American Council on Exercise: bodyweight squat</a> and <a href="https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/">forward lunge</a><br>Step-by-step form. Use for: turning coaching cues into visible detail.</li>
+</ul>
+<ul>
+<li><a href="https://github.com/resemble-ai/chatterbox">Resemble AI: Chatterbox</a><br>Official README, with a short tips section. Use for: exaggeration, cfg_weight, languages and tags. Retired in August 2026.</li>
+<li><a href="https://github.com/wildminder/ComfyUI-Chatterbox">ComfyUI-Chatterbox</a><br>The installed nodes. Use for: the 19 Turbo tags, and what each node does. Its pause tag did not work with the classic pack in tests.</li>
+<li><a href="https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills">MiniMax: H3 skills</a><br>Use for: the h3-prompt-writing skill. The ad skills need MiniMax's own agent.</li>
+</ul>
+<h2>Wisdom (Communities)</h2>
+<ul>
+<li><a href="https://discord.com/invite/dbMxutw7tP">MiniMax Discord</a><br>Linked from the official H3 model page. Use for: comparing prompts and results.</li>
+<li><a href="https://huggingface.co/Comfy-Org/MiniMax-H3/discussions">Comfy-Org/MiniMax-H3 discussions</a><br>Use for: problems with the ComfyUI model files.</li>
+</ul>
+<h2>Licenses</h2>
+<ul>
+<li><a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE">MiniMax H3 license</a> and <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/QA-about-License.md">Q&amp;A</a><br>Checked 2026-12-26. The open-weights license does not cover the US, EU, UK or South Korea, and has no personal-use exception. MiniMax offers a license application and a hosted API there.</li>
+</ul>
+<h2>Gaps</h2>
+<ul>
+<li>No source was found that tests lip sync when Chatterbox audio is anchored in H3 with Add Guide.</li>
+<li>No official long-form prompt guide for FLUX.2 klein was found. The current Black Forest Labs guides target FLUX 3.</li>
+<li>No official source was found on prompting H3 for exercise. The recipe and lesson 7 apply the general format.</li>
+<li>The official guide has no full example of speech running across a cut.</li>
+<li>No source was found comparing prompts on 4-bit and 8-bit H3 builds.</li>
+</ul>
+
+<nav class="nav bottom">
+  <a href="index.html">← Course Home</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="mission.html">mission</a>
+  <span class="muted">·</span>
+  <a href="resources.html">resources</a>
+</nav>
+</body>
+</html>

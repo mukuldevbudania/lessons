@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0009: Write for a Voice</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0009 <span class="level intermediate">Fix and voice it</span></p>
+<h1>Write for a Voice</h1>
+<p class="lede">In Chatterbox, the script and the sample clip are the prompt.</p>
+
+<p>By the end you will have a spoken line that sounds right, and you will know which setting to touch when it does not.</p>
+<p><b>Warm-up.</b> How many things do you change per test? (Lesson 8.)</p>
+<h2>1. There is no place for instructions</h2>
+<p>FLUX and H3 follow descriptions. Chatterbox just reads. Whatever you type gets spoken, so <code>(whispering)</code> comes out as the word “whispering”. You steer it with four things:</p>
+<div class="table-wrap"><table>
+<tr><th>Control</th><th>What it does</th></tr>
+<tr><td><b>The words</b></td><td>Rhythm, pauses and most of the feeling</td></tr>
+<tr><td><b>The sample clip</b></td><td>Whose voice it is, and much of its pace and energy</td></tr>
+<tr><td><b>exaggeration</b></td><td>How strongly it performs</td></tr>
+<tr><td><b>cfg_weight</b></td><td>Pacing. Lower is slower and more deliberate</td></tr>
+</table></div>
+<h2>2. Write it the way it should sound</h2>
+<p>These came from test renders on the classic pack in ComfyUI, transcribed to see what was really said:</p>
+<div class="table-wrap"><table>
+<tr><th>Typed</th><th>Heard</th></tr>
+<tr><td><code>Do 3x12 reps @ 60% w/ 90s rest</code></td><td>“Do 3x12 reps as 60% wet 90s rest…”, then nonsense</td></tr>
+<tr><td><code>Do three sets of twelve reps at sixty percent</code></td><td>Exactly that</td></tr>
+<tr><td><code>…than expected. [laugh] Same time tomorrow?</code></td><td>“…than expected. <b>Laugh.</b> Same time tomorrow?”</td></tr>
+<tr><td><code>*looks around* We have to go now.</code></td><td>“<b>Looks around,</b> we have to go now.”</td></tr>
+<tr><td><code>Hold it there. [pause:1.5] And rise.</code></td><td>No pause at all</td></tr>
+</table></div>
+<figure><audio controls preload="none" src="../assets/examples/voice-tags.mp3"></audio><figcaption>The [laugh] test, classic pack. Listen for the spoken word.</figcaption></figure>
+<ul><li><b>Write numbers and symbols as words.</b></li><li><b>Use full stops for real breaks</b> and commas for small ones. Ellipses, colons and dashes are turned into commas or hyphens before the model sees them, so they add no drama.</li><li><b>Keep sentences short,</b> and put the important word last.</li><li><b>Show the feeling in the words.</b> “I kept hoping. I am finished hoping now.” needs no label.</li></ul>
+<h2>3. Two settings for emotion</h2>
+<div class="table-wrap"><table>
+<tr><th>You want</th><th>exaggeration</th><th>cfg_weight</th></tr>
+<tr><td>Clear and natural: coaching, narration</td><td>0.5</td><td>0.5</td></tr>
+<tr><td>Dramatic and deliberate</td><td>0.7 or higher</td><td>about 0.3</td></tr>
+<tr><td>The sample speaker talks too fast</td><td>0.5</td><td>about 0.3</td></tr>
+</table></div>
+<p>These starting points come from <a href="https://github.com/resemble-ai/chatterbox#original-chatterbox-tips">Resemble AI’s own tips</a>. More exaggeration also speeds the voice up, which is why the dramatic row lowers <code>cfg_weight</code>.</p>
+<div class="pair"><figure><audio controls preload="none" src="../assets/examples/voice-plain.mp3"></audio><figcaption>Same line, 0.5 and 0.5.</figcaption></figure><figure><audio controls preload="none" src="../assets/examples/voice-drama.mp3"></audio><figcaption>Same line and seed, 0.7 and 0.3.</figcaption></figure></div>
+<p>The seed matters a lot. In tests, one line lasted anywhere from 3.9 to 5.2 seconds with only the seed changed. So make three or four takes and choose with your ears, as a director would.</p>
+<h2>4. The sample clip is half the prompt</h2>
+<p>Connect a recording to <code>audio_prompt</code> to use that voice. The <a href="https://github.com/wildminder/ComfyUI-Chatterbox">ComfyUI nodes</a> suggest 5 to 6 seconds of clean speech, and Resemble AI's Turbo example uses about 10.</p>
+<ul><li>One person, no music, no echo.</li><li>Match the mood. Record a calm sample for coaching and a tense one for drama.</li><li>Use the same language as your script, or its accent may carry over.</li><li>Keep one file per character, and use it every time.</li></ul>
+<div class="callout warn"><b>Only use a voice you have permission to use:</b> your own, or someone who agreed to this. Films, interviews and celebrities are not fair game. Tell viewers when a voice is AI-generated. The ComfyUI nodes leave Chatterbox's hidden watermark off by default.</div>
+<h2>5. Real laughs and sighs</h2>
+<p>Only <b>Turbo</b> and <b>Nano</b> understand sound tags. Choose <code>chatterbox-turbo</code> in the node, and it downloads about 3 GB on first use. There are <a href="https://github.com/wildminder/ComfyUI-Chatterbox">19 tags</a>, and the spelling must match exactly.</p>
+<pre class="prompt voice" data-label="Chatterbox · Turbo only" data-mode="tts" data-pack="turbo"><code>Well, that went better than expected. [chuckle] Same time tomorrow, then?</code></pre>
+<p>Use one tag every few lines, where the sound would really happen. Turbo is English only and ignores <code>cfg_weight</code>. In tests, <code>[chuckle]</code>, <code>[sigh]</code> and <code>[whispering]</code> were never read out as words, in three takes each. The chuckle added about a second to the line, and the sigh about half a second. Judge the acting by ear.</p>
+<figure><audio controls preload="none" src="../assets/examples/voice-turbo.mp3"></audio><figcaption>Turbo, first take of the line above, with its built-in voice.</figcaption></figure>
+<h2>6. Hindi and other languages</h2>
+<p>Hindi typed in English letters on the classic pack gets an English accent. Use the <b>Chatterbox Multilingual TTS</b> node with language <code>hi</code>, and write in Devanagari, as <a href="https://github.com/resemble-ai/chatterbox/blob/master/multilingual_app.py">Resemble AI’s own Hindi example</a> does. There is also a <a href="https://huggingface.co/ResembleAI/Chatterbox-Multilingual-hi">dedicated Hindi pack</a>, which needs a sample clip.</p>
+<p>With the newest multilingual model, <code>exaggeration</code> has little or no effect, so the sample clip has to carry the emotion. This section comes from the documentation and has not been tested here.</p>
+<h2>7. Your turn</h2>
+<p>Make this speakable on the classic pack. Remove everything that is not meant to be heard, and keep the anger.</p>
+<div class="checker" data-mode="tts" data-pack="classic"><textarea>[dramatic] SARAH (whispering): You had 3 chances... &amp; you blew ALL of them; I'm done w/ this [sigh]</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt voice" data-label="Chatterbox · exaggeration 0.7, cfg_weight 0.3" data-mode="tts" data-pack="classic"><code>You had three chances, and you wasted every one of them. I kept hoping. I am finished hoping now.</code></pre>
+</details>
+<h2>8. Recall</h2>
+<div class="quiz" data-why="The classic pack reads labels aloud, so the words and the sample must carry the feeling.">
+<p>You want a sad line on the classic pack. What do you do?</p>
+<div class="opts"><button data-correct>Write sadder words</button><button>Add [crying] tag</button><button>Type (sadly) first</button></div></div>
+<div class="quiz" data-why="Lower cfg_weight slows the pacing, which balances high exaggeration.">
+<p>A dramatic line is rushed. Which change comes first?</p>
+<div class="opts"><button data-correct>Lower the cfg_weight</button><button>Raise the exaggeration</button><button>Add more ellipses</button></div></div>
+<div class="quiz" data-why="H3 takes directions outside the tag. Chatterbox has no such place.">
+<p>From lesson 5: where does the delivery go in an H3 prompt?</p>
+<div class="opts"><button data-correct>Outside the d tag</button><button>Inside the d tag</button><button>In the music field</button></div></div>
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://github.com/resemble-ai/chatterbox#original-chatterbox-tips">Resemble AI: original Chatterbox tips</a>. It is five short bullets. Chatterbox was retired in August 2026, so these instructions will not change, and no fixes are coming.</p>
+<div class="ask"><b>Ask me.</b> Paste a line and how you want it to feel. I will rewrite it for the ear.</div>
+<nav class="nav bottom"><a href="0008-diagnose-a-bad-clip.html">← 0008 · Diagnose a Bad Clip</a><a class="next" href="0010-put-the-voice-on-the-picture.html">0010 · Put the Voice on the Picture →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

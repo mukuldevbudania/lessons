@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0002: Write a Still Worth Animating</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0002 <span class="level beginner">Foundations</span></p>
+<h1>Write a Still Worth Animating</h1>
+<p class="lede">Turn a keyword list into a scene FLUX can draw.</p>
+
+<p>By the end you will have rewritten a weak image prompt so it covers framing, light, lens, style and mood.</p>
+<h2>1. Klein fills in nothing for you</h2>
+<p>FLUX.2 klein has <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">no prompt upsampling</a>, so a short prompt stays short. Black Forest Labs' advice is to describe the scene <a href="https://docs.bfl.ml/guides/prompting_unified_reference">like a novelist</a>, in prose. Compare the same idea written both ways:</p>
+<div class="pair"><div>
+<pre class="prompt flux" data-label="FLUX · keyword list" data-mode="flux" data-broken="1" data-name="still-weak"><code>beautiful woman in coffee shop, cinematic, 8k, masterpiece, amazing lighting, detailed, no people in background</code></pre>
+<figure><img src="../assets/examples/still-weak.jpg" alt="Render of the keyword-list prompt" width="1344" height="768" loading="lazy"><figcaption>First render from the keyword list.</figcaption></figure>
+</div><div>
+<pre class="prompt flux" data-label="FLUX · written as a scene" data-mode="flux" data-name="still-strong"><code>Medium shot at eye level of a woman in her thirties with curly auburn hair and freckles, wearing a dark green wool sweater, reading a paperback at a small wooden table in a quiet coffee shop. Late afternoon sunlight comes through a tall window on the left, soft through a thin curtain, warming one side of her face and leaving the other in gentle shadow. Steam rises from a white cup beside the book. The empty tables behind her fall out of focus. Shot on a 50mm lens at f/2, with natural skin texture, visible pores and loose threads in the wool. Style: cinematic 35mm film photography. Mood: calm and absorbed.</code></pre>
+<figure><img src="../assets/examples/still-strong.jpg" alt="Render of the full scene prompt" width="1344" height="768" loading="lazy"><figcaption>First render from the scene.</figcaption></figure>
+</div></div>
+<p>Look for what each prompt left to chance: her age, the window's side, the clothes, the background.</p>
+<h2>2. Five decisions</h2>
+<div class="table-wrap"><table>
+<tr><th>Decide</th><th>Ask yourself</th><th>Example</th></tr>
+<tr><td><b>Framing</b></td><td>How close, and from what height?</td><td>Medium shot at eye level</td></tr>
+<tr><td><b>Subject</b></td><td>What would a stranger need to pick them out?</td><td>Curly auburn hair, dark green wool sweater</td></tr>
+<tr><td><b>Light</b></td><td>What source, from where, how soft?</td><td>Sun from the left, soft through a curtain</td></tr>
+<tr><td><b>Lens</b></td><td>What is sharp and what is blurred?</td><td>50mm at f/2</td></tr>
+<tr><td><b>Texture</b></td><td>What proves this is real?</td><td>Pores, loose threads</td></tr>
+</table></div>
+<p>Then close with <code>Style: … Mood: …</code>, which BFL suggests for <a href="https://docs.bfl.ml/guides/prompting_unified_reference">consistent aesthetics</a>. Reuse the same closing line for every still in a video.</p>
+<h2>3. Leave room for the movement</h2>
+<p>This still will become a first frame, so plan for what happens next:</p>
+<ul><li>Render at <b>1344 × 768</b>, or 768 × 1344 for Shorts. ComfyUI <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native">stretches a first frame</a> that has a different shape.</li><li>Leave empty space where the subject will move.</li><li>Show anything the clip needs. If she will pick up a cup, put the cup in the still.</li></ul>
+<h2>4. Your turn</h2>
+<p>Rewrite this for a drama scene. Invent the details, and keep going until the checker passes.</p>
+<div class="checker" data-mode="flux" data-seconds="5"><textarea>old man in kitchen at night, sad, cinematic, 4k, ultra detailed, dramatic, no bright colors</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt flux" data-label="FLUX · one version" data-mode="flux"><code>Medium close-up at eye level of a man in his seventies with thin white hair and a faded blue cardigan, sitting alone at a kitchen table and turning a wedding ring between his fingers. A single lamp hangs above the table and throws soft, warm light onto his hands, while the rest of the small kitchen sinks into deep blue shadow. A second chair stands empty across from him. Shot on an 85mm lens at f/2, with deep wrinkles, age spots and worn wool in clear detail. Style: cinematic drama, 35mm film. Mood: lonely and tender.</code></pre>
+</details>
+<div class="callout skill"><b>Claude skill: <a href="../reference/claude-skills.html">comfyui-local-generate</a>.</b> It runs your own ComfyUI from a chat in OpenClaw. Try: “Render this still at 1344 × 768 with four different seeds.”</div>
+<h2>5. Recall</h2>
+<div class="quiz" data-why="Source, direction and softness are the three things BFL asks for when you describe light.">
+<p>The light in your still looks flat. What do you add?</p>
+<div class="opts"><button data-correct>Its source, direction and softness</button><button>A stronger word like cinematic</button><button>The phrase best quality lighting</button></div></div>
+<div class="quiz" data-why="Looks belong in the still. The clip prompt spends its words on change.">
+<p>From lesson 1: which prompt decides what she is wearing?</p>
+<div class="opts"><button data-correct>The FLUX still prompt</button><button>The H3 clip prompt</button><button>The H3 sound field</button></div></div>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://docs.bfl.ml/guides/usecases_t2i_photorealistic">Black Forest Labs: photorealistic images</a>. It explains how to prompt as if a real photo is being taken.</p>
+
+<div class="ask"><b>Ask me.</b> Paste your still prompt and tell me which detail FLUX keeps getting wrong.</div>
+<nav class="nav bottom"><a href="0001-lock-then-move.html">← 0001 · Lock, Then Move</a><a class="next" href="0003-keep-the-same-person.html">0003 · Keep the Same Person →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

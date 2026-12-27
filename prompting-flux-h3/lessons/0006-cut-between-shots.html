@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0006: Cut Between Shots</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0006 <span class="level intermediate">One format at a time</span></p>
+<h1>Cut Between Shots</h1>
+<p class="lede">Give every cut a reason and one time.</p>
+
+<p>By the end you will have a ten-second, three-shot scene, and you will know when to split a scene into separate clips.</p>
+<p><b>Warm-up.</b> What goes inside the <code>&lt;d&gt;</code> tag? (Lesson 5.)</p>
+<h2>1. Earn the cut</h2>
+<p>A cut should bring something new: <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">subject, space, state, viewpoint or time</a>. If only the distance changes, move the camera instead.</p>
+<p>Shot 1 has no time. Every later shot opens with one increasing time inside the clip, like <code>[Shot 2] At 00:03.500, the camera cuts to…</code></p>
+<h2>2. A three-shot scene</h2>
+<pre class="prompt h3" data-label="H3 · first frame · 10 seconds · three shots" data-mode="i2va" data-seconds="10"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the grey-haired man and the woman in the yellow raincoat shown in &lt;Picture 1&gt; sit across from each other in the diner. The camera holds a static shot as she slides the folded letter across the table. [Shot 2] At 00:03.500, the camera cuts to a close-up of the man's weathered hands as they stop just short of the paper, then unfold it slowly. [Shot 3] At 00:06.500, the camera cuts to a close-up of the woman from Shot 1, with blue neon along her cheek. The young woman with a clear, quiet voice (S1) says: &lt;d&gt;[English] You never sent it.&lt;/d&gt; She waits, and her eyes stay on him.
+
+overall_soundscape: Rain taps on the window over a low refrigerator hum. Paper slides over the tabletop, then crackles as it unfolds.
+
+non_diegetic_music: One sustained cello note at low volume, joined by a second, higher note in the final seconds.</code></pre>
+<ul><li>Wide, hands, face. Each shot shows something the last one could not.</li><li>“The woman <b>from Shot 1</b>” reminds H3 who she is. <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/reproducible-768p-t2va-request.sh">MiniMax’s own example</a> uses the same phrase.</li><li>The line starts and ends inside one shot. That is the simplest way to keep speech clean.</li></ul>
+<p>A line can run across a cut with the <code>&lt;scenetrans&gt;</code> marker on both sides, plus a phrase such as <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">“continues seamlessly across the cut”</a>. The official guide has no full example of this, so treat it as an experiment.</p>
+<h2>3. One clip or several?</h2>
+<div class="table-wrap"><table>
+<tr><th>Use one clip with cuts when…</th><th>Use separate clips when…</th></tr>
+<tr><td>The scene is short and in one place</td><td>Each shot needs an exact composition</td></tr>
+<tr><td>You want the sound to flow through</td><td>You want to re-roll one shot and keep the others</td></tr>
+<tr><td>Small changes in a face are acceptable</td><td>The character must match closely every time</td></tr>
+</table></div>
+<p>For separate clips, make a FLUX first frame for each shot from the same reference (lesson 3), then join them in your editor.</p>
+<p>You can also continue from a clip's last frame, but <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">errors compound</a>, and faces lose texture first. Cut before that shows.</p>
+<div class="callout skill"><b>Claude skill: <a href="../reference/claude-skills.html">short-drama-director</a>.</b> It plans framing, movement and timing before you write a prompt. Try: “Turn this scene into three shots, and tell me what each cut reveals.”</div>
+<h2>4. Your turn</h2>
+<p>The shot numbers and times are broken. Repair this ten-second scene.</p>
+<div class="checker" data-mode="i2va" data-seconds="10"><textarea>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] At 00:00.000, live-action drama, the woman shown in &lt;Picture 1&gt; walks to a door. The camera follows in a tracking shot. [Shot 2] [3s-6s] close-up of her hand on the handle. [Shot 4] At 00:11.000, the camera cuts to a wide shot of the empty room.
+
+overall_soundscape: Footsteps on wood and a handle turning.
+
+non_diegetic_music: N/A</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt h3" data-label="H3 · first frame · 10 seconds" data-mode="i2va" data-seconds="10"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the woman shown in &lt;Picture 1&gt; walks down a dim hallway toward a closed door. The camera follows her in a tracking shot at slow speed. [Shot 2] At 00:03.500, the camera cuts to a close-up of her hand as it closes around the brass handle and turns it. [Shot 3] At 00:06.500, the camera cuts to a wide shot from inside a bare, moonlit room as the door swings open and the woman from Shot 1 stands in the doorway.
+
+overall_soundscape: Slow footsteps on wooden boards, a brass handle turning, and a long creak as the door opens.
+
+non_diegetic_music: N/A</code></pre>
+</details>
+<h2>5. Recall</h2>
+<div class="quiz" data-why="When only the distance changes, the guide prefers camera motion over a cut.">
+<p>You only want to be a little closer to her face. What do you do?</p>
+<div class="opts"><button data-correct>Push in slowly</button><button>Cut to close-up</button><button>Add another shot</button></div></div>
+<div class="quiz" data-why="Separate clips let you re-roll one shot without touching the others.">
+<p>Shot 2 of your three-shot clip is bad, and the rest is perfect. What would have helped?</p>
+<div class="opts"><button data-correct>Rendering each shot separately</button><button>Adding more camera moves</button><button>Writing longer sound fields</button></div></div>
+<div class="quiz" data-why="MiniMax asks for the move as a natural action in the shot, not a label at the end.">
+<p>From lesson 4: where does the camera move go in the prompt?</p>
+<div class="opts"><button data-correct>Inside the action</button><button>After the music</button><button>Before the fields</button></div></div>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">MiniMax: base prompt writing guide, section 4.2</a>. It is a short section on when to cut, and how to phrase it.</p>
+
+<div class="ask"><b>Ask me.</b> Describe your scene in one sentence and I will suggest where to cut.</div>
+<nav class="nav bottom"><a href="0005-make-them-speak.html">← 0005 · Make Them Speak</a><a class="next" href="0007-show-an-exercise.html">0007 · Show an Exercise →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

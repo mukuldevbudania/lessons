@@ -29,7 +29,8 @@
   var COURSE_KEYS = {
     "github-for-creatives": "github",
     "ai-video-creation": "aivideo",
-    "youtube-for-developers": "youtube"
+    "youtube-for-developers": "youtube",
+    "prompting-flux-h3": "prompting"
   };
 
   function storageKey(courseKey) { return "lessons.theme." + courseKey; }

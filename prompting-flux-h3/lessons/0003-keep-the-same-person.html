@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0003: Keep the Same Person</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0003 <span class="level beginner">Foundations</span></p>
+<h1>Keep the Same Person</h1>
+<p class="lede">One good reference, then name what stays and what changes.</p>
+
+<p>By the end you will have a prompt that puts one character into a new scene. This is what makes separate clips feel like one story.</p>
+<p><b>Warm-up.</b> Before reading on, name the three things to say about light. (Lesson 2.)</p>
+<h2>1. Make a plain reference first</h2>
+<p>Start with a calm, evenly lit picture. Give the character two or three marks that are easy to check later, such as a scar, a hairstyle and one bold piece of clothing.</p>
+<pre class="prompt flux" data-label="FLUX · character reference" data-mode="flux" data-name="hero"><code>Medium shot at eye level of a woman in her early thirties with light brown skin, short wavy black hair, a small scar through her left eyebrow and dark brown eyes, wearing a rust-orange canvas jacket over a plain white t-shirt. She faces the camera with a neutral expression and relaxed shoulders. The background is a plain light grey studio wall. Even, soft light comes from the front and slightly above. Shot on an 85mm lens at f/8 with her whole face in sharp focus and natural skin texture. Style: realistic character reference photo. Mood: neutral.</code></pre>
+<figure><img src="../assets/examples/hero.jpg" alt="Render of the character reference" width="1344" height="768" loading="lazy"><figcaption>First render. Is the eyebrow scar there, and on the correct side?</figcaption></figure>
+<h2>2. Put them in a new scene</h2>
+<p>Klein takes <a href="https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein">up to four reference images</a>. In ComfyUI, each one goes through its own <b>Reference Latent</b> step, as in your “Flux2 Try” workflow. In the prompt, call them image 1, image 2 and so on. Then say what stays, and what is new.</p>
+<pre class="prompt flux" data-label="FLUX · image 1 is the reference" data-mode="edit" data-name="hero-street" data-ref="hero"><code>The woman from image 1, with the same face, eyebrow scar, short wavy black hair and rust-orange canvas jacket, now stands on a rainy city street at night. Wide shot at eye level, with space to her right. Blue and pink neon from shop signs on the left falls softly across her face and the wet pavement. Shot on a 35mm lens with shallow depth of field. Style: cinematic drama, 35mm film. Mood: watchful.</code></pre>
+<figure><img src="../assets/examples/hero-street.jpg" alt="The same character on a rainy street" width="1344" height="768" loading="lazy"><figcaption>Compare with the reference: face, scar, hair, jacket.</figcaption></figure>
+<h2>3. Give every image a job</h2>
+<p>With two references, say what each one supplies. BFL's <a href="https://docs.bfl.ml/guides/prompting_editing_multi_reference">multi-reference guide</a> is written for FLUX 3, but its main habit works here too: “the woman from image 1” and “the bottle from image 2”, never “combine these”.</p>
+<pre class="prompt flux" data-label="FLUX · image 1 is the person, image 2 is the bottle" data-mode="edit" data-name="hero-bottle" data-ref="hero,ad"><code>The woman from image 1, with the same face, eyebrow scar, short wavy black hair and rust-orange canvas jacket, holds the black bottle from image 2 at chest height with its "NORTHLINE" label facing the camera. Medium shot at eye level on a mountain trail at dawn. Low, soft golden sun comes from behind her on the left. Shot on a 50mm lens at f/2.8 with the label and her face in focus. Style: premium outdoor commercial photography. Mood: confident.</code></pre>
+<figure><img src="../assets/examples/hero-bottle.jpg" alt="The character holding the bottle" width="1344" height="768" loading="lazy"><figcaption>Did both references survive?</figcaption></figure>
+<h2>4. Three rules that prevent drift</h2>
+<ul><li><b>Always go back to the original reference.</b> If you make each picture from the last one, small errors add up.</li><li><b>Repeat the same description word for word</b> in every prompt.</li><li><b>Reject at the still stage.</b> A wrong face will stay wrong for the whole clip.</li></ul>
+<p>These rules are practical habits, not published limits. For exercise videos, your <code>exercise-video</code> tool already builds a front, side, three-quarter and back sheet this way.</p>
+<div class="callout skill"><b>Claude skill: <a href="../reference/claude-skills.html">exercise-video</a>.</b> It creates matching front, side, three-quarter and back views from one front picture. Try: “Make a character sheet for this person.”</div>
+<h2>5. Your turn</h2>
+<p>This edit gives FLUX no idea what to keep. Fix it so your character sits in a diner booth.</p>
+<div class="checker" data-mode="edit" data-seconds="5"><textarea>Put her in a diner, don't change her face, make it look good.</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt flux" data-label="FLUX · image 1 is the reference" data-mode="flux"><code>The woman from image 1, with the same face, eyebrow scar, short wavy black hair and rust-orange canvas jacket, now sits in a red vinyl diner booth with both hands around a coffee mug. Medium shot at eye level. A pendant lamp above the table casts soft, warm light on her face. Shot on a 35mm lens with shallow depth of field. Style: cinematic drama, 35mm film. Mood: watchful.</code></pre>
+</details>
+<h2>6. Recall</h2>
+<div class="quiz" data-why="Going back to the original stops small errors from adding up.">
+<p>You need a tenth picture of the same character. Which image do you use as image 1?</p>
+<div class="opts"><button data-correct>The original plain reference</button><button>The most recent scene</button><button>The best looking scene</button></div></div>
+<div class="quiz" data-why="A named job stops FLUX from blending the images together.">
+<p>What should you say about each reference image?</p>
+<div class="opts"><button data-correct>What it supplies here</button><button>Where you saved it</button><button>How large it is</button></div></div>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://docs.bfl.ml/guides/prompting_unified_reference">Black Forest Labs: prompt reference</a>. Open the FLUX.2 [klein] section. It is short, and it covers references and closing lines.</p>
+
+<div class="ask"><b>Ask me.</b> Show me your reference prompt and I will help you choose marks that are easy to check.</div>
+<nav class="nav bottom"><a href="0002-write-a-still.html">← 0002 · Write a Still Worth Animating</a><a class="next" href="0004-direct-an-ad-shot.html">0004 · Direct an Ad Shot →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

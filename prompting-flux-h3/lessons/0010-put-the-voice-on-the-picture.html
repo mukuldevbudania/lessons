@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0010: Put the Voice on the Picture</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Lesson 0010 <span class="level intermediate">Fix and voice it</span></p>
+<h1>Put the Voice on the Picture</h1>
+<p class="lede">Three routes: talk over it, swap the voice, or let the voice lead.</p>
+
+<p>By the end you will know which route fits your video, and you will have a timed coaching script for an exercise clip.</p>
+<p><b>Warm-up.</b> Which four things steer Chatterbox? (Lesson 9.)</p>
+<h2>1. Choose by looking at the mouth</h2>
+<div class="table-wrap"><table>
+<tr><th>Route</th><th>Use it when</th><th>Order of work</th></tr>
+<tr><td><b>A. Talk over it</b></td><td>No lips need to match: ads, coaching, inner thoughts</td><td>Picture, then voice, then join them in your editor</td></tr>
+<tr><td><b>B. Swap the voice</b></td><td>A character speaks, and must sound the same in every clip</td><td>H3 speaks first, then Chatterbox changes the voice</td></tr>
+<tr><td><b>C. Voice leads</b></td><td>You already love a recorded line</td><td>Chatterbox first, then H3 builds the picture around it</td></tr>
+</table></div>
+<p>Start with A. It is the simplest and gives the cleanest sound.</p>
+<h2>2. Route A: talk over it</h2>
+<p>Keep mouths closed or out of frame, and write <code>N/A</code> for music if you will add your own. H3 still provides the room sounds.</p>
+<pre class="prompt h3" data-label="H3 · first frame · 5 seconds · room for a voiceover" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the grey-haired man shown in &lt;Picture 1&gt; sits in the diner with both hands around his mug. The camera pushes in with small amplitude at slow speed as he looks down at the folded letter, his lips closed and still. He slides one finger along its edge, then raises his eyes to the window.
+
+overall_soundscape: Rain taps on the window over a low refrigerator hum. A fingertip brushes across paper.
+
+non_diegetic_music: N/A</code></pre>
+<pre class="prompt voice" data-label="Chatterbox · the voiceover, exaggeration 0.7, cfg_weight 0.3" data-mode="tts" data-pack="classic"><code>Thirty years, and I never found the nerve to post it.</code></pre>
+<h3>Exercise videos: use the subtitle node</h3>
+<p>The <b>Chatterbox SRT / Subtitles</b> node speaks each line at a time you choose. In a test, lines set for 0.5 and 5.7 seconds began within about a tenth of a second of that. Here is one squat, down and up, for two joined five-second clips:</p>
+<pre class="prompt voice" data-label="Chatterbox subtitles · one squat, two 5.17-second clips" data-mode="srt"><code>1
+00:00:00,500 --&gt; 00:00:05,000
+Breathe in, send your hips back, and lower slowly.
+
+2
+00:00:05,700 --&gt; 00:00:10,000
+Press through your heels, and breathe out as you rise.</code></pre>
+<figure><audio controls preload="none" src="../assets/examples/voice-squat.mp3"></audio><figcaption>That script with timing_mode pad_with_silence and the built-in voice.</figcaption></figure>
+<ul><li>Start each cue just <b>before</b> the movement it describes.</li><li>Plan about <b>three words per second</b>. The built-in voice spoke at roughly 3 to 4.5 in tests.</li><li>Leave gaps by using the times. <code>[pause]</code> tags did nothing with the classic pack.</li><li>One cue, one instruction.</li><li><b>Keep every cue at 21 characters or more.</b> The node pads shorter ones with a filler that you can sometimes hear as “hmm”. If you need a short cue, clear the <code>crash_protection_template</code> box. In tests, either fix gave five clean takes out of five.</li></ul>
+<h2>3. Route B: swap the voice</h2>
+<p>In lesson 5, H3 made up a new voice for every clip. <b>Chatterbox Voice Conversion</b> replaces the voice but keeps the words and delivery. In a test the converted line was exactly as long as the original, so the lips should still match.</p>
+<div class="step"><div class="n">1</div><div>Write the H3 clip with <b>one speaker</b>, <code>N/A</code> for music and almost no background sound. The node converts everything it hears, not only speech.</div></div>
+<div class="step"><div class="n">2</div><div>Send the clip's sound to <code>source_audio</code>, and your character's sample to <code>target_voice_audio</code>. Without a sample you get the built-in voice.</div></div>
+<div class="step"><div class="n">3</div><div>Put the new voice under the clip, then add rain, room sound and music in your editor.</div></div>
+<pre class="prompt h3" data-label="H3 · first frame · 5 seconds · clean speech to convert" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the young woman in the yellow raincoat shown in &lt;Picture 1&gt; lays her palm flat on the folded letter. The camera holds a static shot on her face and hands. The young woman with a clear, quiet voice (S1) says slowly: &lt;d&gt;[English] I read your letter last night. Every word of it.&lt;/d&gt; She keeps her eyes on the table.
+
+overall_soundscape: Quiet room tone.
+
+non_diegetic_music: N/A</code></pre>
+<p>For two people, make one clip per speaker (lesson 6) and convert each with its own sample. If the match is weak, raise <code>refinement_passes</code> a little. The node warns that more than 5 will distort.</p>
+<h2>4. Route C: let the voice lead</h2>
+<div class="callout warn"><b>Experimental.</b> The wiring below comes from ComfyUI's documentation and code. It has not been rendered for this course, and good lip sync is not promised.</div>
+<p><a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native">Add Guide for MiniMax H3</a> can anchor a sound to a point in the clip, and it takes the <code>positive</code> and <code>latent</code> outputs from any H3 node, so it should work with the FL2VA model.</p>
+<ol><li>Make the line in Chatterbox. Check that it is shorter than the clip.</li><li>Place <b>Add Guide</b> between the H3 node and the guider. Connect <code>positive</code>, <code>latent</code>, <code>audio_vae</code> and your <code>audio</code>, with <code>frame_idx</code> at 0.</li><li>Put exactly the same words in the H3 prompt.</li><li>Turn turbo off.</li></ol>
+<pre class="prompt h3" data-label="H3 · first frame · 5 seconds · same words as the audio" data-mode="i2va" data-seconds="5"><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic drama, the young woman in the yellow raincoat shown in &lt;Picture 1&gt; looks straight ahead. The camera holds a static shot as the young woman with a clear, quiet voice (S1) says: &lt;d&gt;[English] I read your letter last night. Every word of it.&lt;/d&gt; Her mouth moves naturally with the words, and she blinks once at the end.
+
+overall_soundscape: Quiet room tone.
+
+non_diegetic_music: N/A</code></pre>
+<p>The Ref2VA model is H3's main way to use a voice reference, but it is a separate download.</p>
+<h2>5. Mix it</h2>
+<ul><li>The voice is loudest. Lower the music whenever someone speaks.</li><li>Keep some of H3's room sound under a voiceover. Without it, a clean voice sounds pasted on.</li><li>Use one music track across all clips.</li></ul>
+<h2>6. Your turn</h2>
+<p>Fix these cues for the five-second lunge from lesson 7. They overlap, run long, and contain things that will be read wrongly. Watch the 21-character rule too.</p>
+<div class="checker" data-mode="srt"><textarea>1
+00:00:00,500 --&gt; 00:00:03,000
+Step forward with one long controlled step and make sure that your heel touches the floor first. [pause:1]
+
+2
+00:00:02,500 --&gt; 00:00:05,000
+Drop hips, hold 2s &amp; breathe...</textarea></div>
+<details><summary>Show one working answer</summary>
+<pre class="prompt voice" data-label="Chatterbox subtitles · lunge, 5 seconds" data-mode="srt"><code>1
+00:00:00,200 --&gt; 00:00:02,300
+Step forward, heel first.
+
+2
+00:00:02,500 --&gt; 00:00:04,800
+Now drop your hips straight down.</code></pre>
+</details>
+<h2>7. Recall</h2>
+<div class="quiz" data-why="Voice conversion keeps the timing of the speech and swaps only the voice.">
+<p>A character talks on screen in four clips and must sound the same. Which route?</p>
+<div class="opts"><button data-correct>Swap the voice</button><button>Talk over it</button><button>Change the seed</button></div></div>
+<div class="quiz" data-why="The node treats the whole track as the source.">
+<p>Why keep background sound low before converting a voice?</p>
+<div class="opts"><button data-correct>Everything there gets converted</button><button>It slows the render</button><button>H3 will reject it</button></div></div>
+<div class="quiz" data-why="That is 124 frames at 24 frames per second. Plan your last cue to end before it.">
+<p>From lesson 7: how long is a five-second H3 clip really?</p>
+<div class="opts"><button data-correct>5.17 seconds</button><button>5.00 seconds</button><button>4.83 seconds</button></div></div>
+<h2>Read next</h2>
+<p><b>Primary source:</b> <a href="https://github.com/wildminder/ComfyUI-Chatterbox">ComfyUI-Chatterbox README</a>. Read the node table and the tag list. Where it disagrees with a test in this course, trust your own ears.</p>
+<div class="ask"><b>Ask me.</b> Tell me who is on screen and whether we see them talk. I will suggest a route.</div>
+<nav class="nav bottom"><a href="0009-write-for-a-voice.html">← 0009 · Write for a Voice</a><a class="next" href="0011-make-one-finished-piece.html">0011 · Make One Finished Piece →</a></nav>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script><script src="../assets/prompt-check.js"></script>
+</body></html>

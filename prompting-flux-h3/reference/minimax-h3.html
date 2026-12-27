@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMax H3 Prompt Cheat Sheet</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../../assets/theme.js"></script>
+</head><body>
+<nav class="nav top">
+  <a href="../../index.html">↑ Courses</a>
+  <span class="muted">· Prompting FLUX, H3 &amp; Chatterbox</span>
+  <span class="spacer"></span>
+  <a href="../index.html">Course Home ▸</a>
+</nav>
+
+<p class="eyebrow">Reference</p>
+<h1>MiniMax H3</h1>
+<p class="lede">Motion, camera, speech and sound in one structured prompt.</p>
+<p>Unless marked otherwise, the format rules come from <a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">MiniMax's official base guide</a>, and the settings from <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">ComfyUI's H3 page</a>.</p>
+
+<h2>First line</h2>
+<table>
+<tr><th>Input</th><th>Start the prompt with</th></tr>
+<tr><td>Text only</td><td>Nothing extra. Go straight to the three fields.</td></tr>
+<tr><td>First frame</td><td><code>For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.</code></td></tr>
+<tr><td>First and last frame</td><td><code>How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.</code></td></tr>
+</table>
+<p>Leave one blank line after it. In the last form, use the clip's real length and the number of the final shot. ComfyUI does not add these lines.</p>
+
+<h2>Three fields, in this order</h2>
+<table>
+<tr><th>Field</th><th>Contains</th></tr>
+<tr><td><code>integrated_multimodal_description:</code></td><td>Style, framing, action, camera, speech, and any music the characters can hear</td></tr>
+<tr><td><code>overall_soundscape:</code></td><td>Ambience, action sounds and breathing, in 1 to 4 sentences</td></tr>
+<tr><td><code>non_diegetic_music:</code></td><td>Background score: instruments, tempo and changes, in 1 to 3 sentences, or <code>N/A</code></td></tr>
+</table>
+
+<h2>Shots</h2>
+<ul>
+<li><code>[Shot 1]</code> has no timestamp. Later shots open like this: <code>[Shot 2] At 00:03.500, the camera cuts to...</code></li>
+<li>Cut only to show something new. If just the distance changes, move the camera instead.</li>
+<li>With a first and last frame, stay in one shot and describe the path between them.</li>
+</ul>
+
+<h2>Camera</h2>
+<p>Write the move as part of the action: <b>type, then size, then speed</b>. Leave out size and speed for a medium move at normal pace.</p>
+<table>
+<tr><th>Move</th><th>What it does</th></tr>
+<tr><td>static shot</td><td>Camera and lens stay still</td></tr>
+<tr><td>pushes in / pulls out</td><td>Camera moves toward or away</td></tr>
+<tr><td>zooms in / zooms out</td><td>Lens changes while the camera stays put</td></tr>
+<tr><td>pans left / right, tilts up / down</td><td>Camera turns on the spot</td></tr>
+<tr><td>trucks left / right, pedestals up / down</td><td>The whole camera slides</td></tr>
+<tr><td>arc shot, tracking shot</td><td>Circles the subject, or follows it</td></tr>
+</table>
+<p>Sizes: <code>with small amplitude</code>, <code>with large amplitude</code>. Speeds: <code>at slow speed</code>, <code>at fast speed</code>.</p>
+
+<h2>Speech</h2>
+<pre class="prompt" data-label="Dialogue pattern"><code>The older man with a low, gravelly voice (S1) leans in and says: &lt;d&gt;[English] You came back.&lt;/d&gt; The young woman with a clear, quick voice (S2) answers: &lt;d&gt;[English] I never left.&lt;/d&gt;</code></pre>
+<ul>
+<li>Give each speaker an ID and keep it across shots. Characters who stay silent get none.</li>
+<li>Describe the voice when the speaker first appears: age, pitch, texture, pace and accent.</li>
+<li>Inside <code>&lt;d&gt;</code>, put only the language and the exact words.</li>
+<li>Voiceover: <code>says in an off-screen voiceover</code>, then say the character's lips remain completely closed.</li>
+<li>Put words visible on screen in double quotes, not in <code>&lt;d&gt;</code>.</li>
+</ul>
+
+<p>For a steady voice across clips, see <a href="../lessons/0010-put-the-voice-on-the-picture.html">lesson 10</a>.</p>
+<h2>Settings</h2>
+<table>
+<tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Draft size</td><td>864 × 480</td></tr>
+<tr><td>Final size</td><td>1344 × 768. Larger sizes cost time without adding detail.</td></tr>
+<tr><td>Steps</td><td>20 by default, or 8 with the turbo LoRA</td></tr>
+<tr><td>Clips with speech</td><td>At least 12 steps. At 8, audio is often the weak part.</td></tr>
+<tr><td>Fast movement</td><td>Prefer the full 20 or more. Turbo <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native">softens fast action first</a>.</td></tr>
+<tr><td>Trained length</td><td>About 5 to 15 seconds</td></tr>
+</table>
+<p>A different canvas size gives a different take, even with the same prompt and seed. If you love a draft, <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide">upscale it</a> instead of rendering it again.</p>
+
+<h3>Real clip length</h3>
+<p>ComfyUI rounds up to the next allowed frame count. Use the real length in the first-and-last-frame line.</p>
+<table>
+<tr><th>You ask for</th><th>Frames</th><th>You get</th></tr>
+<tr><td>5 s</td><td>124</td><td>5.17 s</td></tr>
+<tr><td>6 s</td><td>158</td><td>6.58 s</td></tr>
+<tr><td>8 s</td><td>192</td><td>8.00 s</td></tr>
+<tr><td>10 s</td><td>243</td><td>10.13 s</td></tr>
+</table>
+
+<h2>8-bit and 4-bit</h2>
+<p>The installed video model is the 8-bit build. Precision is stored in the model file, and ComfyUI's instructions change only that file, so the prompt format stays the same. No source was found that compares prompts on the two, so re-test your favorites if you switch.</p>
+
+<h2>Fixing a bad clip</h2>
+<table>
+<tr><th>Problem</th><th>Try</th></tr>
+<tr><td>Little or no movement</td><td>Describe the start, the change and the end state, using physical verbs</td></tr>
+<tr><td>Camera drifts</td><td>"The camera holds a static shot"</td></tr>
+<tr><td>Someone talks when they should not</td><td>Fill in both sound fields, and use <code>N/A</code> for music if there is none</td></tr>
+<tr><td>Wrong person speaks</td><td>Tie each line to a visible action, and make the two voices clearly different</td></tr>
+<tr><td>Speech is mushy</td><td>Turn turbo off and shorten the line</td></tr>
+<tr><td>Picture looks stretched</td><td>Render the still at the same shape as the clip</td></tr>
+</table>
+<div class="ask"><b>Ask me.</b> Paste the prompt and describe what the clip did.</div>
+<footer><a href="../mission.html">mission</a> · <a href="../resources.html">resources</a> · <a href="../reference/flux2-klein.html">FLUX</a> · <a href="../reference/minimax-h3.html">H3</a> · <a href="../reference/chatterbox.html">Chatterbox</a> · <a href="../reference/recipes.html">recipes</a> · <a href="../reference/claude-skills.html">Claude skills</a></footer>
+<script src="../assets/course.js"></script>
+</body></html>
