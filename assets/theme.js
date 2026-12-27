@@ -27,6 +27,7 @@
 
   // Folder name -> stable course key. Add new courses here.
   var COURSE_KEYS = {
+    "github-for-creatives": "github",
     "ai-video-creation": "aivideo"
   };
 
