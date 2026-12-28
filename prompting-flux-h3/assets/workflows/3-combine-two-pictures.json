@@ -22,7 +22,7 @@
  "pos": {
   "class_type": "CLIPTextEncode",
   "inputs": {
-   "text": "Full-body three-quarter view of the man from image 1 at the lowest point of a deep goblet squat, holding the kettlebell from image 2 at his chest. Keep his face, hair, beard, body, clothes, shoes and watch the same as in image 1, and the kettlebell the same as in image 2. His body is now turned 45 degrees to the left of the camera. His hips have dropped down to the height of his knees, so the tops of his thighs are level like a chair seat, and his knees are deeply bent and point the same way as his toes. His feet are flat on the floor, a little wider than his shoulders, with the toes turned slightly out. His chest is lifted and his back is long and straight. He grips the two vertical sides of the kettlebell's handle, his left hand around the left side and his right hand around the right side, thumbs on top, and its round body rests against the middle of his chest, with his elbows between his knees. He looks straight ahead with a calm, focused face. The camera is far enough back that he fills the lower two thirds of the picture, with plain wall in the whole upper third above his head, enough room for him to stand up. The setting is a bright, modern gym with a black rubber floor, a beige wall with one navy stripe and tall windows on the left, strongly out of focus. Soft daylight comes from the left and he casts a soft shadow on the floor. Shot on an 85mm lens at f/2 from hip height. Photorealistic fitness instruction photo, sharp focus on the man.",
+   "text": "Full-body front view of the man from image 1 standing at his full height and holding the kettlebell from image 2 at his chest. Keep his face, hair, beard, body, clothes, shoes and watch the same as in image 1, and the kettlebell the same as in image 2. The camera is directly in front of him and he faces it squarely: his nose, chest, hips, knees and both shoes all point straight at the lens, his shoulders are level, and the left and right halves of his body mirror each other. His feet are a little wider than his shoulders, flat on the floor, with the toes turned slightly out. His knees are soft and his face is calm and friendly. He grips the two vertical sides of the kettlebell's handle, his left hand around the left side and his right hand around the right side, thumbs on top. The round body of the kettlebell hangs directly below his hands and rests against the middle of his chest, with his elbows pointing down. The picture is centered on him, with a little space above his head and below his shoes. Behind him, a beige wall with one level navy stripe runs parallel to the picture, above a black rubber tile floor. A black squat rack stands against the wall on the left, and a rack of dumbbells and a stack of teal exercise mats stand on the right, softly out of focus. Soft daylight comes from the left. Shot on a 50mm lens from waist height. Photorealistic fitness instruction photo, sharp focus on the man.",
    "clip": [
     "clip",
     0
@@ -191,7 +191,7 @@
     "size",
     0
    ],
-   "seed": 4804,
+   "seed": 7006,
    "steps": 4,
    "cfg": 1.0,
    "sampler_name": "euler",

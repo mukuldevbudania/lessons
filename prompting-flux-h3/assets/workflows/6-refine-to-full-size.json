@@ -1,0 +1,238 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+  }
+ },
+ "avae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "a": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "front-gym.png"
+  },
+  "_meta": {
+   "title": "PICTURE 1: first frame"
+  }
+ },
+ "cond": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action, documentary-style footage of a real personal trainer doing two kettlebell goblet squats back to back, seen from exactly in front of him. The camera is locked on a tripod and holds a static shot; the room stays perfectly still. The trainer shown in <Picture 1> is already breathing and starts at once. A male coach with a warm, calm, mid-low voice (S1) says in an off-screen voiceover: <d>[English] Breathe in.</d> while the trainer's lips remain completely closed. His ribs widen, his hips slide back, and he lowers himself slowly, taking the whole long breath to travel down, still sinking until the very end of the breath, when his hips reach the height of his knees. The lowest point is only a turning point: his weight bounces softly there and he is already on the way up again. The coach (S1) says in an off-screen voiceover: <d>[English] Breathe out.</d> as the trainer drives up through his heels, lips parted, blowing the air out with effort. At the top his knees stay soft, his shoulders settle a little, and the movement rolls straight on into the second squat. The coach (S1) says in an off-screen voiceover: <d>[English] Breathe in.</d> while the trainer sinks slowly down again, just as deep, and turns around at the bottom in one flowing movement. The coach (S1) says in an off-screen voiceover: <d>[English] Breathe out.</d> as the trainer drives up again, thighs working, the kettlebell close to his chest, his t-shirt creasing and stretching. He arrives standing tall as the shot ends. His head stays up and he looks into the lens the whole time with a focused, friendly face, blinking naturally. His elbows point down, his chest stays lifted, and his shoes stay planted on the same spot.\n\noverall_soundscape: Quiet gym room tone. A long breath in through the nose on each way down, a strong breath out through the mouth on each way up, soft fabric rustle and a faint creak of the rubber floor.\n\nnon_diegetic_music: N/A",
+   "width": 1344,
+   "height": 768,
+   "length": 209,
+   "first_frame": [
+    "a",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "The SAME prompt and length as the draft"
+  }
+ },
+ "guide": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "conditioning": [
+    "cond",
+    0
+   ]
+  }
+ },
+ "sig": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 6,
+   "denoise": 0.15
+  },
+  "_meta": {
+   "title": "Denoise 0.15: higher adds detail but can change the movement"
+  }
+ },
+ "smp": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "res_multistep"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 3
+  },
+  "_meta": {
+   "title": "Change the seed for a new take"
+  }
+ },
+ "out": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guide",
+    0
+   ],
+   "sampler": [
+    "smp",
+    0
+   ],
+   "sigmas": [
+    "sig",
+    0
+   ],
+   "latent_image": [
+    "av",
+    0
+   ]
+  }
+ },
+ "dv": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "out",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "vid": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "dv",
+    0
+   ],
+   "fps": 24,
+   "audio": [
+    "gc",
+    1
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "vid",
+    0
+   ],
+   "filename_prefix": "exercise-video/final",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "lv": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": "draft.mp4"
+  },
+  "_meta": {
+   "title": "YOUR DRAFT CLIP"
+  }
+ },
+ "gc": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "lv",
+    0
+   ]
+  }
+ },
+ "up": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "gc",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "width": 1344,
+   "height": 768,
+   "crop": "disabled"
+  }
+ },
+ "ev": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "up",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "ea": {
+  "class_type": "VAEEncodeAudio",
+  "inputs": {
+   "audio": [
+    "gc",
+    1
+   ],
+   "vae": [
+    "avae",
+    0
+   ]
+  }
+ },
+ "av": {
+  "class_type": "LTXVConcatAVLatent",
+  "inputs": {
+   "video_latent": [
+    "ev",
+    0
+   ],
+   "audio_latent": [
+    "ea",
+    0
+   ]
+  }
+ }
+}

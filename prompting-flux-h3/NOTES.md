@@ -26,8 +26,9 @@ Classic pack, built-in voice, transcribed with Whisper small:
 
 ## Exercise video project (lessons 12 to 17)
 
-- One worked example, a kettlebell goblet squat. Prompts come from version 2 of the learner's private `exercise-video-lab` repo, which keeps every version, seed and failed try.
+- One worked example, a kettlebell goblet squat. Prompts come from version 5 of the learner's private `exercise-video-lab` repo, which keeps every version, seed and failed try.
 - Version 1, a dumbbell goblet squat, was judged horrible by the learner: wrong grip, half squat, frozen reps. Lesson 17 records why.
+- The learner wants exact front and side views, a camera that never moves within a shot, movement that is not robotic, and spoken breathing cues.
 - Tested end to end: stills, clips at 896 × 512 and 1344 × 768, cloned coaching voice, edit.
 - Look at every picture before filming it. The format checker does not judge quality.
 

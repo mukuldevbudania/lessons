@@ -28,7 +28,7 @@
  "a": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "welcome.png"
+   "image": "front-gym.png"
   },
   "_meta": {
    "title": "PICTURE 1: first frame"
@@ -45,10 +45,10 @@
     "vae",
     0
    ],
-   "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action fitness instruction video, the trainer shown in <Picture 1> looks into the lens with a warm smile, both hands gripping the sides of the kettlebell handle at his chest. The camera pushes in with small amplitude at slow speed. The trainer in his thirties with a warm, clear, mid-low voice and a friendly, energetic pace (S1) says to the camera: <d>[English] This is the goblet squat. One kettlebell, one simple move.</d> His mouth moves naturally with the words, his eyebrows lift slightly, and he finishes with a small nod and a smile. His hands and the kettlebell stay still against his chest.\n\noverall_soundscape: Quiet gym room tone.\n\nnon_diegetic_music: N/A",
-   "width": 896,
-   "height": 512,
-   "length": 124,
+   "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action, documentary-style footage of a real personal trainer doing two kettlebell goblet squats back to back, seen from exactly in front of him. The camera is locked on a tripod and holds a static shot; the room stays perfectly still. The trainer shown in <Picture 1> is already breathing and starts at once. A male coach with a warm, calm, mid-low voice (S1) says in an off-screen voiceover: <d>[English] Breathe in.</d> while the trainer's lips remain completely closed. His ribs widen, his hips slide back, and he lowers himself slowly, taking the whole long breath to travel down, still sinking until the very end of the breath, when his hips reach the height of his knees. The lowest point is only a turning point: his weight bounces softly there and he is already on the way up again. The coach (S1) says in an off-screen voiceover: <d>[English] Breathe out.</d> as the trainer drives up through his heels, lips parted, blowing the air out with effort. At the top his knees stay soft, his shoulders settle a little, and the movement rolls straight on into the second squat. The coach (S1) says in an off-screen voiceover: <d>[English] Breathe in.</d> while the trainer sinks slowly down again, just as deep, and turns around at the bottom in one flowing movement. The coach (S1) says in an off-screen voiceover: <d>[English] Breathe out.</d> as the trainer drives up again, thighs working, the kettlebell close to his chest, his t-shirt creasing and stretching. He arrives standing tall as the shot ends. His head stays up and he looks into the lens the whole time with a focused, friendly face, blinking naturally. His elbows point down, his chest stays lifted, and his shoes stay planted on the same spot.\n\noverall_soundscape: Quiet gym room tone. A long breath in through the nose on each way down, a strong breath out through the mouth on each way up, soft fabric rustle and a faint creak of the rubber floor.\n\nnon_diegetic_music: N/A",
+   "width": 672,
+   "height": 384,
+   "length": 209,
    "first_frame": [
     "a",
     0
@@ -95,7 +95,7 @@
  "noise": {
   "class_type": "RandomNoise",
   "inputs": {
-   "noise_seed": 1
+   "noise_seed": 3
   },
   "_meta": {
    "title": "Change the seed for a new take"
@@ -173,7 +173,7 @@
     "vid",
     0
    ],
-   "filename_prefix": "exercise-video/clip",
+   "filename_prefix": "exercise-video/draft",
    "format": "auto",
    "codec": "auto"
   }

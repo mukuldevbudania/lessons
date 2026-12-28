@@ -11,7 +11,7 @@
  "11": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "grip.png"
+   "image": "front-gym.png"
   },
   "_meta": {
    "title": "SHOT PICTURE 2"
@@ -20,7 +20,7 @@
  "12": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "stand.png"
+   "image": "side-gym.png"
   },
   "_meta": {
    "title": "SHOT PICTURE 3"
@@ -29,19 +29,10 @@
  "13": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "squat.png"
-  },
-  "_meta": {
-   "title": "SHOT PICTURE 4"
-  }
- },
- "14": {
-  "class_type": "LoadImage",
-  "inputs": {
    "image": "finish.png"
   },
   "_meta": {
-   "title": "SHOT PICTURE 5"
+   "title": "SHOT PICTURE 4"
   }
  },
  "2": {
@@ -61,10 +52,6 @@
    ],
    "images.image3": [
     "13",
-    0
-   ],
-   "images.image4": [
-    "14",
     0
    ]
   }
@@ -86,7 +73,7 @@
     "3",
     0
    ],
-   "columns": 3,
+   "columns": 2,
    "cell_width": 672,
    "cell_height": 384,
    "padding": 12

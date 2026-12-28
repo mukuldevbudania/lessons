@@ -16,7 +16,7 @@
 <h1>Learn from the Mistakes</h1>
 <p class="lede">The first version of this video was bad. Here is why, and what fixed it.</p>
 
-<p>These come from making the same video three times. The counts are small, so treat them as strong hints. “Tries” are different seeds of one prompt.</p>
+<p>These come from making the same video five times. The counts are small, so treat them as strong hints. “Tries” are different seeds of one prompt.</p>
 <h2>1. Some things FLUX cannot draw</h2>
 <p>Three different wordings of the dumbbell goblet grip failed in <b>9 of 9</b> tries. The kettlebell worked in <b>3 of 3</b>. If three wordings fail, change the subject, not the prompt.</p>
 <figure><img src="../assets/examples/m-grip.jpg" alt="Three wrong dumbbell grips and a correct kettlebell grip" width="2800" height="400" loading="lazy"><figcaption>Three wordings for the dumbbell, then the kettlebell.</figcaption></figure>
@@ -39,17 +39,29 @@
 <tr><td>“fingers open slightly, then close”</td><td>Let go, and pressed his palms together</td><td>“hands stay closed and still”</td></tr>
 <tr><td>“slightly out of breath”</td><td>Grimaced</td><td>“a warm, proud smile”</td></tr>
 <tr><td>“rolls his shoulders back”</td><td>Hunched up to his ears</td><td>“shoulders low and relaxed”</td></tr>
-<tr><td>One clip down, one clip up</td><td>Froze for up to two seconds each time</td><td>One clip per rep, squat pinned in the middle</td></tr>
+<tr><td>“lowers slowly and evenly”</td><td>Moved like a machine</td><td>“his ribs widen, his hips slide back… the lowest point is only a turning point”</td></tr>
 </table></div>
-<h2>6. The biggest mistake</h2>
+<h2>6. Fixed pictures make robots</h2>
+<p>Each version had fewer fixed pictures, and each one moved better:</p>
+<div class="table-wrap"><table>
+<tr><th>What H3 was given</th><th>How he moved</th></tr>
+<tr><td>A picture at the start and end of every half rep</td><td>Froze after each half, for up to two seconds</td></tr>
+<tr><td>A whole rep, with the squat picture pinned in the middle</td><td>Braked to hit it, and stood still at the bottom for 1.1 seconds</td></tr>
+<tr><td><b>Only the first picture, two reps in one take</b></td><td>No pause at the bottom in 5 of 5 takes</td></tr>
+</table></div><figure><img src="../assets/examples/m-pace.jpg" alt="Two graphs of head height during squats" width="1400" height="560" loading="lazy"><figcaption>Head height in the last two versions. The flat part is the freeze.</figcaption></figure>
+<h2>7. The camera moved, and nobody asked it to</h2>
+<p>During every squat the background crept a little. The two pictures didn't match: the second was 1% larger, and so was <b>every</b> FLUX edit measured. H3 zoomed to connect them. Other shots moved because their prompts said “pushes in”. For exercise, lock the camera, use one picture per clip, and change the view only with a cut.</p>
+<h2>8. In-between angles show nothing well</h2>
+<p>A 45-degree view hid both the knees and the back. Ask for the <b>exact front</b> (“directly in front of him, he faces it squarely”) and the <b>exact side</b> (“directly beside him, exact profile”). They worked in 8 of 8 and 6 of 6 tries.</p>
+<h2>9. The biggest mistake</h2>
 <div class="callout bad"><b>Nobody looked.</b> The bad grip and half squat were already in the pictures. Checking takes a minute. Filming them took half an hour. Every prompt had also passed the format checker, because it checks structure, not quality.</div>
-<h2>7. Your turn</h2>
+<h2>10. Your turn</h2>
 <p>This standing picture will go wrong in two ways. Fix it until the checker passes.</p>
 <div class="checker" data-mode="flux"><textarea>Full-body wide shot at eye level of a woman in a red t-shirt and black leggings in a bright gym, standing and about to do a deadlift with a barbell on the floor in front of her. She is not looking at the camera. Soft daylight comes from the left. Shot on a 50mm lens at f/4 with sharp focus. Style: clean fitness instruction photography. Mood: focused.</textarea></div>
 <details><summary>Show one working answer</summary>
 <pre class="prompt flux" data-label="FLUX · standing" data-mode="flux"><code>Full-body wide shot at eye level of a woman in a red t-shirt and black leggings, standing at her full height with straight knees and relaxed arms in a bright gym. A barbell with two black plates lies on the floor just in front of her shoes. Her face is turned to the left and she looks at the far wall. Soft daylight comes from the left. Shot on a 50mm lens at f/4 with sharp focus. Style: clean fitness instruction photography. Mood: focused.</code></pre>
 </details>
-<h2>8. Keep versions</h2>
+<h2>11. Keep versions</h2>
 <p>For each version, keep the prompts, the results and one line on what changed. Change one thing at a time. Keep the failures too, because they show which words to avoid.</p>
 <div class="quiz" data-why="FLUX draws words about the future as if they were happening now.">
 <p>The standing picture keeps showing a squat. What do you check first?</p>
